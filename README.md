@@ -1,0 +1,132 @@
+# Data Avengers Practise Ques 🦸‍♀️📊
+
+A **30-day, day-wise coding practice bank** for Data Science & Analytics — built to help us **regain and sharpen
+Python and SQL skills** by solving real questions every day.
+
+| | |
+|---|---|
+| **Duration** | 30 days (4 weeks + 2 wrap-up days) |
+| **Per day** | 7 questions — 🟢 3 Easy · 🟠 2 Medium · 🔴 2 Hard |
+| **Total** | 210 questions (Python + SQL every day) |
+| **Pace** | Medium — about 60–90 minutes a day |
+| **Focus** | Python, NumPy, pandas, statistics, SQL, analytics metrics |
+
+---
+
+## Question types
+
+Every question is tagged with one of these, so you practise *reading* a problem, not just coding it:
+
+| Type | What it looks like |
+|---|---|
+| **Direct** | Clearly says what to compute — warm-up and syntax recall |
+| **Indirect** | Describes the business need; you decide which concept to use |
+| **Situation-based** | A real workplace scenario (ops, marketing, finance, HR…) |
+| **Data-based** | Work from a given dataset / sample data |
+| **Tricky** | Has a trap: NULLs, ties, duplicates, integer division, mutable defaults, data leakage… |
+
+Questions marked **Practice link** follow the same pattern as a well-known LeetCode problem — once you solve
+ours, try the original on LeetCode for extra practice. All questions here are written for our own dataset.
+
+---
+
+## How to use this repo
+
+1. **Set up the database once** — load [`datasets/practice_db.sql`](datasets/practice_db.sql)
+   (see [datasets/README.md](datasets/README.md) for SQLite / MySQL / PostgreSQL / online options).
+2. **Open today's folder** — e.g. [`Day-01/questions.md`](Day-01/questions.md).
+3. **Solve all 7 questions** before looking anywhere else. Python: Google Colab or Jupyter. SQL: any client.
+4. **Compare** your output with the *Expected output* / *Examples* given under each question.
+5. **Only then** check [`solutions/`](solutions/) — every solution there was actually run, and its output is shown.
+6. **Push your work** to your own repo (suggested layout below) and share the link in the thread.
+
+### Suggested layout for your own solutions repo
+
+```
+YourName_DailyPractice/
+├── README.md
+├── Day-01/
+│   ├── Python/solutions.ipynb
+│   └── SQL/solutions.sql
+├── Day-02/
+│   └── ...
+```
+
+---
+
+## 30-day roadmap
+
+| Day | Theme | Python | SQL |
+|---|---|---|---|
+| **Week 1 — Python & SQL foundations** | | | |
+| [Day-01](Day-01/questions.md) | Warm-up: Conditions & Basic SELECT | Variables, operators, if-elif-else | SELECT, WHERE, NULL comparisons |
+| [Day-02](Day-02/questions.md) | Loops & Sorting | for / while loops, range | ORDER BY, LIMIT, DISTINCT |
+| [Day-03](Day-03/questions.md) | Strings & Filtering | String methods, slicing | AND / OR, IN, BETWEEN, LIKE |
+| [Day-04](Day-04/questions.md) | Lists & NULLs | Lists, list methods | IS NULL, COALESCE, COUNT behaviour with NULL |
+| [Day-05](Day-05/questions.md) | Tuples, Sets & Aggregates | Tuples, sets, set operations | COUNT, SUM, AVG, MIN, MAX |
+| [Day-06](Day-06/questions.md) | Dictionaries & Grouping | Dictionaries | GROUP BY, HAVING |
+| [Day-07](Day-07/questions.md) | Week 1 Revision | Mixed: strings, lists, dicts, conditions | Mixed: filters, aggregates, GROUP BY |
+| **Week 2 — Functions, files, OOP & joins** | | | |
+| [Day-08](Day-08/questions.md) | Functions & INNER JOIN | Functions, default arguments, *args | INNER JOIN (2 and 3 tables) |
+| [Day-09](Day-09/questions.md) | Comprehensions & LEFT JOIN | List/dict comprehensions, lambda, sorted with key | LEFT JOIN, anti-join (IS NULL) |
+| [Day-10](Day-10/questions.md) | Error Handling & SELF JOIN | try / except, catching specific errors, raising errors | SELF JOIN |
+| [Day-11](Day-11/questions.md) | Files & Multi-table Joins | Reading CSV and JSON files | Joining 3+ tables, joins with filters |
+| [Day-12](Day-12/questions.md) | OOP & CASE WHEN | Classes, objects, methods, attributes | CASE WHEN, conditional logic in SQL |
+| [Day-13](Day-13/questions.md) | Two Pointers & String Functions | Two pointers, sliding window | UPPER, LOWER, LENGTH, SUBSTR, INSTR, TRIM, concatenation |
+| [Day-14](Day-14/questions.md) | Week 2 Revision | Mixed: functions, comprehensions, errors, algorithms | Mixed: joins, CASE, string functions |
+| **Week 3 — NumPy, pandas & advanced SQL** | | | |
+| [Day-15](Day-15/questions.md) | NumPy Arrays & Subqueries | NumPy arrays, indexing, boolean masks | Subqueries in WHERE (scalar, IN) |
+| [Day-16](Day-16/questions.md) | NumPy Operations & Advanced Subqueries | Vectorised maths, reshape, broadcasting, argmax | Subqueries in FROM, correlated subqueries, EXISTS / NOT EXISTS |
+| [Day-17](Day-17/questions.md) | pandas Basics & CTEs | DataFrame creation, selection with loc, nlargest | Common Table Expressions (WITH) |
+| [Day-18](Day-18/questions.md) | Data Cleaning & Dates | pandas cleaning: duplicates, missing values, types, strings | Date filters and date arithmetic |
+| [Day-19](Day-19/questions.md) | groupby & Ranking Windows | groupby, agg, value_counts, transform | ROW_NUMBER, RANK, DENSE_RANK |
+| [Day-20](Day-20/questions.md) | Merging & LAG / LEAD | concat, merge (inner / left / indicator) | LAG, LEAD, day-over-day change |
+| [Day-21](Day-21/questions.md) | Week 3 Revision | Mixed: NumPy, pandas cleaning / groupby / merge | Mixed: subqueries, CTEs, windows |
+| **Week 4 — Analytics, statistics & capstone** | | | |
+| [Day-22](Day-22/questions.md) | Reshaping & Running Totals | melt, pivot, pivot_table, np.select | Running totals and moving averages (window frames) |
+| [Day-23](Day-23/questions.md) | Dates in pandas & Set Operations | to_datetime, .dt accessor, date differences, resample | UNION, UNION ALL, INTERSECT |
+| [Day-24](Day-24/questions.md) | Descriptive Statistics & SQL Cleaning | mean / median / mode, percentiles, IQR and z-score outliers | TRIM, LOWER, CAST, integer division, duplicate removal |
+| [Day-25](Day-25/questions.md) | Correlation & Funnel Analytics | Correlation, conversion rates, Simpson's paradox | Funnel and conversion metrics in SQL |
+| [Day-26](Day-26/questions.md) | Visual-ready Data & Growth Metrics | Preparing data for charts (matplotlib), histograms, indexing to 100 | Monthly revenue, month-over-month growth, signup cohorts |
+| [Day-27](Day-27/questions.md) | EDA & Advanced Window Patterns | Exploratory data analysis: missing values, cardinality, segment comparison | Top-N per group, gaps and islands |
+| [Day-28](Day-28/questions.md) | Feature Engineering & Pivoting in SQL | One-hot / ordinal encoding, binning, train–test leakage | Conditional aggregation, building feature tables, pivoting |
+| [Day-29](Day-29/questions.md) | Mock Interview Day | Classic interview problems (arrays, hashing, strings) | Classic interview SQL (Nth highest, top-N, rates) |
+| [Day-30](Day-30/questions.md) | Capstone: End-to-End Analysis | pandas analysis pipeline and insight writing | Business KPIs: RFM, repeat purchase rate |
+
+---
+
+## Repository structure
+
+```
+Data-Avengers-Practise-Ques/
+├── README.md                 ← you are here (roadmap)
+├── datasets/
+│   ├── practice_db.sql       ← shared SQL database (run once)
+│   └── README.md             ← tables, columns, sample rows, data quirks
+├── Day-01/questions.md       ← 7 questions per day
+├── ...
+├── Day-30/questions.md
+├── solutions/
+│   ├── Day-01_solutions.md   ← reference solutions + verified output
+│   └── ...
+└── _build/                   ← question source files + build script (maintainers only)
+```
+
+## Ground rules
+
+- Try every question **on your own first** — no AI tools while solving.
+- Stuck for more than 15 minutes? Write down what you tried, then peek at the solution, then redo it from scratch.
+- Missed a day? Catch up in order — later days build on earlier ones.
+- Revision days (7, 14, 21) and the mock interview (Day 29) are the best checkpoints of how much you've regained.
+
+---
+
+### For maintainers
+
+Questions live in `_build/week1.py` … `week4.py`. After editing, regenerate everything (questions, solutions,
+READMEs) — every expected output is produced by actually running the reference solutions:
+
+```bash
+cd _build
+python build.py        # needs pandas and numpy
+```

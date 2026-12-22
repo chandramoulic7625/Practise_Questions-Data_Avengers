@@ -1,0 +1,200 @@
+# Day-13 — Solutions
+
+Questions: [../Day-13/questions.md](../Day-13/questions.md)
+
+> Try every question yourself first. All outputs below were produced by actually running these solutions.
+
+---
+
+### Q1. Is Subsequence
+
+**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct · **Practice link:** LeetCode 392 – Is Subsequence
+
+```python
+def is_subsequence(s, t):
+    i = 0
+    for ch in t:
+        if i < len(s) and s[i] == ch:
+            i += 1
+    return i == len(s)
+```
+
+**Verified output:**
+
+```python
+>>> is_subsequence('sql', 'structured query language')
+True
+>>> is_subsequence('axc', 'ahbgdc')
+False
+```
+
+---
+
+### Q2. Name Formatting
+
+**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+
+```sql
+SELECT UPPER(name) AS name_upper, LENGTH(name) AS name_length
+FROM customers
+ORDER BY customer_id;
+```
+
+**Output:**
+
+| name_upper | name_length |
+|---|---|
+| AARAV MEHTA | 11 |
+| DIYA SHARMA | 11 |
+| KABIR KHAN | 10 |
+| ISHA PATEL | 10 |
+| ROHAN DAS | 9 |
+| MEERA IYER | 10 |
+| ARJUN NAIR | 10 |
+| SARA ALI | 8 |
+| VIKRAM RAO | 10 |
+| NEHA GUPTA | 10 |
+| ADITYA VERMA | 12 |
+| POOJA REDDY | 11 |
+
+---
+
+### Q3. Email Domains
+
+**Level:** 🟢 Easy · **Language:** SQL · **Type:** Data-based
+
+```sql
+SELECT name, SUBSTR(email, INSTR(email, '@') + 1) AS domain
+FROM customers
+WHERE email IS NOT NULL
+ORDER BY customer_id;
+```
+
+**Output:**
+
+| name | domain |
+|---|---|
+| Aarav Mehta | gmail.com |
+| Diya Sharma | yahoo.com |
+| Isha Patel | gmail.com |
+| Rohan Das | outlook.com |
+| Meera Iyer | gmail.com |
+| Arjun Nair | gmail |
+| Sara Ali | yahoo.com |
+| Neha Gupta | gmail.com |
+| aditya verma | GMAIL.COM |
+| Pooja Reddy | gmail.com |
+
+> 💡 PostgreSQL: use `SPLIT_PART(email, '@', 2)` or `POSITION('@' IN email)` instead of INSTR.
+
+---
+
+### Q4. Best k-day Sales Window
+
+**Level:** 🟠 Medium · **Language:** Python · **Type:** Data-based · **Practice link:** LeetCode 643 – Maximum Average Subarray I
+
+```python
+def best_window(sales, k):
+    window = sum(sales[:k])
+    best = window
+    for i in range(k, len(sales)):
+        window += sales[i] - sales[i - k]
+        best = max(best, window)
+    return round(best / k, 2)
+```
+
+**Verified output:**
+
+```python
+>>> best_window([1, 12, -5, -6, 50, 3], 4)
+12.75
+>>> best_window([12000, 15000, 11000, 18000, 17500, 21000, 9000], 3)
+18833.33
+```
+
+---
+
+### Q5. Gift Pair within Budget
+
+**Level:** 🟠 Medium · **Language:** Python · **Type:** Indirect · **Practice link:** LeetCode 167 – Two Sum II (Input Array Is Sorted)
+
+```python
+def gift_pair(prices, budget):
+    i, j = 0, len(prices) - 1
+    while i < j:
+        s = prices[i] + prices[j]
+        if s == budget:
+            return [i + 1, j + 1]
+        if s < budget:
+            i += 1
+        else:
+            j -= 1
+    return []
+```
+
+**Verified output:**
+
+```python
+>>> gift_pair([2, 7, 11, 15], 9)
+[1, 2]
+>>> gift_pair([149, 249, 349, 799, 1299], 1048)
+[2, 4]
+```
+
+---
+
+### Q6. Longest Unique Streak of Characters
+
+**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky · **Practice link:** LeetCode 3 – Longest Substring Without Repeating Characters
+
+```python
+def longest_unique(s):
+    last, start, best = {}, 0, 0
+    for i, ch in enumerate(s):
+        if ch in last and last[ch] >= start:
+            start = last[ch] + 1
+        last[ch] = i
+        best = max(best, i - start + 1)
+    return best
+```
+
+**Verified output:**
+
+```python
+>>> longest_unique('abcabcbb')
+3
+>>> longest_unique('bbbbb')
+1
+>>> longest_unique('pwwkew')
+3
+>>> longest_unique('')
+0
+```
+
+---
+
+### Q7. Fix the Names
+
+**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** Similar to LeetCode 1667 – Fix Names in a Table
+
+```sql
+SELECT customer_id,
+       UPPER(SUBSTR(name, 1, 1)) || LOWER(SUBSTR(name, 2, INSTR(name, ' ') - 1))
+       || UPPER(SUBSTR(name, INSTR(name, ' ') + 1, 1))
+       || LOWER(SUBSTR(name, INSTR(name, ' ') + 2)) AS fixed_name,
+       TRIM(city) AS fixed_city
+FROM customers
+WHERE name <> UPPER(SUBSTR(name, 1, 1)) || LOWER(SUBSTR(name, 2, INSTR(name, ' ') - 1))
+              || UPPER(SUBSTR(name, INSTR(name, ' ') + 1, 1))
+              || LOWER(SUBSTR(name, INSTR(name, ' ') + 2))
+   OR city <> TRIM(city);
+```
+
+**Output:**
+
+| customer_id | fixed_name | fixed_city |
+|---|---|---|
+| 11 | Aditya Verma | Pune |
+
+> 💡 `||` joins strings in SQLite/PostgreSQL; in MySQL use CONCAT(). Comparisons are case-sensitive here.
+
