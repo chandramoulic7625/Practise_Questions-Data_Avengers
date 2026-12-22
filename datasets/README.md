@@ -15,6 +15,26 @@ mysql -u <user> -p <database> < datasets/practice_db.sql
 psql -d <database> -f datasets/practice_db.sql
 ```
 
+## Public download links
+
+Every file below is public — open it in a browser, `wget`/`curl` it, or read it straight into pandas.
+
+- Full database (SQL): [https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/practice_db.sql](https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/practice_db.sql)
+- One CSV per table: see the links under each table below (folder [`csv/`](csv/)).
+
+```python
+import pandas as pd
+BASE = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv"
+orders = pd.read_csv(f"{BASE}/orders.csv")
+customers = pd.read_csv(f"{BASE}/customers.csv")
+```
+
+```bash
+# download the SQL file and load it into SQLite
+curl -O https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/practice_db.sql
+sqlite3 avenger_mart.db < practice_db.sql
+```
+
 Online, no install: paste the file into [sqliteonline.com](https://sqliteonline.com) or [DB Fiddle](https://www.db-fiddle.com).
 
 > Expected outputs in this repo were generated with **SQLite 3**. Where MySQL / PostgreSQL syntax differs (dates, string concatenation, INSTR), the solution file gives the equivalent.
@@ -24,6 +44,8 @@ Online, no install: paste the file into [sqliteonline.com](https://sqliteonline.
 ### `customers` — 12 rows
 
 `customer_id`, `name`, `email`, `city`, `signup_date`, `referred_by`
+
+CSV: [csv/customers.csv](csv/customers.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/customers.csv
 
 Sample rows:
 
@@ -37,6 +59,8 @@ Sample rows:
 
 `product_id`, `product_name`, `category`, `price`, `is_active`
 
+CSV: [csv/products.csv](csv/products.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/products.csv
+
 Sample rows:
 
 | product_id | product_name | category | price | is_active |
@@ -48,6 +72,8 @@ Sample rows:
 ### `orders` — 20 rows
 
 `order_id`, `customer_id`, `order_date`, `status`, `channel`
+
+CSV: [csv/orders.csv](csv/orders.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/orders.csv
 
 Sample rows:
 
@@ -61,6 +87,8 @@ Sample rows:
 
 `order_id`, `product_id`, `quantity`, `unit_price`
 
+CSV: [csv/order_items.csv](csv/order_items.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/order_items.csv
+
 Sample rows:
 
 | order_id | product_id | quantity | unit_price |
@@ -72,6 +100,8 @@ Sample rows:
 ### `departments` — 5 rows
 
 `department_id`, `department_name`
+
+CSV: [csv/departments.csv](csv/departments.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/departments.csv
 
 Sample rows:
 
@@ -85,6 +115,8 @@ Sample rows:
 
 `emp_id`, `name`, `department_id`, `manager_id`, `salary`, `hire_date`, `city`
 
+CSV: [csv/employees.csv](csv/employees.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/employees.csv
+
 Sample rows:
 
 | emp_id | name | department_id | manager_id | salary | hire_date | city |
@@ -96,6 +128,8 @@ Sample rows:
 ### `web_events` — 27 rows
 
 `event_id`, `user_id`, `event_date`, `event_type`
+
+CSV: [csv/web_events.csv](csv/web_events.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/web_events.csv
 
 Sample rows:
 
@@ -109,6 +143,8 @@ Sample rows:
 
 `sale_date`, `store`, `revenue`
 
+CSV: [csv/daily_sales.csv](csv/daily_sales.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/daily_sales.csv
+
 Sample rows:
 
 | sale_date | store | revenue |
@@ -120,6 +156,8 @@ Sample rows:
 ### `user_logins` — 15 rows
 
 `login_id`, `user_id`, `login_date`
+
+CSV: [csv/user_logins.csv](csv/user_logins.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/user_logins.csv
 
 Sample rows:
 

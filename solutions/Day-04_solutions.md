@@ -1,6 +1,6 @@
 # Day-04 — Solutions
 
-Questions: [../Day-04/questions.md](../Day-04/questions.md)
+Questions: [../Practise_Questions/Day-04/questions.md](../Practise_Questions/Day-04/questions.md)
 
 > Try every question yourself first. All outputs below were produced by actually running these solutions.
 

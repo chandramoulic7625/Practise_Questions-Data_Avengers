@@ -1,6 +1,6 @@
 # Day-18 — Solutions
 
-Questions: [../Day-18/questions.md](../Day-18/questions.md)
+Questions: [../Practise_Questions/Day-18/questions.md](../Practise_Questions/Day-18/questions.md)
 
 > Try every question yourself first. All outputs below were produced by actually running these solutions.
 

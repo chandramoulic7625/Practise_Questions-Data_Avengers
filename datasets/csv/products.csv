@@ -1,0 +1,11 @@
+product_id,product_name,category,price,is_active
+101,Wireless Mouse,Electronics,799,1
+102,Mechanical Keyboard,Electronics,2499,1
+103,USB-C Hub,Electronics,1599,1
+104,Notebook Pack,Stationery,249,1
+105,Gel Pen Set,Stationery,149,1
+106,Desk Lamp,Home,1299,1
+107,Coffee Mug,Home,349,1
+108,Water Bottle,Home,499,0
+109,Laptop Stand,Electronics,1899,1
+110,Sticky Notes,Stationery,99,1

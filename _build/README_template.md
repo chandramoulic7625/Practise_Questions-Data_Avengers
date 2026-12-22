@@ -36,7 +36,9 @@ ours, try the original on LeetCode for extra practice. All questions here are wr
 
 1. **Set up the database once** — load [`datasets/practice_db.sql`](datasets/practice_db.sql)
    (see [datasets/README.md](datasets/README.md) for SQLite / MySQL / PostgreSQL / online options).
-2. **Open today's folder** — e.g. [`Day-01/questions.md`](Day-01/questions.md).
+   Prefer pandas? Every table is also a public CSV, e.g.
+   `pd.read_csv("https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/orders.csv")`.
+2. **Open today's folder** — e.g. [`Practise_Questions/Day-01/questions.md`](Practise_Questions/Day-01/questions.md).
 3. **Solve all 7 questions** before looking anywhere else. Python: Google Colab or Jupyter. SQL: any client.
 4. **Compare** your output with the *Expected output* / *Examples* given under each question.
 5. **Only then** check [`solutions/`](solutions/) — every solution there was actually run, and its output is shown.
@@ -65,14 +67,16 @@ YourName_DailyPractice/
 ## Repository structure
 
 ```
-Data-Avengers-Practise-Ques/
-├── README.md                 ← you are here (roadmap)
+Practise_Questions-Data_Avengers/
+├── README.md                     ← you are here (roadmap)
+├── Practise_Questions/
+│   ├── Day-01/questions.md       ← 7 questions per day
+│   ├── ...
+│   └── Day-30/questions.md
 ├── datasets/
-│   ├── practice_db.sql       ← shared SQL database (run once)
-│   └── README.md             ← tables, columns, sample rows, data quirks
-├── Day-01/questions.md       ← 7 questions per day
-├── ...
-├── Day-30/questions.md
+│   ├── practice_db.sql           ← shared SQL database (run once)
+│   ├── csv/                      ← every table as a CSV (public links for pandas)
+│   └── README.md                 ← tables, columns, sample rows, public links, data quirks
 ├── solutions/
 │   ├── Day-01_solutions.md   ← reference solutions + verified output
 │   └── ...

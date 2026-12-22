@@ -7,11 +7,13 @@ captures the real output, and writes:
   README.md                    roadmap and how-to
   datasets/README.md           schema overview
 """
-import contextlib, io, os, pathlib, sqlite3, sys, tempfile, textwrap
+import contextlib, csv, io, os, pathlib, sqlite3, sys, tempfile, textwrap
 import numpy as np, pandas as pd
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
+QDIR = ROOT / "Practise_Questions"
+RAW = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets"
 sys.path.insert(0, str(HERE))
 from qbank import DAYS
 import week1, week2, week3, week4  # noqa: F401  (registers the days)
@@ -80,9 +82,9 @@ def build_day(d):
            "| # | Question | Level | Language | Type |\n|---|---|---|---|---|"]
     for i, q in enumerate(qs, 1):
         qmd.append(f"| Q{i} | {q['title']} | {q['level']} | {q['lang']} | {q['kind']} |")
-    qmd.append("\n> SQL questions use the shared database in [`datasets/practice_db.sql`](../datasets/practice_db.sql). "
+    qmd.append("\n> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). "
                "Python questions are self-contained — copy the starter code where given.\n")
-    smd = [f"# {tag} — Solutions\n", f"Questions: [../{tag}/questions.md](../{tag}/questions.md)\n",
+    smd = [f"# {tag} — Solutions\n", f"Questions: [../Practise_Questions/{tag}/questions.md](../Practise_Questions/{tag}/questions.md)\n",
            "> Try every question yourself first. All outputs below were produced by actually running these solutions.\n"]
 
     for i, q in enumerate(qs, 1):
@@ -102,8 +104,8 @@ def build_day(d):
             qmd.append("**Examples:**\n\n```python\n" + ex + "\n```\n")
             code = (q["given"] + "\n\n" if q["given"] else "") + q["sol"]
             smd.append("```python\n" + code + "\n```\n\n**Verified output:**\n\n```python\n" + ex + "\n```\n")
-    (ROOT / tag).mkdir(exist_ok=True)
-    (ROOT / tag / "questions.md").write_text("\n".join(qmd) + "\n")
+    (QDIR / tag).mkdir(parents=True, exist_ok=True)
+    (QDIR / tag / "questions.md").write_text("\n".join(qmd) + "\n")
     (ROOT / "solutions").mkdir(exist_ok=True)
     (ROOT / "solutions" / f"{tag}_solutions.md").write_text("\n".join(smd) + "\n")
     return qs
@@ -134,7 +136,7 @@ def write_readmes():
         if d["n"] in weeks:
             rows.append(f"| **{weeks[d['n']]}** | | | |")
         tag = f"Day-{d['n']:02d}"
-        rows.append(f"| [{tag}]({tag}/questions.md) | {d['title']} | {d['py']} | {d['sql']} |")
+        rows.append(f"| [{tag}](Practise_Questions/{tag}/questions.md) | {d['title']} | {d['py']} | {d['sql']} |")
     roadmap = "| Day | Theme | Python | SQL |\n|---|---|---|---|\n" + "\n".join(rows)
     readme = (HERE / "README_template.md").read_text().replace("{{ROADMAP}}", roadmap)
     (ROOT / "README.md").write_text(readme)
@@ -147,6 +149,15 @@ def write_readmes():
              "```bash\n# SQLite (no install needed on macOS / most Linux)\nsqlite3 avenger_mart.db < datasets/practice_db.sql\n\n"
              "# MySQL 8+\nmysql -u <user> -p <database> < datasets/practice_db.sql\n\n"
              "# PostgreSQL\npsql -d <database> -f datasets/practice_db.sql\n```\n",
+             "## Public download links\n\n"
+             "Every file below is public — open it in a browser, `wget`/`curl` it, or read it straight into pandas.\n\n"
+             f"- Full database (SQL): [{RAW}/practice_db.sql]({RAW}/practice_db.sql)\n"
+             "- One CSV per table: see the links under each table below (folder [`csv/`](csv/)).\n\n"
+             "```python\nimport pandas as pd\n"
+             f"BASE = \"{RAW}/csv\"\n"
+             "orders = pd.read_csv(f\"{BASE}/orders.csv\")\ncustomers = pd.read_csv(f\"{BASE}/customers.csv\")\n```\n\n"
+             "```bash\n# download the SQL file and load it into SQLite\n"
+             f"curl -O {RAW}/practice_db.sql\nsqlite3 avenger_mart.db < practice_db.sql\n```\n",
              "Online, no install: paste the file into [sqliteonline.com](https://sqliteonline.com) or [DB Fiddle](https://www.db-fiddle.com).\n",
              "> Expected outputs in this repo were generated with **SQLite 3**. Where MySQL / PostgreSQL syntax differs "
              "(dates, string concatenation, INSTR), the solution file gives the equivalent.\n",
@@ -154,7 +165,12 @@ def write_readmes():
     for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY rowid"):
         cols = [r[1] for r in con.execute(f"PRAGMA table_info({t})")]
         n = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-        lines.append(f"### `{t}` — {n} rows\n\n`" + "`, `".join(cols) + "`\n")
+        lines.append(f"### `{t}` — {n} rows\n\n`" + "`, `".join(cols) + "`\n\n"
+                     f"CSV: [csv/{t}.csv](csv/{t}.csv) · public link: {RAW}/csv/{t}.csv\n")
+        allrows = con.execute(f"SELECT * FROM {t}")
+        (ROOT / "datasets" / "csv").mkdir(exist_ok=True)
+        with open(ROOT / "datasets" / "csv" / f"{t}.csv", "w", newline="") as fh:
+            w = csv.writer(fh); w.writerow(cols); w.writerows(allrows.fetchall())
         cur = con.execute(f"SELECT * FROM {t} LIMIT 3")
         lines.append("Sample rows:\n\n" + md_table([d[0] for d in cur.description], cur.fetchall()) + "\n")
     lines.append("## Deliberate data quirks (used in tricky questions)\n\n"

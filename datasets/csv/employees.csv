@@ -1,0 +1,14 @@
+emp_id,name,department_id,manager_id,salary,hire_date,city
+1,Anita Desai,1,,150000,2019-03-01,Mumbai
+2,Rahul Verma,1,1,95000,2021-06-15,Mumbai
+3,Sneha Kulkarni,1,1,88000,2022-01-10,Pune
+4,Karan Malhotra,2,,160000,2018-07-23,Bengaluru
+5,Priya Menon,2,4,120000,2020-11-02,Bengaluru
+6,Farhan Sheikh,2,4,165000,2021-04-19,Hyderabad
+7,Lakshmi Rao,2,5,120000,2023-02-01,Bengaluru
+8,Tarun Joshi,3,,110000,2019-09-09,Delhi
+9,Nikita Bose,3,8,72000,2022-08-16,Kolkata
+10,Manish Yadav,4,,105000,2020-01-20,Delhi
+11,Ritu Singh,4,10,65000,2023-05-05,Delhi
+12,Deepak Jain,4,10,,2024-03-11,Jaipur
+13,Ayesha Siddiqui,,1,78000,2024-06-01,Mumbai

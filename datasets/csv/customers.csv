@@ -1,0 +1,13 @@
+customer_id,name,email,city,signup_date,referred_by
+1,Aarav Mehta,aarav@gmail.com,Mumbai,2025-01-05,
+2,Diya Sharma,diya.sharma@yahoo.com,Delhi,2025-01-12,1
+3,Kabir Khan,,Bengaluru,2025-02-03,1
+4,Isha Patel,isha@gmail.com,Mumbai,2025-02-14,
+5,Rohan Das,rohan.das@outlook.com,Kolkata,2025-03-01,2
+6,Meera Iyer,meera@gmail.com,Chennai,2025-03-09,
+7,Arjun Nair,arjun.nair@gmail,Bengaluru,2025-03-20,4
+8,Sara Ali,sara@yahoo.com,Delhi,2025-04-02,
+9,Vikram Rao,,Hyderabad,2025-04-18,6
+10,Neha Gupta,neha.gupta@gmail.com,Delhi,2025-05-05,2
+11,aditya verma,ADITYA@GMAIL.COM, Pune,2025-05-21,
+12,Pooja Reddy,pooja@gmail.com,Hyderabad,2025-06-02,
