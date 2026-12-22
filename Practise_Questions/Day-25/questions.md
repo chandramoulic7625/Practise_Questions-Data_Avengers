@@ -134,8 +134,8 @@ print(ab_rates(test))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [web_events.csv](../../datasets/csv/web_events.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Web_Events.csv](../../datasets/csv/AvengerMart_Web_Events.csv)
 
 ---
 
@@ -143,7 +143,7 @@ print(ab_rates(test))
 
 ## 🗄️ SQL-1 · Users per Funnel Step
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`web_events`](../../datasets/csv/AvengerMart_Web_Events.csv)
 
 Return each `event_type` with the number of **distinct users** who did it as `users`, highest first.
 
@@ -162,7 +162,7 @@ Return each `event_type` with the number of **distinct users** who did it as `us
 
 ## 🗄️ SQL-2 · Purchases per Day
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`web_events`](../../datasets/csv/AvengerMart_Web_Events.csv)
 
 Return each `event_date` that had at least one purchase, with the number of purchases as `purchases`.
 
@@ -180,7 +180,7 @@ Return each `event_date` that had at least one purchase, with the number of purc
 
 ## 🗄️ SQL-3 · One-row Funnel
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`web_events`](../../datasets/csv/AvengerMart_Web_Events.csv)
 
 The growth team wants the whole funnel in **one row**: distinct users who `visited`, `carted`, `checked_out`,
 `purchased`, and `visit_to_purchase_pct` (purchased ÷ visited × 100, rounded to 1 decimal).
@@ -197,7 +197,7 @@ The growth team wants the whole funnel in **one row**: distinct users who `visit
 
 ## 🗄️ SQL-4 · Cart Abandoners
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`web_events`](../../datasets/csv/AvengerMart_Web_Events.csv)
 
 Return the `user_id` of users who **added something to the cart but never purchased** (on any date).
 

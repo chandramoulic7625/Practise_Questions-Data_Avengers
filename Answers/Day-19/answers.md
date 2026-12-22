@@ -154,7 +154,7 @@ print(payroll_share(staff))
 
 ## 🗄️ SQL-1 · Price Rank
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 ```sql
 SELECT product_name, price,
@@ -184,7 +184,7 @@ ORDER BY price_rank;
 
 ## 🗄️ SQL-2 · Latest Order per Customer
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 WITH ranked AS (
@@ -219,7 +219,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-3 · Three Ranking Functions
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT name, salary,

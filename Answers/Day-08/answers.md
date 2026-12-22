@@ -111,7 +111,7 @@ print(add_item(item_3, cart))
 
 ## 🗄️ SQL-1 · June Orders with Names
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT o.order_id, c.name, o.order_date
@@ -136,7 +136,7 @@ ORDER BY o.order_id;
 
 ## 🗄️ SQL-2 · Employees with Department
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`departments`](../../datasets/csv/AvengerMart_Departments.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT e.name, d.department_name
@@ -170,7 +170,7 @@ ORDER BY e.emp_id;
 
 ## 🗄️ SQL-3 · Revenue by Category
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue
@@ -194,7 +194,7 @@ ORDER BY revenue DESC;
 
 ## 🗄️ SQL-4 · Top Spender
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT c.name, SUM(oi.quantity * oi.unit_price) AS total_spent

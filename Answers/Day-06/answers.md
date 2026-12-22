@@ -102,7 +102,7 @@ print(group_anagrams(words))
 
 ## 🗄️ SQL-1 · Customers per City
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 ```sql
 SELECT city, COUNT(*) AS customers
@@ -129,7 +129,7 @@ ORDER BY customers DESC, city;
 
 ## 🗄️ SQL-2 · Orders by Status
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT status, COUNT(*) AS order_count
@@ -153,7 +153,7 @@ ORDER BY order_count DESC, status;
 
 ## 🗄️ SQL-3 · Loyal Customers
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 596 – Classes More Than 5 Students · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 596 – Classes More Than 5 Students · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT customer_id, COUNT(*) AS order_count
@@ -176,7 +176,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-4 · Premium Categories
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 ```sql
 SELECT category,

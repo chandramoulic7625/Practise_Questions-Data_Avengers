@@ -134,7 +134,7 @@ print(two_sum(prices_3, 6))
 
 ## 🗄️ SQL-1 · Discontinued Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 ```sql
 SELECT product_name
@@ -154,7 +154,7 @@ WHERE is_active = 0;
 
 ## 🗄️ SQL-2 · Orders per Month
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT SUBSTR(order_date, 1, 7) AS month,
@@ -181,7 +181,7 @@ ORDER BY month;
 
 ## 🗄️ SQL-3 · Shared Cities
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 ```sql
 SELECT TRIM(city) AS city, COUNT(*) AS customers

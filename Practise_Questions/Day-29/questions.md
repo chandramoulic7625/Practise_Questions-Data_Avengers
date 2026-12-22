@@ -156,8 +156,8 @@ print(except_self(nums_2))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [orders.csv](../../datasets/csv/orders.csv) · [departments.csv](../../datasets/csv/departments.csv) · [employees.csv](../../datasets/csv/employees.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Orders.csv](../../datasets/csv/AvengerMart_Orders.csv) · [AvengerMart_Departments.csv](../../datasets/csv/AvengerMart_Departments.csv) · [AvengerMart_Employees.csv](../../datasets/csv/AvengerMart_Employees.csv)
 
 ---
 
@@ -165,7 +165,7 @@ print(except_self(nums_2))
 
 ## 🗄️ SQL-1 · Third Highest Salary
 
-**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 177 – Nth Highest Salary · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 177 – Nth Highest Salary · **Table(s):** [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 Return the **third highest distinct salary** as `third_highest_salary`. Use `DENSE_RANK()`.
 
@@ -181,7 +181,7 @@ Return the **third highest distinct salary** as `third_highest_salary`. Use `DEN
 
 ## 🗄️ SQL-2 · Top 3 Salaries per Department
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/AvengerMart_Departments.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 Return `department`, `employee` and `salary` for employees whose salary is among the **top three distinct salaries**
 of their department. Order by department, then salary descending, then employee.
@@ -208,7 +208,7 @@ of their department. Order by department, then salary descending, then employee.
 
 ## 🗄️ SQL-3 · First Orders Delivered
 
-**Level:** 🔴 Hard · **Type:** Situation-based · **Practice link:** Similar to LeetCode 1174 – Immediate Food Delivery II · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🔴 Hard · **Type:** Situation-based · **Practice link:** Similar to LeetCode 1174 – Immediate Food Delivery II · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 Of all customers who have ordered, what percentage had their **first order delivered**?
 Return it as `first_order_delivered_pct`, rounded to 2 decimals.

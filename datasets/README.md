@@ -1,38 +1,40 @@
 # Practice Database
 
-All SQL questions use **one shared dataset**: [`practice_db.sql`](practice_db.sql) — a small *Avenger Mart* e-commerce + HR database. Load it once and reuse it every day.
+All SQL questions use **one shared dataset**: [`AvengerMart_Database.sql`](AvengerMart_Database.sql) — a small *Avenger Mart* e-commerce + HR database. Load it once and reuse it every day.
+
+**Download everything at once:** [AvengerMart_Datasets.zip](AvengerMart_Datasets.zip) — all 9 CSV files, the SQL file and this guide.
 
 ## Load it
 
 ```bash
 # SQLite (no install needed on macOS / most Linux)
-sqlite3 avenger_mart.db < datasets/practice_db.sql
+sqlite3 avenger_mart.db < datasets/AvengerMart_Database.sql
 
 # MySQL 8+
-mysql -u <user> -p <database> < datasets/practice_db.sql
+mysql -u <user> -p <database> < datasets/AvengerMart_Database.sql
 
 # PostgreSQL
-psql -d <database> -f datasets/practice_db.sql
+psql -d <database> -f datasets/AvengerMart_Database.sql
 ```
 
 ## Public download links
 
 Every file below is public — open it in a browser, `wget`/`curl` it, or read it straight into pandas.
 
-- Full database (SQL): [https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/practice_db.sql](https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/practice_db.sql)
+- Full database (SQL): [https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/AvengerMart_Database.sql](https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/AvengerMart_Database.sql)
 - One CSV per table: see the links under each table below (folder [`csv/`](csv/)).
 
 ```python
 import pandas as pd
 BASE = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv"
-orders = pd.read_csv(f"{BASE}/orders.csv")
-customers = pd.read_csv(f"{BASE}/customers.csv")
+orders = pd.read_csv(f"{BASE}/AvengerMart_Orders.csv")
+customers = pd.read_csv(f"{BASE}/AvengerMart_Customers.csv")
 ```
 
 ```bash
 # download the SQL file and load it into SQLite
-curl -O https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/practice_db.sql
-sqlite3 avenger_mart.db < practice_db.sql
+curl -O https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/AvengerMart_Database.sql
+sqlite3 avenger_mart.db < AvengerMart_Database.sql
 ```
 
 Online, no install: paste the file into [sqliteonline.com](https://sqliteonline.com) or [DB Fiddle](https://www.db-fiddle.com).
@@ -41,11 +43,11 @@ Online, no install: paste the file into [sqliteonline.com](https://sqliteonline.
 
 ## Tables
 
-### `customers` — 12 rows
+### Customer Master — table `customers` — 12 rows
 
 `customer_id`, `name`, `email`, `city`, `signup_date`, `referred_by`
 
-CSV: [csv/customers.csv](csv/customers.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/customers.csv
+CSV: [csv/AvengerMart_Customers.csv](csv/AvengerMart_Customers.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Customers.csv
 
 Sample rows:
 
@@ -55,11 +57,11 @@ Sample rows:
 | 2 | Diya Sharma | diya.sharma@yahoo.com | Delhi | 2025-01-12 | 1 |
 | 3 | Kabir Khan | NULL | Bengaluru | 2025-02-03 | 1 |
 
-### `products` — 10 rows
+### Product Catalogue — table `products` — 10 rows
 
 `product_id`, `product_name`, `category`, `price`, `is_active`
 
-CSV: [csv/products.csv](csv/products.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/products.csv
+CSV: [csv/AvengerMart_Products.csv](csv/AvengerMart_Products.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Products.csv
 
 Sample rows:
 
@@ -69,11 +71,11 @@ Sample rows:
 | 102 | Mechanical Keyboard | Electronics | 2499 | 1 |
 | 103 | USB-C Hub | Electronics | 1599 | 1 |
 
-### `orders` — 20 rows
+### Orders — table `orders` — 20 rows
 
 `order_id`, `customer_id`, `order_date`, `status`, `channel`
 
-CSV: [csv/orders.csv](csv/orders.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/orders.csv
+CSV: [csv/AvengerMart_Orders.csv](csv/AvengerMart_Orders.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Orders.csv
 
 Sample rows:
 
@@ -83,11 +85,11 @@ Sample rows:
 | 1002 | 2 | 2025-01-15 | delivered | web |
 | 1003 | 1 | 2025-02-02 | delivered | app |
 
-### `order_items` — 30 rows
+### Order Line Items — table `order_items` — 30 rows
 
 `order_id`, `product_id`, `quantity`, `unit_price`
 
-CSV: [csv/order_items.csv](csv/order_items.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/order_items.csv
+CSV: [csv/AvengerMart_Order_Items.csv](csv/AvengerMart_Order_Items.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Order_Items.csv
 
 Sample rows:
 
@@ -97,11 +99,11 @@ Sample rows:
 | 1001 | 104 | 3 | 249 |
 | 1002 | 102 | 1 | 2499 |
 
-### `departments` — 5 rows
+### Departments — table `departments` — 5 rows
 
 `department_id`, `department_name`
 
-CSV: [csv/departments.csv](csv/departments.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/departments.csv
+CSV: [csv/AvengerMart_Departments.csv](csv/AvengerMart_Departments.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Departments.csv
 
 Sample rows:
 
@@ -111,11 +113,11 @@ Sample rows:
 | 2 | Engineering |
 | 3 | Marketing |
 
-### `employees` — 13 rows
+### Employee Directory — table `employees` — 13 rows
 
 `emp_id`, `name`, `department_id`, `manager_id`, `salary`, `hire_date`, `city`
 
-CSV: [csv/employees.csv](csv/employees.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/employees.csv
+CSV: [csv/AvengerMart_Employees.csv](csv/AvengerMart_Employees.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Employees.csv
 
 Sample rows:
 
@@ -125,11 +127,11 @@ Sample rows:
 | 2 | Rahul Verma | 1 | 1 | 95000 | 2021-06-15 | Mumbai |
 | 3 | Sneha Kulkarni | 1 | 1 | 88000 | 2022-01-10 | Pune |
 
-### `web_events` — 27 rows
+### Website Funnel Events — table `web_events` — 27 rows
 
 `event_id`, `user_id`, `event_date`, `event_type`
 
-CSV: [csv/web_events.csv](csv/web_events.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/web_events.csv
+CSV: [csv/AvengerMart_Web_Events.csv](csv/AvengerMart_Web_Events.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Web_Events.csv
 
 Sample rows:
 
@@ -139,11 +141,11 @@ Sample rows:
 | 2 | 1 | 2025-06-01 | add_to_cart |
 | 3 | 1 | 2025-06-01 | checkout |
 
-### `daily_sales` — 16 rows
+### Daily Store Sales — table `daily_sales` — 16 rows
 
 `sale_date`, `store`, `revenue`
 
-CSV: [csv/daily_sales.csv](csv/daily_sales.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/daily_sales.csv
+CSV: [csv/AvengerMart_Daily_Store_Sales.csv](csv/AvengerMart_Daily_Store_Sales.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Daily_Store_Sales.csv
 
 Sample rows:
 
@@ -153,11 +155,11 @@ Sample rows:
 | 2025-06-01 | Koramangala | 9000 |
 | 2025-06-02 | Andheri | 15000 |
 
-### `user_logins` — 15 rows
+### User Logins — table `user_logins` — 15 rows
 
 `login_id`, `user_id`, `login_date`
 
-CSV: [csv/user_logins.csv](csv/user_logins.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/user_logins.csv
+CSV: [csv/AvengerMart_User_Logins.csv](csv/AvengerMart_User_Logins.csv) · public link: https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_User_Logins.csv
 
 Sample rows:
 

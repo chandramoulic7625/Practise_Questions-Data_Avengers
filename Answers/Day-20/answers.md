@@ -137,7 +137,7 @@ print(explode_check(orders, promotions))
 
 ## 🗄️ SQL-1 · Previous Day Revenue
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ```sql
 SELECT sale_date, revenue,
@@ -166,7 +166,7 @@ ORDER BY sale_date;
 
 ## 🗄️ SQL-2 · Koramangala Daily Change
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ```sql
 SELECT sale_date, revenue,
@@ -195,7 +195,7 @@ ORDER BY sale_date;
 
 ## 🗄️ SQL-3 · Gap Between Orders
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 WITH gaps AS (

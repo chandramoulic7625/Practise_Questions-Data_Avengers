@@ -172,8 +172,8 @@ print(best_sellers(sales))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [products.csv](../../datasets/csv/products.csv) · [departments.csv](../../datasets/csv/departments.csv) · [employees.csv](../../datasets/csv/employees.csv) · [user_logins.csv](../../datasets/csv/user_logins.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Products.csv](../../datasets/csv/AvengerMart_Products.csv) · [AvengerMart_Departments.csv](../../datasets/csv/AvengerMart_Departments.csv) · [AvengerMart_Employees.csv](../../datasets/csv/AvengerMart_Employees.csv) · [AvengerMart_User_Logins.csv](../../datasets/csv/AvengerMart_User_Logins.csv)
 
 ---
 
@@ -181,7 +181,7 @@ print(best_sellers(sales))
 
 ## 🗄️ SQL-1 · Most Expensive per Category
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 Return each `category` with its highest product price as `max_price`, ordered by category.
 
@@ -199,7 +199,7 @@ Return each `category` with its highest product price as `max_price`, ordered by
 
 ## 🗄️ SQL-2 · Top 2 Earners per Department
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** Similar to LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** Similar to LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/AvengerMart_Departments.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 Return `department_name`, `name` and `salary` of the **top 2 distinct salaries in each department**
 (if two people share a salary, both appear). Order by department, then salary descending.
@@ -223,7 +223,7 @@ Return `department_name`, `name` and `salary` of the **top 2 distinct salaries i
 
 ## 🗄️ SQL-3 · Three Days in a Row
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 180 – Consecutive Numbers · **Table(s):** [`user_logins`](../../datasets/csv/user_logins.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 180 – Consecutive Numbers · **Table(s):** [`user_logins`](../../datasets/csv/AvengerMart_User_Logins.csv)
 
 Return the `user_id` of users who logged in on **at least 3 consecutive calendar days**.
 Note that a user may have duplicate login rows on the same day.

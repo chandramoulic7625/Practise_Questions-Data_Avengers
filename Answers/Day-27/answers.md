@@ -141,7 +141,7 @@ print(aov_check(summary))
 
 ## 🗄️ SQL-1 · Best-selling Product by Units
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT p.product_name, SUM(oi.quantity) AS units_sold
@@ -164,7 +164,7 @@ LIMIT 1;
 
 ## 🗄️ SQL-2 · Top 2 Products per Category
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 WITH rev AS (
@@ -201,7 +201,7 @@ ORDER BY category, rnk;
 
 ## 🗄️ SQL-3 · Login Streaks (Gaps & Islands)
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`user_logins`](../../datasets/csv/user_logins.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`user_logins`](../../datasets/csv/AvengerMart_User_Logins.csv)
 
 ```sql
 WITH days AS (

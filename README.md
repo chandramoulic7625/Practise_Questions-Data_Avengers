@@ -37,24 +37,26 @@ ours, try the original on LeetCode for extra practice. All questions here are wr
 One shared *Avenger Mart* dataset is used all month. Every table is available as a **CSV file** (for Excel,
 pandas, Google Sheets) and all tables together as one **SQL file** (for SQLite / MySQL / PostgreSQL).
 
-| Table | Rows | Columns | CSV | SQL |
+| Dataset | SQL table | Rows | Columns | CSV file |
 |---|---|---|---|---|
-| `customers` | 12 | customer_id, name, email, city, signup_date, referred_by | [customers.csv](datasets/csv/customers.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `products` | 10 | product_id, product_name, category, price, is_active | [products.csv](datasets/csv/products.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `orders` | 20 | order_id, customer_id, order_date, status, channel | [orders.csv](datasets/csv/orders.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `order_items` | 30 | order_id, product_id, quantity, unit_price | [order_items.csv](datasets/csv/order_items.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `departments` | 5 | department_id, department_name | [departments.csv](datasets/csv/departments.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `employees` | 13 | emp_id, name, department_id, manager_id, salary, hire_date, city | [employees.csv](datasets/csv/employees.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `web_events` | 27 | event_id, user_id, event_date, event_type | [web_events.csv](datasets/csv/web_events.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `daily_sales` | 16 | sale_date, store, revenue | [daily_sales.csv](datasets/csv/daily_sales.csv) | [practice_db.sql](datasets/practice_db.sql) |
-| `user_logins` | 15 | login_id, user_id, login_date | [user_logins.csv](datasets/csv/user_logins.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| **Customer Master** | `customers` | 12 | customer_id, name, email, city, signup_date, referred_by | [AvengerMart_Customers.csv](datasets/csv/AvengerMart_Customers.csv) |
+| **Product Catalogue** | `products` | 10 | product_id, product_name, category, price, is_active | [AvengerMart_Products.csv](datasets/csv/AvengerMart_Products.csv) |
+| **Orders** | `orders` | 20 | order_id, customer_id, order_date, status, channel | [AvengerMart_Orders.csv](datasets/csv/AvengerMart_Orders.csv) |
+| **Order Line Items** | `order_items` | 30 | order_id, product_id, quantity, unit_price | [AvengerMart_Order_Items.csv](datasets/csv/AvengerMart_Order_Items.csv) |
+| **Departments** | `departments` | 5 | department_id, department_name | [AvengerMart_Departments.csv](datasets/csv/AvengerMart_Departments.csv) |
+| **Employee Directory** | `employees` | 13 | emp_id, name, department_id, manager_id, salary, hire_date, city | [AvengerMart_Employees.csv](datasets/csv/AvengerMart_Employees.csv) |
+| **Website Funnel Events** | `web_events` | 27 | event_id, user_id, event_date, event_type | [AvengerMart_Web_Events.csv](datasets/csv/AvengerMart_Web_Events.csv) |
+| **Daily Store Sales** | `daily_sales` | 16 | sale_date, store, revenue | [AvengerMart_Daily_Store_Sales.csv](datasets/csv/AvengerMart_Daily_Store_Sales.csv) |
+| **User Logins** | `user_logins` | 15 | login_id, user_id, login_date | [AvengerMart_User_Logins.csv](datasets/csv/AvengerMart_User_Logins.csv) |
+
+**All tables in one SQL file:** [AvengerMart_Database.sql](datasets/AvengerMart_Database.sql) · **Everything in one download:** [AvengerMart_Datasets.zip](datasets/AvengerMart_Datasets.zip) (9 CSVs + SQL file + data guide)
 
 Load a CSV straight into pandas (works once the repo is public):
 
 ```python
 import pandas as pd
 BASE = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv"
-orders = pd.read_csv(f"{BASE}/orders.csv")
+orders = pd.read_csv(f"{BASE}/AvengerMart_Orders.csv")
 ```
 
 Full details — sample rows, data quirks, load commands: [datasets/README.md](datasets/README.md).
@@ -63,10 +65,10 @@ Full details — sample rows, data quirks, load commands: [datasets/README.md](d
 
 ## How to use this repo
 
-1. **Set up the database once** — load [`datasets/practice_db.sql`](datasets/practice_db.sql)
+1. **Set up the database once** — load [`datasets/AvengerMart_Database.sql`](datasets/AvengerMart_Database.sql)
    (see [datasets/README.md](datasets/README.md) for SQLite / MySQL / PostgreSQL / online options).
    Prefer pandas? Every table is also a public CSV, e.g.
-   `pd.read_csv("https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/orders.csv")`.
+   `pd.read_csv("https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Orders.csv")`.
 2. **Open today's folder** — e.g. [`Practise_Questions/Day-01/questions.md`](Practise_Questions/Day-01/questions.md).
 3. **Solve all 7 questions** before looking anywhere else. Python: Google Colab or Jupyter. SQL: any client.
 4. **Compare** your output with the *Expected output* / *Examples* given under each question.
@@ -138,7 +140,7 @@ Practise_Questions-Data_Avengers/
 │   ├── ...
 │   └── Day-30/questions.md
 ├── datasets/
-│   ├── practice_db.sql           ← shared SQL database (run once)
+│   ├── AvengerMart_Database.sql           ← shared SQL database (run once)
 │   ├── csv/                      ← every table as a CSV (public links for pandas)
 │   └── README.md                 ← tables, columns, sample rows, public links, data quirks
 ├── Answers/

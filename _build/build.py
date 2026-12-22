@@ -19,7 +19,7 @@ sys.path.insert(0, str(HERE))
 from qbank import DAYS
 import week1, week2, week3, week4  # noqa: F401  (registers the days)
 
-SCHEMA = (ROOT / "datasets" / "practice_db.sql").read_text()
+SCHEMA = (ROOT / "datasets" / "AvengerMart_Database.sql").read_text()
 pd.set_option("display.width", 120)
 LEVEL_ICON = {"Easy": "🟢 Easy", "Medium": "🟠 Medium", "Hard": "🔴 Hard"}
 
@@ -146,6 +146,19 @@ def auto_input_test(q):
         parts.append("# No separate input data — the Test cell passes the values directly.")
     test = "\n".join(f"print({ast.unparse(c)})" for c in calls)
     return "\n\n".join(parts), test
+DATASET_NAMES = {   # table -> (friendly dataset name, CSV file name)
+    "customers":   ("Customer Master",        "AvengerMart_Customers.csv"),
+    "products":    ("Product Catalogue",      "AvengerMart_Products.csv"),
+    "orders":      ("Orders",                 "AvengerMart_Orders.csv"),
+    "order_items": ("Order Line Items",       "AvengerMart_Order_Items.csv"),
+    "departments": ("Departments",            "AvengerMart_Departments.csv"),
+    "employees":   ("Employee Directory",     "AvengerMart_Employees.csv"),
+    "web_events":  ("Website Funnel Events",  "AvengerMart_Web_Events.csv"),
+    "daily_sales": ("Daily Store Sales",      "AvengerMart_Daily_Store_Sales.csv"),
+    "user_logins": ("User Logins",            "AvengerMart_User_Logins.csv"),
+}
+CSV = {t: f for t, (_, f) in DATASET_NAMES.items()}
+ZIP_NAME = "AvengerMart_Datasets.zip"
 TABLES = [r[0] for r in sqlite3.connect(":memory:").executescript(SCHEMA).execute(
     "SELECT name FROM sqlite_master WHERE type='table' ORDER BY rowid")]
 
@@ -220,16 +233,16 @@ def build_day_v2(d):
 
     # ---------------- Part B: SQL ----------------
     used = [t for t in TABLES if any(t in tables_used(q["sol"]) for q in sq)]
-    day_csvs = " · ".join(f"[{t}.csv](../../datasets/csv/{t}.csv)" for t in used)
+    day_csvs = " · ".join(f"[{CSV[t]}](../../datasets/csv/{CSV[t]})" for t in used)
     part_b = ("\n---\n\n# 🗄️ Part B — SQL\n\n"
-              "> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once "
+              "> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once "
               "(SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). "
               "Write each query, run it, and match the **Expected output** table exactly — same columns, same order.\n"
               "> **CSV files** for today's tables: " + day_csvs + "\n")
     qmd.append(part_b); smd.append("\n---\n\n# 🗄️ Part B — SQL\n")
     for i, q in enumerate(sq, 1):
         res = run_sql(q["sol"])
-        tb = ", ".join(f"[`{t}`](../../datasets/csv/{t}.csv)" for t in tables_used(q["sol"]))
+        tb = ", ".join(f"[`{t}`](../../datasets/csv/{CSV[t]})" for t in tables_used(q["sol"]))
         h = f'<a id="sql-{i}"></a>\n\n## 🗄️ SQL-{i} · {q["title"]}\n\n{meta(q)} · **Table(s):** {tb}\n'
         qmd.append("---\n\n" + h + "\n" + q["text"] + "\n")
         qmd.append("**Expected output:**\n\n" + res + "\n")
@@ -259,7 +272,7 @@ def build_day(d):
            "| # | Question | Level | Language | Type |\n|---|---|---|---|---|"]
     for i, q in enumerate(qs, 1):
         qmd.append(f"| Q{i} | {q['title']} | {q['level']} | {q['lang']} | {q['kind']} |")
-    qmd.append("\n> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). "
+    qmd.append("\n> SQL questions use the shared database in [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql). "
                "Python questions are self-contained — copy the starter code where given.\n")
     smd = [f"# {tag} — Answers\n", f"Questions: [Practise_Questions/{tag}/questions.md](../../Practise_Questions/{tag}/questions.md)\n",
            "> Try every question yourself first. All outputs below were produced by actually running these solutions.\n"]
@@ -318,31 +331,33 @@ def write_readmes():
         rows.append(f"| [{tag}](Practise_Questions/{tag}/questions.md) | {d['title']} | {d['py']} | {d['sql']} |")
     roadmap = "| Day | Theme | Python | SQL |\n|---|---|---|---|\n" + "\n".join(rows)
     con0 = sqlite3.connect(":memory:"); con0.executescript(SCHEMA)
-    ds = ["| Table | Rows | Columns | CSV | SQL |", "|---|---|---|---|---|"]
+    ds = ["| Dataset | SQL table | Rows | Columns | CSV file |", "|---|---|---|---|---|"]
     for t in TABLES:
         cols = [r[1] for r in con0.execute(f"PRAGMA table_info({t})")]
         n = con0.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-        ds.append(f"| `{t}` | {n} | {', '.join(cols)} | [{t}.csv](datasets/csv/{t}.csv) | [practice_db.sql](datasets/practice_db.sql) |")
+        ds.append(f"| **{DATASET_NAMES[t][0]}** | `{t}` | {n} | {', '.join(cols)} | [{CSV[t]}](datasets/csv/{CSV[t]}) |")
+    ds.append(f"\n**All tables in one SQL file:** [AvengerMart_Database.sql](datasets/AvengerMart_Database.sql) · "
+              f"**Everything in one download:** [{ZIP_NAME}](datasets/{ZIP_NAME}) (9 CSVs + SQL file + data guide)")
     readme = (HERE / "README_template.md").read_text().replace("{{ROADMAP}}", roadmap).replace("{{DATASETS}}", "\n".join(ds))
     (ROOT / "README.md").write_text(readme)
 
     con = sqlite3.connect(":memory:"); con.executescript(SCHEMA)
     lines = ["# Practice Database\n",
-             "All SQL questions use **one shared dataset**: [`practice_db.sql`](practice_db.sql) — a small *Avenger Mart* "
+             "All SQL questions use **one shared dataset**: [`AvengerMart_Database.sql`](AvengerMart_Database.sql) — a small *Avenger Mart* "
              "e-commerce + HR database. Load it once and reuse it every day.\n",
              "## Load it\n",
-             "```bash\n# SQLite (no install needed on macOS / most Linux)\nsqlite3 avenger_mart.db < datasets/practice_db.sql\n\n"
-             "# MySQL 8+\nmysql -u <user> -p <database> < datasets/practice_db.sql\n\n"
-             "# PostgreSQL\npsql -d <database> -f datasets/practice_db.sql\n```\n",
+             "```bash\n# SQLite (no install needed on macOS / most Linux)\nsqlite3 avenger_mart.db < datasets/AvengerMart_Database.sql\n\n"
+             "# MySQL 8+\nmysql -u <user> -p <database> < datasets/AvengerMart_Database.sql\n\n"
+             "# PostgreSQL\npsql -d <database> -f datasets/AvengerMart_Database.sql\n```\n",
              "## Public download links\n\n"
              "Every file below is public — open it in a browser, `wget`/`curl` it, or read it straight into pandas.\n\n"
-             f"- Full database (SQL): [{RAW}/practice_db.sql]({RAW}/practice_db.sql)\n"
+             f"- Full database (SQL): [{RAW}/AvengerMart_Database.sql]({RAW}/AvengerMart_Database.sql)\n"
              "- One CSV per table: see the links under each table below (folder [`csv/`](csv/)).\n\n"
              "```python\nimport pandas as pd\n"
              f"BASE = \"{RAW}/csv\"\n"
-             "orders = pd.read_csv(f\"{BASE}/orders.csv\")\ncustomers = pd.read_csv(f\"{BASE}/customers.csv\")\n```\n\n"
+             "orders = pd.read_csv(f\"{BASE}/AvengerMart_Orders.csv\")\ncustomers = pd.read_csv(f\"{BASE}/AvengerMart_Customers.csv\")\n```\n\n"
              "```bash\n# download the SQL file and load it into SQLite\n"
-             f"curl -O {RAW}/practice_db.sql\nsqlite3 avenger_mart.db < practice_db.sql\n```\n",
+             f"curl -O {RAW}/AvengerMart_Database.sql\nsqlite3 avenger_mart.db < AvengerMart_Database.sql\n```\n",
              "Online, no install: paste the file into [sqliteonline.com](https://sqliteonline.com) or [DB Fiddle](https://www.db-fiddle.com).\n",
              "> Expected outputs in this repo were generated with **SQLite 3**. Where MySQL / PostgreSQL syntax differs "
              "(dates, string concatenation, INSTR), the solution file gives the equivalent.\n",
@@ -350,11 +365,11 @@ def write_readmes():
     for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY rowid"):
         cols = [r[1] for r in con.execute(f"PRAGMA table_info({t})")]
         n = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
-        lines.append(f"### `{t}` — {n} rows\n\n`" + "`, `".join(cols) + "`\n\n"
-                     f"CSV: [csv/{t}.csv](csv/{t}.csv) · public link: {RAW}/csv/{t}.csv\n")
+        lines.append(f"### {DATASET_NAMES[t][0]} — table `{t}` — {n} rows\n\n`" + "`, `".join(cols) + "`\n\n"
+                     f"CSV: [csv/{CSV[t]}](csv/{CSV[t]}) · public link: {RAW}/csv/{CSV[t]}\n")
         allrows = con.execute(f"SELECT * FROM {t}")
         (ROOT / "datasets" / "csv").mkdir(exist_ok=True)
-        with open(ROOT / "datasets" / "csv" / f"{t}.csv", "w", newline="") as fh:
+        with open(ROOT / "datasets" / "csv" / CSV[t], "w", newline="") as fh:
             w = csv.writer(fh); w.writerow(cols); w.writerows(allrows.fetchall())
         cur = con.execute(f"SELECT * FROM {t} LIMIT 3")
         lines.append("Sample rows:\n\n" + md_table([d[0] for d in cur.description], cur.fetchall()) + "\n")
@@ -366,7 +381,17 @@ def write_readmes():
                  "- `products`: Water Bottle is inactive and never sold; order lines can be sold below list price.\n"
                  "- `customers` 11 and 12 have never ordered.\n"
                  "- `user_logins`: user 5 has a duplicate login row.\n")
+    lines.insert(2, f"**Download everything at once:** [{ZIP_NAME}]({ZIP_NAME}) — all 9 CSV files, the SQL file and this guide.\n")
     (ROOT / "datasets" / "README.md").write_text("\n".join(lines))
+    import zipfile
+    zpath = ROOT / "datasets" / ZIP_NAME
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in [ROOT / "datasets" / "README.md", ROOT / "datasets" / "AvengerMart_Database.sql"] + \
+                 [ROOT / "datasets" / "csv" / CSV[t] for t in TABLES]:
+            info = zipfile.ZipInfo("AvengerMart_Datasets/" + (f"csv/{f.name}" if f.parent.name == "csv" else f.name),
+                                   date_time=(2025, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, f.read_bytes())
 
 
 write_readmes()

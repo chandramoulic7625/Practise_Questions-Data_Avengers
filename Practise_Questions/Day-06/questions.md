@@ -115,8 +115,8 @@ print(group_anagrams(words))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Customers.csv](../../datasets/csv/AvengerMart_Customers.csv) · [AvengerMart_Products.csv](../../datasets/csv/AvengerMart_Products.csv) · [AvengerMart_Orders.csv](../../datasets/csv/AvengerMart_Orders.csv)
 
 ---
 
@@ -124,7 +124,7 @@ print(group_anagrams(words))
 
 ## 🗄️ SQL-1 · Customers per City
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 Return each `city` with its number of customers as `customers`, highest count first; break ties alphabetically by city.
 
@@ -146,7 +146,7 @@ Return each `city` with its number of customers as `customers`, highest count fi
 
 ## 🗄️ SQL-2 · Orders by Status
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 Return each order `status` with the number of orders as `order_count`, ordered by `order_count` descending.
 
@@ -165,7 +165,7 @@ Return each order `status` with the number of orders as `order_count`, ordered b
 
 ## 🗄️ SQL-3 · Loyal Customers
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 596 – Classes More Than 5 Students · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 596 – Classes More Than 5 Students · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 A customer is called *loyal* when they have placed **more than 2 orders** (of any status).
 Return `customer_id` and `order_count` for loyal customers.
@@ -183,7 +183,7 @@ Return `customer_id` and `order_count` for loyal customers.
 
 ## 🗄️ SQL-4 · Premium Categories
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 Considering **only active products**, return each `category` with `product_count` and `avg_price` (rounded to 2 decimals),
 but keep only categories that have **at least 3 active products** and an average price **above 1000**.

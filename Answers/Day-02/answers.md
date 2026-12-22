@@ -122,7 +122,7 @@ Sam: 0
 
 ## 🗄️ SQL-1 · Unique Customer Cities
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 ```sql
 SELECT DISTINCT city
@@ -150,7 +150,7 @@ ORDER BY city;
 
 ## 🗄️ SQL-2 · Top 3 Expensive Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 ```sql
 SELECT product_name, price
@@ -173,7 +173,7 @@ LIMIT 3;
 
 ## 🗄️ SQL-3 · Latest App Orders
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT order_id, order_date, status
@@ -199,7 +199,7 @@ LIMIT 5;
 
 ## 🗄️ SQL-4 · Second Highest Salary
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 176 – Second Highest Salary · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 176 – Second Highest Salary · **Table(s):** [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT DISTINCT salary AS second_highest_salary

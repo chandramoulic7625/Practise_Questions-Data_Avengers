@@ -21,6 +21,6 @@ def P(level, kind, title, text, sol, calls=None, given=None, ref=None, test=None
 
 
 def S(level, kind, title, text, sol, ref=None, note=None):
-    """SQL question run against datasets/practice_db.sql."""
+    """SQL question run against datasets/AvengerMart_Database.sql."""
     return dict(lang="SQL", level=level, kind=kind, title=title, text=text.strip(),
                 sol=sol.strip(), ref=ref, note=note)

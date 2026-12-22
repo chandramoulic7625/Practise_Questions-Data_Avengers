@@ -140,7 +140,7 @@ print(ship_class(parcels))
 
 ## 🗄️ SQL-1 · Running Revenue Total
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ```sql
 SELECT sale_date, revenue,
@@ -169,7 +169,7 @@ ORDER BY sale_date;
 
 ## 🗄️ SQL-2 · 3-Day Moving Average
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ```sql
 SELECT sale_date, revenue,
@@ -199,7 +199,7 @@ ORDER BY sale_date;
 
 ## 🗄️ SQL-3 · Company-wide 3-Day Trend
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1321 – Restaurant Growth · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1321 – Restaurant Growth · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ```sql
 WITH daily AS (

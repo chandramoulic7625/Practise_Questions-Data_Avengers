@@ -44,7 +44,7 @@ Load a CSV straight into pandas (works once the repo is public):
 ```python
 import pandas as pd
 BASE = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv"
-orders = pd.read_csv(f"{BASE}/orders.csv")
+orders = pd.read_csv(f"{BASE}/AvengerMart_Orders.csv")
 ```
 
 Full details — sample rows, data quirks, load commands: [datasets/README.md](datasets/README.md).
@@ -53,10 +53,10 @@ Full details — sample rows, data quirks, load commands: [datasets/README.md](d
 
 ## How to use this repo
 
-1. **Set up the database once** — load [`datasets/practice_db.sql`](datasets/practice_db.sql)
+1. **Set up the database once** — load [`datasets/AvengerMart_Database.sql`](datasets/AvengerMart_Database.sql)
    (see [datasets/README.md](datasets/README.md) for SQLite / MySQL / PostgreSQL / online options).
    Prefer pandas? Every table is also a public CSV, e.g.
-   `pd.read_csv("https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/orders.csv")`.
+   `pd.read_csv("https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv/AvengerMart_Orders.csv")`.
 2. **Open today's folder** — e.g. [`Practise_Questions/Day-01/questions.md`](Practise_Questions/Day-01/questions.md).
 3. **Solve all 7 questions** before looking anywhere else. Python: Google Colab or Jupyter. SQL: any client.
 4. **Compare** your output with the *Expected output* / *Examples* given under each question.
@@ -93,7 +93,7 @@ Practise_Questions-Data_Avengers/
 │   ├── ...
 │   └── Day-30/questions.md
 ├── datasets/
-│   ├── practice_db.sql           ← shared SQL database (run once)
+│   ├── AvengerMart_Database.sql           ← shared SQL database (run once)
 │   ├── csv/                      ← every table as a CSV (public links for pandas)
 │   └── README.md                 ← tables, columns, sample rows, public links, data quirks
 ├── Answers/

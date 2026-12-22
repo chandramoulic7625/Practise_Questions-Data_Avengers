@@ -172,8 +172,8 @@ Apr    124.0   105.0
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Customers.csv](../../datasets/csv/AvengerMart_Customers.csv) · [AvengerMart_Orders.csv](../../datasets/csv/AvengerMart_Orders.csv) · [AvengerMart_Order_Items.csv](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ---
 
@@ -181,7 +181,7 @@ Apr    124.0   105.0
 
 ## 🗄️ SQL-1 · Monthly Delivered Revenue
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 Return each month (`YYYY-MM`) with the revenue from **delivered** orders as `revenue`, in month order.
 
@@ -202,7 +202,7 @@ Return each month (`YYYY-MM`) with the revenue from **delivered** orders as `rev
 
 ## 🗄️ SQL-2 · Month-over-Month Growth
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 Leadership asks: *how fast is delivered revenue growing each month?* Return `month`, `revenue`, `prev_revenue` and
 `mom_growth_pct` ((revenue − prev) ÷ prev × 100, rounded to 1 decimal).
@@ -224,7 +224,7 @@ Leadership asks: *how fast is delivered revenue growing each month?* Return `mon
 
 ## 🗄️ SQL-3 · Signup Cohorts
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 For each signup month, return `signup_month`, `customers` (how many signed up) and `ordered_within_30d`
 (how many placed their **first** order within 30 days of signing up). Months where nobody converted must still appear.

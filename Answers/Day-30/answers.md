@@ -165,7 +165,7 @@ Best growth: Mar (+50.0% vs Feb). Total: ₹475,000.
 
 ## 🗄️ SQL-1 · Headline KPIs
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT COUNT(DISTINCT o.order_id) AS delivered_orders,
@@ -189,7 +189,7 @@ WHERE o.status = 'delivered';
 
 ## 🗄️ SQL-2 · RFM Table
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 WITH delivered AS (
@@ -230,7 +230,7 @@ ORDER BY monetary DESC;
 
 ## 🗄️ SQL-3 · Repeat Purchase Rate
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 WITH per_customer AS (

@@ -140,7 +140,7 @@ print(merge_slots(slots_2))
 
 ## 🗄️ SQL-1 · Recent Hires
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`departments`](../../datasets/csv/AvengerMart_Departments.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT e.name, d.department_name, e.hire_date
@@ -166,7 +166,7 @@ ORDER BY e.hire_date;
 
 ## 🗄️ SQL-2 · Average Order Value by Channel
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT o.channel,
@@ -195,7 +195,7 @@ ORDER BY o.channel;
 
 ## 🗄️ SQL-3 · Multi-category Buyers
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`products`](../../datasets/csv/products.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`products`](../../datasets/csv/AvengerMart_Products.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT c.name, COUNT(DISTINCT p.category) AS categories

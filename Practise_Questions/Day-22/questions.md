@@ -169,8 +169,8 @@ print(ship_class(parcels))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [daily_sales.csv](../../datasets/csv/daily_sales.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Daily_Store_Sales.csv](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ---
 
@@ -178,7 +178,7 @@ print(ship_class(parcels))
 
 ## 🗄️ SQL-1 · Running Revenue Total
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 For the **Andheri** store, return `sale_date`, `revenue` and `running_total` (cumulative revenue up to that day).
 
@@ -201,7 +201,7 @@ For the **Andheri** store, return `sale_date`, `revenue` and `running_total` (cu
 
 ## 🗄️ SQL-2 · 3-Day Moving Average
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 Daily revenue is noisy. For **Andheri**, return `sale_date`, `revenue` and `moving_avg_3d` — the average of the
 current day and the two previous days (fewer days at the start), rounded to 2 decimals.
@@ -225,7 +225,7 @@ current day and the two previous days (fewer days at the start), rounded to 2 de
 
 ## 🗄️ SQL-3 · Company-wide 3-Day Trend
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1321 – Restaurant Growth · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1321 – Restaurant Growth · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 Combine both stores into one daily total, then return `sale_date`, `total_revenue`, `sum_3d` and `avg_3d`
 (rounded to 2 decimals) over the current and previous two days — but **only from the first date that has a full

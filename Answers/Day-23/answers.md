@@ -148,7 +148,7 @@ print(gap_users(logins))
 
 ## 🗄️ SQL-1 · Every City We Touch
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT TRIM(city) AS city FROM customers
@@ -176,7 +176,7 @@ ORDER BY city;
 
 ## 🗄️ SQL-2 · Cities with Customers and Staff
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT TRIM(city) AS city FROM customers
@@ -204,7 +204,7 @@ ORDER BY city;
 
 ## 🗄️ SQL-3 · UNION vs UNION ALL
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT

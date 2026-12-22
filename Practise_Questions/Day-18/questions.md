@@ -173,8 +173,8 @@ print(prepare(payments))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [orders.csv](../../datasets/csv/orders.csv) · [daily_sales.csv](../../datasets/csv/daily_sales.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Customers.csv](../../datasets/csv/AvengerMart_Customers.csv) · [AvengerMart_Orders.csv](../../datasets/csv/AvengerMart_Orders.csv) · [AvengerMart_Daily_Store_Sales.csv](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 ---
 
@@ -182,7 +182,7 @@ print(prepare(payments))
 
 ## 🗄️ SQL-1 · March Orders
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 Return `order_id` and `order_date` of every order placed in **March 2025**, without using `LIKE` or `SUBSTR`.
 
@@ -201,7 +201,7 @@ Return `order_id` and `order_date` of every order placed in **March 2025**, with
 
 ## 🗄️ SQL-2 · Days to First Purchase
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 How quickly do customers buy after signing up? For every customer who ordered, return `name` and
 `days_to_first_order` (days between `signup_date` and their first order), fastest first.
@@ -227,7 +227,7 @@ How quickly do customers buy after signing up? For every customer who ordered, r
 
 ## 🗄️ SQL-3 · Rising Sales Days
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 197 – Rising Temperature · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 197 – Rising Temperature · **Table(s):** [`daily_sales`](../../datasets/csv/AvengerMart_Daily_Store_Sales.csv)
 
 For the **Andheri** store, return the `sale_date` and `revenue` of every day on which revenue was **higher than on the
 previous calendar day**. Use a self join on the date (no window functions).

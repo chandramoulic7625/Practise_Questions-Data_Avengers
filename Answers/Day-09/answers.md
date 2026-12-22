@@ -127,7 +127,7 @@ print(transpose(rows_2))
 
 ## 🗄️ SQL-1 · Customers Who Never Ordered
 
-**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 183 – Customers Who Never Order · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 183 – Customers Who Never Order · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT c.name
@@ -149,7 +149,7 @@ WHERE o.order_id IS NULL;
 
 ## 🗄️ SQL-2 · Dead Stock
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ```sql
 SELECT p.product_id, p.product_name
@@ -170,7 +170,7 @@ WHERE oi.order_id IS NULL;
 
 ## 🗄️ SQL-3 · Order Count for Every Customer
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT c.name, COUNT(o.order_id) AS order_count

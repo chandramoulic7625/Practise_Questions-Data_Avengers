@@ -160,7 +160,7 @@ print(longest_unique(s_4))
 
 ## 🗄️ SQL-1 · Name Formatting
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 ```sql
 SELECT UPPER(name) AS name_upper, LENGTH(name) AS name_length
@@ -191,7 +191,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-2 · Email Domains
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 ```sql
 SELECT name, SUBSTR(email, INSTR(email, '@') + 1) AS domain
@@ -223,7 +223,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-3 · Fix the Names
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1667 – Fix Names in a Table · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1667 – Fix Names in a Table · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 ```sql
 SELECT customer_id,

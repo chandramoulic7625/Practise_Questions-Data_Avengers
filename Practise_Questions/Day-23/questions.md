@@ -160,8 +160,8 @@ print(gap_users(logins))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [employees.csv](../../datasets/csv/employees.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Customers.csv](../../datasets/csv/AvengerMart_Customers.csv) · [AvengerMart_Employees.csv](../../datasets/csv/AvengerMart_Employees.csv)
 
 ---
 
@@ -169,7 +169,7 @@ print(gap_users(logins))
 
 ## 🗄️ SQL-1 · Every City We Touch
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 Return a single list of every city where we have a customer **or** an employee, without duplicates and
 without stray spaces, in alphabetical order.
@@ -193,7 +193,7 @@ without stray spaces, in alphabetical order.
 
 ## 🗄️ SQL-2 · Cities with Customers and Staff
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 Where do we have **both** customers and employees? Return those cities (trimmed), alphabetically.
 
@@ -214,7 +214,7 @@ Where do we have **both** customers and employees? Return those cities (trimmed)
 
 ## 🗄️ SQL-3 · UNION vs UNION ALL
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 In **one** query, return `union_all_rows` — the number of city rows when customers' and employees' cities are combined
 with `UNION ALL` — and `union_rows` — the number when combined with `UNION` (cities trimmed in both cases).

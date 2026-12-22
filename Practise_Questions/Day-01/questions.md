@@ -155,8 +155,8 @@ for ym in months:
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Customers.csv](../../datasets/csv/AvengerMart_Customers.csv) · [AvengerMart_Products.csv](../../datasets/csv/AvengerMart_Products.csv) · [AvengerMart_Orders.csv](../../datasets/csv/AvengerMart_Orders.csv)
 
 ---
 
@@ -164,7 +164,7 @@ for ym in months:
 
 ## 🗄️ SQL-1 · Electronics Catalogue
 
-**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** Similar to LeetCode 1757 – Recyclable and Low Fat Products · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** Similar to LeetCode 1757 – Recyclable and Low Fat Products · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 Write a query to list the `product_name` and `price` of every product in the **Electronics** category, cheapest first.
 
@@ -183,7 +183,7 @@ Write a query to list the `product_name` and `price` of every product in the **E
 
 ## 🗄️ SQL-2 · Delhi Sign-ups
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 The Delhi city team wants to call every customer from **Delhi**.
 Return the `name` and `signup_date` of these customers, ordered by `signup_date`.
@@ -202,7 +202,7 @@ Return the `name` and `signup_date` of these customers, ordered by `signup_date`
 
 ## 🗄️ SQL-3 · Orders Needing Follow-up
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 The support team only follows up on orders that are **neither successfully completed nor cancelled** —
 the ones still in progress or sent back by the customer.
@@ -223,7 +223,7 @@ Return `order_id` and `status` of these orders, ordered by `order_id`.
 
 ## 🗄️ SQL-4 · Not Referred by Customer 1
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 584 – Find Customer Referee · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 584 – Find Customer Referee · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 Return the `name` of every customer who was **not** referred by customer 1, ordered by `customer_id`.
 

@@ -130,7 +130,7 @@ print(demo())
 
 ## 🗄️ SQL-1 · Premium or Budget
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 ```sql
 SELECT product_name, price,
@@ -160,7 +160,7 @@ ORDER BY price DESC;
 
 ## 🗄️ SQL-2 · Order Outcomes
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT CASE
@@ -188,7 +188,7 @@ ORDER BY orders DESC;
 
 ## 🗄️ SQL-3 · Salary Bands
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 1907 – Count Salary Categories · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 1907 – Count Salary Categories · **Table(s):** [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 SELECT CASE
@@ -220,7 +220,7 @@ ORDER BY band;
 
 ## 🗄️ SQL-4 · Channel Split by Month
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 ```sql
 SELECT SUBSTR(order_date, 1, 7) AS month,

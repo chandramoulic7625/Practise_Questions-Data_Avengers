@@ -150,8 +150,8 @@ print(scale_test(train, test))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Products.csv](../../datasets/csv/AvengerMart_Products.csv) · [AvengerMart_Orders.csv](../../datasets/csv/AvengerMart_Orders.csv) · [AvengerMart_Order_Items.csv](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 ---
 
@@ -159,7 +159,7 @@ print(scale_test(train, test))
 
 ## 🗄️ SQL-1 · Active vs Inactive per Category
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 Return each `category` with `active_products` and `inactive_products` in one row per category.
 
@@ -177,7 +177,7 @@ Return each `category` with `active_products` and `inactive_products` in one row
 
 ## 🗄️ SQL-2 · Customer Feature Table
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/AvengerMart_Orders.csv)
 
 The data science team needs one row per customer **who has ordered**, with features: `total_orders`,
 `delivered_orders`, `has_cancelled` (1 if any order was cancelled, else 0) and `last_order_date`. Order by `customer_id`.
@@ -203,7 +203,7 @@ The data science team needs one row per customer **who has ordered**, with featu
 
 ## 🗄️ SQL-3 · Category × Month Revenue Grid
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1179 – Reformat Department Table · **Table(s):** [`products`](../../datasets/csv/products.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1179 – Reformat Department Table · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv), [`orders`](../../datasets/csv/AvengerMart_Orders.csv), [`order_items`](../../datasets/csv/AvengerMart_Order_Items.csv)
 
 Build a report with one row per `category` and one column per month — `jan_rev` … `jun_rev` — holding **delivered**
 revenue (0 where none). Use conditional aggregation, not six queries.

@@ -166,8 +166,8 @@ print(rotate(single, 0))
 
 # 🗄️ Part B — SQL
 
-> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
-> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [employees.csv](../../datasets/csv/employees.csv)
+> **Database:** load [`datasets/AvengerMart_Database.sql`](../../datasets/AvengerMart_Database.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [AvengerMart_Customers.csv](../../datasets/csv/AvengerMart_Customers.csv) · [AvengerMart_Employees.csv](../../datasets/csv/AvengerMart_Employees.csv)
 
 ---
 
@@ -175,7 +175,7 @@ print(rotate(single, 0))
 
 ## 🗄️ SQL-1 · Missing Salaries
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 Return the `name` of employees whose salary has **not been recorded**.
 
@@ -191,7 +191,7 @@ Return the `name` of employees whose salary has **not been recorded**.
 
 ## 🗄️ SQL-2 · Contact Sheet
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/AvengerMart_Customers.csv)
 
 Create a contact sheet with every customer's `name` and an `email_to_use` column.
 When the email is missing, the sheet should show the text `not provided` instead.
@@ -220,7 +220,7 @@ Order by `customer_id`.
 
 ## 🗄️ SQL-3 · Three Ways to Count
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 In one query on `employees`, return:
 - `total_rows` — number of employees

@@ -150,7 +150,7 @@ print(best_sellers(sales))
 
 ## 🗄️ SQL-1 · Most Expensive per Category
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/AvengerMart_Products.csv)
 
 ```sql
 SELECT category, MAX(price) AS max_price
@@ -173,7 +173,7 @@ ORDER BY category;
 
 ## 🗄️ SQL-2 · Top 2 Earners per Department
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** Similar to LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** Similar to LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/AvengerMart_Departments.csv), [`employees`](../../datasets/csv/AvengerMart_Employees.csv)
 
 ```sql
 WITH ranked AS (
@@ -208,7 +208,7 @@ ORDER BY department_name, salary DESC, name;
 
 ## 🗄️ SQL-3 · Three Days in a Row
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 180 – Consecutive Numbers · **Table(s):** [`user_logins`](../../datasets/csv/user_logins.csv)
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 180 – Consecutive Numbers · **Table(s):** [`user_logins`](../../datasets/csv/AvengerMart_User_Logins.csv)
 
 ```sql
 WITH days AS (
