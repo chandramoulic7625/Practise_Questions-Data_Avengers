@@ -1,5 +1,7 @@
 # Data Avengers Practise Ques 🦸‍♀️📊
 
+*Daily Practice Questions for AI and Analytics from beginning to advanced.*
+
 A **30-day, day-wise coding practice bank** for Data Science & Analytics — built to help us **regain and sharpen
 Python and SQL skills** by solving real questions every day.
 
