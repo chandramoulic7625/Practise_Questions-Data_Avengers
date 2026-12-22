@@ -3,7 +3,7 @@
 Runs every reference solution (SQL on SQLite, Python with pandas/numpy),
 captures the real output, and writes:
   Day-XX/questions.md          questions + examples / expected output
-  solutions/Day-XX_solutions.md reference solutions + verified output
+  Answers/Day-XX/answers.md     reference solutions + verified output
   README.md                    roadmap and how-to
   datasets/README.md           schema overview
 """
@@ -13,6 +13,7 @@ import numpy as np, pandas as pd
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 QDIR = ROOT / "Practise_Questions"
+ADIR = ROOT / "Answers"
 RAW = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets"
 sys.path.insert(0, str(HERE))
 from qbank import DAYS
@@ -71,10 +72,183 @@ def header(i, q):
         f" · **Practice link:** {q['ref']}" if q.get("ref") else "")
 
 
+V2_DAYS = set(range(1, 31))  # every day: separate Python / SQL parts, explicit Input + Test cells
+
+
+def auto_input_test(q):
+    """For questions written with `calls`, lift literal data out of each call into named
+    Input variables and turn the calls into a Test cell of print() statements."""
+    import ast, builtins
+    tree = ast.parse(q["sol"])
+    params, defined = {}, set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            defined.add(node.name)
+        if isinstance(node, ast.FunctionDef):
+            params[node.name] = [a.arg for a in node.args.args]
+    reserved = defined | set(dir(builtins)) | {"pd", "np", "df"}
+
+    def liftable(v):
+        if isinstance(v, (ast.List, ast.Dict, ast.Tuple, ast.Set)):
+            return True
+        if isinstance(v, ast.Constant) and isinstance(v.value, str):
+            return not q["given"]
+        if isinstance(v, ast.Call) and ast.unparse(v.func) in ("np.array", "pd.DataFrame", "pd.Series"):
+            return True
+        return False
+
+    plan = []            # (call_index, arg_slot, param_name, value_src)
+    calls = [ast.parse(c, mode="eval").body for c in q["calls"]]
+    for ci, c in enumerate(calls):
+        if not (isinstance(c, ast.Call) and isinstance(c.func, ast.Name) and c.func.id in params):
+            continue
+        names = params[c.func.id]
+        for ai, a in enumerate(c.args):
+            if ai < len(names) and liftable(a):
+                plan.append((ci, ("arg", ai), names[ai], a))
+        for k in c.keywords:
+            if k.arg and liftable(k.value):
+                plan.append((ci, ("kw", k.arg), k.arg, k.value))
+    uses = {}
+    for _, _, name, _ in plan:
+        uses[name] = uses.get(name, 0) + 1
+    seen, lines = {}, []
+    for ci, slot, name, val in plan:
+        base = name + "_data" if name in reserved else name
+        seen[base] = seen.get(base, 0) + 1
+        var = f"{base}_{seen[base]}" if uses[name] > 1 else base
+        src = ast.unparse(val)
+        if len(src) > 88 and isinstance(val, (ast.List, ast.Tuple)) and val.elts:
+            o, c_ = ("[", "]") if isinstance(val, ast.List) else ("(", ")")
+            src = o + "\n" + "".join(f"    {ast.unparse(e)},\n" for e in val.elts) + c_
+        elif len(src) > 88 and isinstance(val, ast.Dict):
+            src = "{\n" + "".join(f"    {ast.unparse(k)}: {ast.unparse(v)},\n" for k, v in zip(val.keys, val.values)) + "}"
+        lines.append(f"{var} = {src}")
+        c = calls[ci]
+        node = ast.Name(id=var, ctx=ast.Load())
+        if slot[0] == "arg":
+            c.args[slot[1]] = node
+        else:
+            for k in c.keywords:
+                if k.arg == slot[1]:
+                    k.value = node
+    given = q["given"]
+    imports = [imp for tag, imp in (("np.", "import numpy as np"), ("pd.", "import pandas as pd"))
+               if tag in "\n".join(lines) + given and imp not in given]
+    parts = []
+    if imports:
+        parts.append("\n".join(imports))
+    if given:
+        parts.append(given)
+    if lines:
+        parts.append("# Input data\n" + "\n".join(lines))
+    if not parts:
+        parts.append("# No separate input data — the Test cell passes the values directly.")
+    test = "\n".join(f"print({ast.unparse(c)})" for c in calls)
+    return "\n\n".join(parts), test
+TABLES = [r[0] for r in sqlite3.connect(":memory:").executescript(SCHEMA).execute(
+    "SELECT name FROM sqlite_master WHERE type='table' ORDER BY rowid")]
+
+
+def run_py_test(q):
+    """Run input + solution + test code; return what the test code prints."""
+    ns = {"pd": pd, "np": np}
+    with tempfile.TemporaryDirectory() as tmp:
+        cwd = os.getcwd(); os.chdir(tmp)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                exec(q["given"], ns)
+                exec(q["sol"], ns)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                exec(q["test"], ns)
+        finally:
+            os.chdir(cwd)
+    return buf.getvalue().rstrip()
+
+
+def tables_used(sql):
+    import re
+    found = re.findall(r"(?:FROM|JOIN)\s+(\w+)", sql, flags=re.I)
+    return [t for t in TABLES if t in found]
+
+
+def build_day_v2(d):
+    qs = d["qs"]
+    tag = f"Day-{d['n']:02d}"
+    py = [q for q in qs if q["lang"] == "Python"]
+    for q in py:
+        if not q["test"]:
+            q["given"], q["test"] = auto_input_test(q)
+    sq = [q for q in qs if q["lang"] == "SQL"]
+    def mix(group):
+        c = {lv: sum(q["level"] == lv for q in group) for lv in ("Easy", "Medium", "Hard")}
+        return " · ".join(f"{n} {lv}" for lv, n in c.items() if n)
+    qmd = [f"# {tag} — {d['title']}\n",
+           "| | Topic | Questions |\n|---|---|---|\n"
+           f"| 🐍 **Python** | {d['py']} | {len(py)} ({mix(py)}) |\n"
+           f"| 🗄️ **SQL** | {d['sql']} | {len(sq)} ({mix(sq)}) |\n",
+           "**Contents**\n"]
+    for i, q in enumerate(py, 1):
+        qmd.append(f"- 🐍 [PY-{i} · {q['title']}](#py-{i}) — {q['level']} · {q['kind']}")
+    for i, q in enumerate(sq, 1):
+        qmd.append(f"- 🗄️ [SQL-{i} · {q['title']}](#sql-{i}) — {q['level']} · {q['kind']}")
+    smd = [f"# {tag} — Answers\n",
+           f"Questions: [Practise_Questions/{tag}/questions.md](../../Practise_Questions/{tag}/questions.md)\n",
+           "> Try every question yourself first. All outputs below were produced by actually running these solutions.\n"]
+
+    def meta(q):
+        return (f"**Level:** {LEVEL_ICON[q['level']]} · **Type:** {q['kind']}"
+                + (f" · **Practice link:** {q['ref']}" if q.get("ref") else ""))
+
+    # ---------------- Part A: Python ----------------
+    part_a = ("\n---\n\n# 🐍 Part A — Python\n\n"
+              "> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → "
+              "write your function in the next cell → paste the **Test** cell and run it → "
+              "compare with the **Expected output**.\n")
+    qmd.append(part_a); smd.append("\n---\n\n# 🐍 Part A — Python\n")
+    for i, q in enumerate(py, 1):
+        out = run_py_test(q)
+        h = f'<a id="py-{i}"></a>\n\n## 🐍 PY-{i} · {q["title"]}\n\n{meta(q)}\n'
+        qmd.append("---\n\n" + h + "\n" + q["text"] + "\n")
+        qmd.append("**Input** — run this first:\n\n```python\n" + q["given"] + "\n```\n")
+        qmd.append("**Test** — run this after writing your function:\n\n```python\n" + q["test"] + "\n```\n")
+        qmd.append("**Expected output:**\n\n```text\n" + out + "\n```\n")
+        smd.append("---\n\n" + h)
+        smd.append("```python\n" + q["given"] + "\n\n" + q["sol"] + "\n\n" + q["test"] + "\n```\n\n"
+                   "**Verified output:**\n\n```text\n" + out + "\n```\n")
+
+    # ---------------- Part B: SQL ----------------
+    part_b = ("\n---\n\n# 🗄️ Part B — SQL\n\n"
+              "> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once "
+              "(SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). "
+              "Write each query, run it, and match the **Expected output** table exactly — same columns, same order.\n")
+    qmd.append(part_b); smd.append("\n---\n\n# 🗄️ Part B — SQL\n")
+    for i, q in enumerate(sq, 1):
+        res = run_sql(q["sol"])
+        tb = ", ".join(f"`{t}`" for t in tables_used(q["sol"]))
+        h = f'<a id="sql-{i}"></a>\n\n## 🗄️ SQL-{i} · {q["title"]}\n\n{meta(q)} · **Table(s):** {tb}\n'
+        qmd.append("---\n\n" + h + "\n" + q["text"] + "\n")
+        qmd.append("**Expected output:**\n\n" + res + "\n")
+        smd.append("---\n\n" + h)
+        smd.append("```sql\n" + q["sol"] + "\n```\n\n**Output:**\n\n" + res + "\n")
+        if q.get("note"):
+            smd.append("> 💡 " + q["note"] + "\n")
+    (QDIR / tag).mkdir(parents=True, exist_ok=True)
+    (QDIR / tag / "questions.md").write_text("\n".join(qmd) + "\n")
+    qmd.append(f"\n---\n\n✅ Done? Check your work in [Answers/{tag}/answers.md](../../Answers/{tag}/answers.md)\n")
+    (QDIR / tag / "questions.md").write_text("\n".join(qmd) + "\n")
+    (ADIR / tag).mkdir(parents=True, exist_ok=True)
+    (ADIR / tag / "answers.md").write_text("\n".join(smd) + "\n")
+    return qs
+
+
 def build_day(d):
     qs = d["qs"]
     levels = [q["level"] for q in qs]
     assert levels == ["Easy"] * 3 + ["Medium"] * 2 + ["Hard"] * 2, (d["n"], levels)
+    if d["n"] in V2_DAYS:
+        return build_day_v2(d)
     tag = f"Day-{d['n']:02d}"
     qmd = [f"# {tag} — {d['title']}\n",
            f"**Python topic:** {d['py']}  \n**SQL topic:** {d['sql']}  \n"
@@ -84,7 +258,7 @@ def build_day(d):
         qmd.append(f"| Q{i} | {q['title']} | {q['level']} | {q['lang']} | {q['kind']} |")
     qmd.append("\n> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). "
                "Python questions are self-contained — copy the starter code where given.\n")
-    smd = [f"# {tag} — Solutions\n", f"Questions: [../Practise_Questions/{tag}/questions.md](../Practise_Questions/{tag}/questions.md)\n",
+    smd = [f"# {tag} — Answers\n", f"Questions: [Practise_Questions/{tag}/questions.md](../../Practise_Questions/{tag}/questions.md)\n",
            "> Try every question yourself first. All outputs below were produced by actually running these solutions.\n"]
 
     for i, q in enumerate(qs, 1):
@@ -106,8 +280,10 @@ def build_day(d):
             smd.append("```python\n" + code + "\n```\n\n**Verified output:**\n\n```python\n" + ex + "\n```\n")
     (QDIR / tag).mkdir(parents=True, exist_ok=True)
     (QDIR / tag / "questions.md").write_text("\n".join(qmd) + "\n")
-    (ROOT / "solutions").mkdir(exist_ok=True)
-    (ROOT / "solutions" / f"{tag}_solutions.md").write_text("\n".join(smd) + "\n")
+    qmd.append(f"\n---\n\n✅ Done? Check your work in [Answers/{tag}/answers.md](../../Answers/{tag}/answers.md)\n")
+    (QDIR / tag / "questions.md").write_text("\n".join(qmd) + "\n")
+    (ADIR / tag).mkdir(parents=True, exist_ok=True)
+    (ADIR / tag / "answers.md").write_text("\n".join(smd) + "\n")
     return qs
 
 

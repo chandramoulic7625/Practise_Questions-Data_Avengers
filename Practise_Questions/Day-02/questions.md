@@ -1,26 +1,33 @@
 # Day-02 — Loops & Sorting
 
-**Python topic:** for / while loops, range  
-**SQL topic:** ORDER BY, LIMIT, DISTINCT  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | for / while loops, range | 3 (1 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | ORDER BY, LIMIT, DISTINCT | 4 (2 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Fizz Buzz Sale Tags | Easy | Python | Direct |
-| Q2 | Unique Customer Cities | Easy | SQL | Direct |
-| Q3 | Top 3 Expensive Products | Easy | SQL | Direct |
-| Q4 | Running Revenue | Medium | Python | Data-based |
-| Q5 | Latest App Orders | Medium | SQL | Indirect |
-| Q6 | Longest Step Streak | Hard | Python | Situation-based |
-| Q7 | Second Highest Salary | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Fizz Buzz Sale Tags](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Running Revenue](#py-2) — Medium · Data-based
+- 🐍 [PY-3 · Longest Step Streak](#py-3) — Hard · Situation-based
+- 🗄️ [SQL-1 · Unique Customer Cities](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Top 3 Expensive Products](#sql-2) — Easy · Direct
+- 🗄️ [SQL-3 · Latest App Orders](#sql-3) — Medium · Indirect
+- 🗄️ [SQL-4 · Second Highest Salary](#sql-4) — Hard · Tricky
 
 ---
 
-### Q1. Fizz Buzz Sale Tags
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct · **Practice link:** LeetCode 412 – Fizz Buzz
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Fizz Buzz Sale Tags
+
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 412 – Fizz Buzz
 
 For every number from 1 to `n`, create a tag:
 - `"FizzBuzz"` if divisible by both 3 and 5
@@ -30,18 +37,107 @@ For every number from 1 to `n`, create a tag:
 
 Write `fizz_buzz(n)` that returns the list of tags.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> fizz_buzz(15)
+# Number of shelf slots to tag
+n = 15
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(fizz_buzz(n))
+```
+
+**Expected output:**
+
+```text
 ['1', '2', 'Fizz', '4', 'Buzz', 'Fizz', '7', '8', 'Fizz', 'Buzz', '11', 'Fizz', '13', '14', 'FizzBuzz']
 ```
 
 ---
 
-### Q2. Unique Customer Cities
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Running Revenue
+
+**Level:** 🟠 Medium · **Type:** Data-based · **Practice link:** LeetCode 1480 – Running Sum of 1d Array
+
+Given a list of daily revenues, return a list where each element is the total revenue **up to and including** that day.
+
+**Input** — run this first:
+
+```python
+# Andheri store revenue, 2025-06-01 to 2025-06-08 (from the daily_sales table)
+andheri_revenue = [12000, 15000, 11000, 18000, 17500, 21000, 9000, 16000]
+
+# A store that opened yesterday
+new_store_revenue = [5000]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(running_sum(andheri_revenue))
+print(running_sum(new_store_revenue))
+```
+
+**Expected output:**
+
+```text
+[12000, 27000, 38000, 56000, 73500, 94500, 103500, 119500]
+[5000]
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Longest Step Streak
+
+**Level:** 🔴 Hard · **Type:** Situation-based · **Practice link:** Similar to LeetCode 485 – Max Consecutive Ones
+
+A fitness app stores daily step counts. Write `longest_streak(steps, goal)` that returns the length of the
+**longest run of consecutive days** on which the step count was at least `goal`.
+
+**Input** — run this first:
+
+```python
+# Daily step counts for two users over the same days
+riya_steps = [8000, 12000, 10500, 4000, 11000, 10000, 10001, 9999]
+sam_steps = [500, 600]
+goal = 10000
+```
+
+**Test** — run this after writing your function:
+
+```python
+print("Riya:", longest_streak(riya_steps, goal))
+print("Sam:", longest_streak(sam_steps, goal))
+```
+
+**Expected output:**
+
+```text
+Riya: 3
+Sam: 0
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Unique Customer Cities
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`
 
 Return every distinct `city` from the `customers` table in alphabetical order.
 
@@ -59,9 +155,11 @@ Return every distinct `city` from the `customers` table in alphabetical order.
 
 ---
 
-### Q3. Top 3 Expensive Products
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🗄️ SQL-2 · Top 3 Expensive Products
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return the `product_name` and `price` of the 3 most expensive products, highest price first.
 
@@ -75,26 +173,11 @@ Return the `product_name` and `price` of the 3 most expensive products, highest 
 
 ---
 
-### Q4. Running Revenue
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Data-based · **Practice link:** LeetCode 1480 – Running Sum of 1d Array
+## 🗄️ SQL-3 · Latest App Orders
 
-Given a list of daily revenues, return a list where each element is the total revenue **up to and including** that day.
-
-**Examples:**
-
-```python
->>> running_sum([12000, 15000, 11000, 18000])
-[12000, 27000, 38000, 56000]
->>> running_sum([5])
-[5]
-```
-
----
-
-### Q5. Latest App Orders
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Indirect
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `orders`
 
 The app team wants to look at the **five most recent** orders that came through their channel.
 Return `order_id`, `order_date` and `status`, newest first.
@@ -111,27 +194,11 @@ Return `order_id`, `order_date` and `status`, newest first.
 
 ---
 
-### Q6. Longest Step Streak
+<a id="sql-4"></a>
 
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Situation-based · **Practice link:** Similar to LeetCode 485 – Max Consecutive Ones
+## 🗄️ SQL-4 · Second Highest Salary
 
-A fitness app stores daily step counts. Write `longest_streak(steps, goal)` that returns the length of the
-**longest run of consecutive days** on which the step count was at least `goal`.
-
-**Examples:**
-
-```python
->>> longest_streak([8000, 12000, 10500, 4000, 11000, 10000, 10001, 9999], 10000)
-3
->>> longest_streak([500, 600], 10000)
-0
-```
-
----
-
-### Q7. Second Highest Salary
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** LeetCode 176 – Second Highest Salary
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 176 – Second Highest Salary · **Table(s):** `employees`
 
 Return the **second highest distinct salary** from `employees` as `second_highest_salary`.
 
@@ -142,4 +209,9 @@ Watch out: two employees may share the same salary, and some salaries are missin
 | second_highest_salary |
 |---|
 | 160000 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-02/answers.md](../../Answers/Day-02/answers.md)
 

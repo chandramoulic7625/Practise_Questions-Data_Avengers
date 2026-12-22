@@ -1,31 +1,38 @@
 # Day-26 — Visual-ready Data & Growth Metrics
 
-**Python topic:** Preparing data for charts (matplotlib), histograms, indexing to 100  
-**SQL topic:** Monthly revenue, month-over-month growth, signup cohorts  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Preparing data for charts (matplotlib), histograms, indexing to 100 | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Monthly revenue, month-over-month growth, signup cohorts | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Bar-chart Data | Easy | Python | Direct |
-| Q2 | Monthly Delivered Revenue | Easy | SQL | Direct |
-| Q3 | Histogram Buckets | Easy | Python | Data-based |
-| Q4 | Month-over-Month Growth | Medium | SQL | Situation-based |
-| Q5 | Cumulative Sign-ups Line | Medium | Python | Indirect |
-| Q6 | Signup Cohorts | Hard | SQL | Tricky |
-| Q7 | Index to 100 | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Bar-chart Data](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Histogram Buckets](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Cumulative Sign-ups Line](#py-3) — Medium · Indirect
+- 🐍 [PY-4 · Index to 100](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Monthly Delivered Revenue](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Month-over-Month Growth](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · Signup Cohorts](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Bar-chart Data
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Bar-chart Data
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `bar_data(df)` that returns revenue (`price × units`) per category as a Series sorted **highest first** —
 ready for `bar_data(df).plot(kind='bar')`. (Plot it yourself in your notebook.)
 
-**Starter code:**
+**Input** — run this first:
 
 ```python
 import pandas as pd
@@ -36,21 +43,144 @@ sales = pd.DataFrame({
 })
 ```
 
-**Examples:**
+**Test** — run this after writing your function:
 
 ```python
->>> bar_data(sales)
+print(bar_data(sales))
+```
+
+**Expected output:**
+
+```text
 category
 Electronics    14790
 Home            9384
 Stationery      3735
+dtype: int64
 ```
 
 ---
 
-### Q2. Monthly Delivered Revenue
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Histogram Buckets
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `age_buckets(ages)` that returns how many ages fall into the bins 18–25, 25–35, 35–45 and 45–60, using
+`np.histogram`. (Each bin includes its left edge; the last bin also includes 60.)
+
+**Input** — run this first:
+
+```python
+# Input data
+ages = [19, 22, 25, 31, 34, 35, 41, 44, 52, 60, 23]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(age_buckets(ages))
+```
+
+**Expected output:**
+
+```text
+[3, 3, 3, 2]
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Cumulative Sign-ups Line
+
+**Level:** 🟠 Medium · **Type:** Indirect
+
+The board deck needs a line chart of **total customers to date** at the end of each month.
+Write `cumulative_signups(dates)` that returns a Series indexed by month (`YYYY-MM`) with the running total.
+
+**Input** — run this first:
+
+```python
+# Input data
+dates = [
+    '2025-01-05',
+    '2025-01-12',
+    '2025-02-03',
+    '2025-02-14',
+    '2025-03-01',
+    '2025-03-09',
+    '2025-03-20',
+    '2025-05-05',
+]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(cumulative_signups(dates))
+```
+
+**Expected output:**
+
+```text
+2025-01    2
+2025-02    4
+2025-03    7
+2025-05    8
+Name: count, dtype: int64
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Index to 100
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+Two KPIs live on very different scales (revenue in lakhs, app ratings around 4). Plotting them on one axis hides the
+rating trend. Write `index_100(df)` that rescales **every column** so its first value is 100, rounded to 1 decimal.
+
+**Input** — run this first:
+
+```python
+import pandas as pd
+kpis = pd.DataFrame({"revenue": [250000, 275000, 260000, 310000], "rating": [4.0, 4.1, 4.3, 4.2]},
+                    index=["Jan", "Feb", "Mar", "Apr"])
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(index_100(kpis))
+```
+
+**Expected output:**
+
+```text
+     revenue  rating
+Jan    100.0   100.0
+Feb    110.0   102.5
+Mar    104.0   107.5
+Apr    124.0   105.0
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Monthly Delivered Revenue
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`, `order_items`
 
 Return each month (`YYYY-MM`) with the revenue from **delivered** orders as `revenue`, in month order.
 
@@ -67,25 +197,11 @@ Return each month (`YYYY-MM`) with the revenue from **delivered** orders as `rev
 
 ---
 
-### Q3. Histogram Buckets
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Month-over-Month Growth
 
-Write `age_buckets(ages)` that returns how many ages fall into the bins 18–25, 25–35, 35–45 and 45–60, using
-`np.histogram`. (Each bin includes its left edge; the last bin also includes 60.)
-
-**Examples:**
-
-```python
->>> age_buckets([19, 22, 25, 31, 34, 35, 41, 44, 52, 60, 23])
-[3, 3, 3, 2]
-```
-
----
-
-### Q4. Month-over-Month Growth
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`, `order_items`
 
 Leadership asks: *how fast is delivered revenue growing each month?* Return `month`, `revenue`, `prev_revenue` and
 `mom_growth_pct` ((revenue − prev) ÷ prev × 100, rounded to 1 decimal).
@@ -103,28 +219,11 @@ Leadership asks: *how fast is delivered revenue growing each month?* Return `mon
 
 ---
 
-### Q5. Cumulative Sign-ups Line
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Indirect
+## 🗄️ SQL-3 · Signup Cohorts
 
-The board deck needs a line chart of **total customers to date** at the end of each month.
-Write `cumulative_signups(dates)` that returns a Series indexed by month (`YYYY-MM`) with the running total.
-
-**Examples:**
-
-```python
->>> cumulative_signups(['2025-01-05', '2025-01-12', '2025-02-03', '2025-02-14', '2025-03-01', '2025-03-09', '2025-03-20', '2025-05-05'])
-2025-01    2
-2025-02    4
-2025-03    7
-2025-05    8
-```
-
----
-
-### Q6. Signup Cohorts
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `orders`
 
 For each signup month, return `signup_month`, `customers` (how many signed up) and `ordered_within_30d`
 (how many placed their **first** order within 30 days of signing up). Months where nobody converted must still appear.
@@ -140,31 +239,8 @@ For each signup month, return `signup_month`, `customers` (how many signed up) a
 | 2025-05 | 2 | 1 |
 | 2025-06 | 1 | 0 |
 
+
 ---
 
-### Q7. Index to 100
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-Two KPIs live on very different scales (revenue in lakhs, app ratings around 4). Plotting them on one axis hides the
-rating trend. Write `index_100(df)` that rescales **every column** so its first value is 100, rounded to 1 decimal.
-
-**Starter code:**
-
-```python
-import pandas as pd
-kpis = pd.DataFrame({"revenue": [250000, 275000, 260000, 310000], "rating": [4.0, 4.1, 4.3, 4.2]},
-                    index=["Jan", "Feb", "Mar", "Apr"])
-```
-
-**Examples:**
-
-```python
->>> index_100(kpis)
-     revenue  rating
-Jan    100.0   100.0
-Feb    110.0   102.5
-Mar    104.0   107.5
-Apr    124.0   105.0
-```
+✅ Done? Check your work in [Answers/Day-26/answers.md](../../Answers/Day-26/answers.md)
 

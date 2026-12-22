@@ -1,46 +1,150 @@
 # Day-08 — Functions & INNER JOIN
 
-**Python topic:** Functions, default arguments, *args  
-**SQL topic:** INNER JOIN (2 and 3 tables)  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Functions, default arguments, *args | 3 (1 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | INNER JOIN (2 and 3 tables) | 4 (2 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Final Price with Defaults | Easy | Python | Direct |
-| Q2 | June Orders with Names | Easy | SQL | Direct |
-| Q3 | Employees with Department | Easy | SQL | Data-based |
-| Q4 | Average Rating, Any Number of Inputs | Medium | Python | Indirect |
-| Q5 | Revenue by Category | Medium | SQL | Situation-based |
-| Q6 | The Shared Shopping Cart Bug | Hard | Python | Tricky |
-| Q7 | Top Spender | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Final Price with Defaults](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Average Rating, Any Number of Inputs](#py-2) — Medium · Indirect
+- 🐍 [PY-3 · The Shared Shopping Cart Bug](#py-3) — Hard · Tricky
+- 🗄️ [SQL-1 · June Orders with Names](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Employees with Department](#sql-2) — Easy · Data-based
+- 🗄️ [SQL-3 · Revenue by Category](#sql-3) — Medium · Situation-based
+- 🗄️ [SQL-4 · Top Spender](#sql-4) — Hard · Tricky
 
 ---
 
-### Q1. Final Price with Defaults
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Final Price with Defaults
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `final_price(price, discount=0, tax=0.18)` that applies the discount percentage first and then the tax rate.
 Return the result rounded to 2 decimals.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> final_price(1000)
+# No separate input data — the Test cell passes the values directly.
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(final_price(1000))
+print(final_price(1000, 10))
+print(final_price(1000, discount=10, tax=0.05))
+```
+
+**Expected output:**
+
+```text
 1180.0
->>> final_price(1000, 10)
 1062.0
->>> final_price(1000, discount=10, tax=0.05)
 945.0
 ```
 
 ---
 
-### Q2. June Orders with Names
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Average Rating, Any Number of Inputs
+
+**Level:** 🟠 Medium · **Type:** Indirect
+
+Ratings arrive one by one, and the number of ratings is not fixed. Write `average_rating(*ratings)` that returns the
+average rounded to 1 decimal, or `0` when no rating was passed.
+
+**Input** — run this first:
+
+```python
+# No separate input data — the Test cell passes the values directly.
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(average_rating(4, 5, 3))
+print(average_rating(5))
+print(average_rating())
+```
+
+**Expected output:**
+
+```text
+4.0
+5.0
+0
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · The Shared Shopping Cart Bug
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+A teammate wrote this function. Calling it twice for two **different** customers returns `['pen', 'book']` the second time.
+
+```python
+def add_item(item, cart=[]):
+    cart.append(item)
+    return cart
+```
+
+Explain the bug and write a fixed `add_item(item, cart=None)` so that each call without a cart starts a new cart.
+
+**Input** — run this first:
+
+```python
+# Input data
+item_1 = 'pen'
+item_2 = 'book'
+item_3 = 'mug'
+cart = ['lamp']
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(add_item(item_1))
+print(add_item(item_2))
+print(add_item(item_3, cart))
+```
+
+**Expected output:**
+
+```text
+['pen']
+['book']
+['lamp', 'mug']
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · June Orders with Names
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`, `orders`
 
 Return `order_id`, the customer's `name` and `order_date` for every order placed in **June 2025**, ordered by `order_id`.
 
@@ -55,9 +159,11 @@ Return `order_id`, the customer's `name` and `order_date` for every order placed
 
 ---
 
-### Q3. Employees with Department
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Data-based
+## 🗄️ SQL-2 · Employees with Department
+
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `departments`, `employees`
 
 Return each employee's `name` with their `department_name`, ordered by `emp_id`.
 Only employees who belong to a department should appear.
@@ -81,29 +187,11 @@ Only employees who belong to a department should appear.
 
 ---
 
-### Q4. Average Rating, Any Number of Inputs
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Indirect
+## 🗄️ SQL-3 · Revenue by Category
 
-Ratings arrive one by one, and the number of ratings is not fixed. Write `average_rating(*ratings)` that returns the
-average rounded to 1 decimal, or `0` when no rating was passed.
-
-**Examples:**
-
-```python
->>> average_rating(4, 5, 3)
-4.0
->>> average_rating(5)
-5.0
->>> average_rating()
-0
-```
-
----
-
-### Q5. Revenue by Category
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `products`, `order_items`
 
 The category managers want to know how much each category has sold across **all** order lines.
 Return `category` and `revenue` (`quantity × unit_price`), highest revenue first.
@@ -118,36 +206,11 @@ Return `category` and `revenue` (`quantity × unit_price`), highest revenue firs
 
 ---
 
-### Q6. The Shared Shopping Cart Bug
+<a id="sql-4"></a>
 
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
+## 🗄️ SQL-4 · Top Spender
 
-A teammate wrote this function. Calling it twice for two **different** customers returns `['pen', 'book']` the second time.
-
-```python
-def add_item(item, cart=[]):
-    cart.append(item)
-    return cart
-```
-
-Explain the bug and write a fixed `add_item(item, cart=None)` so that each call without a cart starts a new cart.
-
-**Examples:**
-
-```python
->>> add_item('pen')
-['pen']
->>> add_item('book')
-['book']
->>> add_item('mug', ['lamp'])
-['lamp', 'mug']
-```
-
----
-
-### Q7. Top Spender
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `orders`, `order_items`
 
 Find the customer who spent the most on **delivered** orders.
 Return `name` and `total_spent` (sum of `quantity × unit_price`).
@@ -157,4 +220,9 @@ Return `name` and `total_spent` (sum of `quantity × unit_price`).
 | name | total_spent |
 |---|---|
 | Aarav Mehta | 7988 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-08/answers.md](../../Answers/Day-08/answers.md)
 

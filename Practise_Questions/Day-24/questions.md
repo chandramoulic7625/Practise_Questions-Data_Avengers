@@ -1,42 +1,161 @@
 # Day-24 — Descriptive Statistics & SQL Cleaning
 
-**Python topic:** mean / median / mode, percentiles, IQR and z-score outliers  
-**SQL topic:** TRIM, LOWER, CAST, integer division, duplicate removal  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | mean / median / mode, percentiles, IQR and z-score outliers | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | TRIM, LOWER, CAST, integer division, duplicate removal | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Centre of the Data | Easy | Python | Direct |
-| Q2 | Clean Contact View | Easy | SQL | Direct |
-| Q3 | 90th Percentile Delivery Time | Easy | Python | Data-based |
-| Q4 | IQR Outliers | Medium | Python | Situation-based |
-| Q5 | The Integer Division Trap | Medium | SQL | Indirect |
-| Q6 | Which Standard Deviation? | Hard | Python | Tricky |
-| Q7 | Duplicate Logins to Delete | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Centre of the Data](#py-1) — Easy · Direct
+- 🐍 [PY-2 · 90th Percentile Delivery Time](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · IQR Outliers](#py-3) — Medium · Situation-based
+- 🐍 [PY-4 · Which Standard Deviation?](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Clean Contact View](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · The Integer Division Trap](#sql-2) — Medium · Indirect
+- 🗄️ [SQL-3 · Duplicate Logins to Delete](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Centre of the Data
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Centre of the Data
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `centre_stats(values)` that returns `(mean, median, mode)` with the mean rounded to 2 decimals.
 Use the `statistics` module.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> centre_stats([3, 5, 5, 8, 9, 40])
+# Input data
+values = [3, 5, 5, 8, 9, 40]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(centre_stats(values))
+```
+
+**Expected output:**
+
+```text
 (11.67, 6.5, 5)
 ```
 
 ---
 
-### Q2. Clean Contact View
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · 90th Percentile Delivery Time
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `p90(minutes)` that returns the 90th percentile of delivery times (in minutes) using NumPy, rounded to 1 decimal.
+
+**Input** — run this first:
+
+```python
+# Input data
+minutes = [22, 25, 31, 28, 35, 40, 26, 90, 33, 29]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(p90(minutes))
+```
+
+**Expected output:**
+
+```text
+45.0
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · IQR Outliers
+
+**Level:** 🟠 Medium · **Type:** Situation-based
+
+Ops wants to flag unusual delivery times. Using the IQR rule (outlier if below Q1 − 1.5·IQR or above Q3 + 1.5·IQR,
+with NumPy's default percentiles), write `iqr_outliers(values)` that returns the outliers in their original order.
+
+**Input** — run this first:
+
+```python
+# Input data
+values = [22, 25, 31, 28, 35, 40, 26, 90, 33, 29, 2]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(iqr_outliers(values))
+```
+
+**Expected output:**
+
+```text
+[90, 2]
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Which Standard Deviation?
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+pandas and NumPy give **different** standard deviations for the same data by default.
+Write `std_check(values)` that returns `(pandas_std, numpy_std, outliers)`:
+- both std values rounded to 2 decimals
+- `outliers` = values whose z-score, using the **population** std (NumPy default), is greater than 2 in absolute value
+
+**Input** — run this first:
+
+```python
+# Input data
+values = [10, 12, 11, 13, 12, 11, 30, 12]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(std_check(values))
+```
+
+**Expected output:**
+
+```text
+(6.58, 6.15, [30])
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Clean Contact View
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`
 
 Return `customer_id`, `city` with spaces trimmed and `email` in lower case for customers who have an email.
 Order by `customer_id`.
@@ -58,40 +177,11 @@ Order by `customer_id`.
 
 ---
 
-### Q3. 90th Percentile Delivery Time
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · The Integer Division Trap
 
-Write `p90(minutes)` that returns the 90th percentile of delivery times (in minutes) using NumPy, rounded to 1 decimal.
-
-**Examples:**
-
-```python
->>> p90([22, 25, 31, 28, 35, 40, 26, 90, 33, 29])
-45.0
-```
-
----
-
-### Q4. IQR Outliers
-
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Situation-based
-
-Ops wants to flag unusual delivery times. Using the IQR rule (outlier if below Q1 − 1.5·IQR or above Q3 + 1.5·IQR,
-with NumPy's default percentiles), write `iqr_outliers(values)` that returns the outliers in their original order.
-
-**Examples:**
-
-```python
->>> iqr_outliers([22, 25, 31, 28, 35, 40, 26, 90, 33, 29, 2])
-[90, 2]
-```
-
----
-
-### Q5. The Integer Division Trap
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Indirect
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `order_items`
 
 A dashboard shows **average units per order line** as a whole number, but finance's spreadsheet has decimals.
 Return `avg_units_dashboard` computed as `SUM(quantity) / COUNT(*)` and `avg_units_correct` rounded to 2 decimals.
@@ -105,27 +195,11 @@ Why do they differ?
 
 ---
 
-### Q6. Which Standard Deviation?
+<a id="sql-3"></a>
 
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
+## 🗄️ SQL-3 · Duplicate Logins to Delete
 
-pandas and NumPy give **different** standard deviations for the same data by default.
-Write `std_check(values)` that returns `(pandas_std, numpy_std, outliers)`:
-- both std values rounded to 2 decimals
-- `outliers` = values whose z-score, using the **population** std (NumPy default), is greater than 2 in absolute value
-
-**Examples:**
-
-```python
->>> std_check([10, 12, 11, 13, 12, 11, 30, 12])
-(6.58, 6.15, [30])
-```
-
----
-
-### Q7. Duplicate Logins to Delete
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** Similar to LeetCode 196 – Delete Duplicate Emails
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 196 – Delete Duplicate Emails · **Table(s):** `user_logins`
 
 `user_logins` should have at most one row per user per day. Return the `login_id`s that must be **deleted** so that
 only the row with the smallest `login_id` survives for each (user, day). Write it as a SELECT.
@@ -135,4 +209,9 @@ only the row with the smallest `login_id` survives for each (user, day). Write i
 | login_id |
 |---|
 | 14 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-24/answers.md](../../Answers/Day-24/answers.md)
 

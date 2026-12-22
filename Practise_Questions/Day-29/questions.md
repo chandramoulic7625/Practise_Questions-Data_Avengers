@@ -1,44 +1,170 @@
 # Day-29 — Mock Interview Day
 
-**Python topic:** Classic interview problems (arrays, hashing, strings)  
-**SQL topic:** Classic interview SQL (Nth highest, top-N, rates)  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Classic interview problems (arrays, hashing, strings) | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Classic interview SQL (Nth highest, top-N, rates) | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Missing Invoice Number | Easy | Python | Direct |
-| Q2 | Third Highest Salary | Easy | SQL | Direct |
-| Q3 | First Unique Character | Easy | Python | Data-based |
-| Q4 | Top 3 Salaries per Department | Medium | SQL | Situation-based |
-| Q5 | Top k Frequent Products | Medium | Python | Data-based |
-| Q6 | First Orders Delivered | Hard | SQL | Situation-based |
-| Q7 | Product of Everything Else | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Missing Invoice Number](#py-1) — Easy · Direct
+- 🐍 [PY-2 · First Unique Character](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Top k Frequent Products](#py-3) — Medium · Data-based
+- 🐍 [PY-4 · Product of Everything Else](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Third Highest Salary](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Top 3 Salaries per Department](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · First Orders Delivered](#sql-3) — Hard · Situation-based
 
 ---
 
-### Q1. Missing Invoice Number
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct · **Practice link:** LeetCode 268 – Missing Number
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Missing Invoice Number
+
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 268 – Missing Number
 
 Invoice numbers `0..n` were issued, but one is missing from the list of `n` numbers. Write `missing_number(nums)`
 that finds it in O(n) time and O(1) extra space.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> missing_number([3, 0, 1])
+# Input data
+nums_1 = [3, 0, 1]
+nums_2 = [9, 6, 4, 2, 3, 5, 7, 0, 1]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(missing_number(nums_1))
+print(missing_number(nums_2))
+```
+
+**Expected output:**
+
+```text
 2
->>> missing_number([9, 6, 4, 2, 3, 5, 7, 0, 1])
 8
 ```
 
 ---
 
-### Q2. Third Highest Salary
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct · **Practice link:** LeetCode 177 – Nth Highest Salary
+## 🐍 PY-2 · First Unique Character
+
+**Level:** 🟢 Easy · **Type:** Data-based · **Practice link:** LeetCode 387 – First Unique Character in a String
+
+Write `first_unique(s)` that returns the index of the first character that appears exactly once, or −1.
+
+**Input** — run this first:
+
+```python
+# Input data
+s_1 = 'leetcode'
+s_2 = 'loveleetcode'
+s_3 = 'aabb'
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(first_unique(s_1))
+print(first_unique(s_2))
+print(first_unique(s_3))
+```
+
+**Expected output:**
+
+```text
+0
+2
+-1
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Top k Frequent Products
+
+**Level:** 🟠 Medium · **Type:** Data-based · **Practice link:** LeetCode 347 – Top K Frequent Elements
+
+Write `top_k(items, k)` that returns the `k` most frequent items, most frequent first (ties broken alphabetically).
+
+**Input** — run this first:
+
+```python
+# Input data
+items = ['mug', 'pen', 'mug', 'lamp', 'pen', 'mug', 'hub', 'hub']
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(top_k(items, 2))
+```
+
+**Expected output:**
+
+```text
+['mug', 'hub']
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Product of Everything Else
+
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 238 – Product of Array Except Self
+
+Write `except_self(nums)` that returns a list where each element is the product of all **other** elements.
+Do it in O(n) **without division** (the list may contain zeros).
+
+**Input** — run this first:
+
+```python
+# Input data
+nums_1 = [1, 2, 3, 4]
+nums_2 = [-1, 1, 0, -3, 3]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(except_self(nums_1))
+print(except_self(nums_2))
+```
+
+**Expected output:**
+
+```text
+[24, 12, 8, 6]
+[0, 0, 9, 0, 0]
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Third Highest Salary
+
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 177 – Nth Highest Salary · **Table(s):** `employees`
 
 Return the **third highest distinct salary** as `third_highest_salary`. Use `DENSE_RANK()`.
 
@@ -50,28 +176,11 @@ Return the **third highest distinct salary** as `third_highest_salary`. Use `DEN
 
 ---
 
-### Q3. First Unique Character
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based · **Practice link:** LeetCode 387 – First Unique Character in a String
+## 🗄️ SQL-2 · Top 3 Salaries per Department
 
-Write `first_unique(s)` that returns the index of the first character that appears exactly once, or −1.
-
-**Examples:**
-
-```python
->>> first_unique('leetcode')
-0
->>> first_unique('loveleetcode')
-2
->>> first_unique('aabb')
--1
-```
-
----
-
-### Q4. Top 3 Salaries per Department
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based · **Practice link:** LeetCode 185 – Department Top Three Salaries
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 185 – Department Top Three Salaries · **Table(s):** `departments`, `employees`
 
 Return `department`, `employee` and `salary` for employees whose salary is among the **top three distinct salaries**
 of their department. Order by department, then salary descending, then employee.
@@ -94,24 +203,11 @@ of their department. Order by department, then salary descending, then employee.
 
 ---
 
-### Q5. Top k Frequent Products
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Data-based · **Practice link:** LeetCode 347 – Top K Frequent Elements
+## 🗄️ SQL-3 · First Orders Delivered
 
-Write `top_k(items, k)` that returns the `k` most frequent items, most frequent first (ties broken alphabetically).
-
-**Examples:**
-
-```python
->>> top_k(['mug', 'pen', 'mug', 'lamp', 'pen', 'mug', 'hub', 'hub'], 2)
-['mug', 'hub']
-```
-
----
-
-### Q6. First Orders Delivered
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Situation-based · **Practice link:** Similar to LeetCode 1174 – Immediate Food Delivery II
+**Level:** 🔴 Hard · **Type:** Situation-based · **Practice link:** Similar to LeetCode 1174 – Immediate Food Delivery II · **Table(s):** `orders`
 
 Of all customers who have ordered, what percentage had their **first order delivered**?
 Return it as `first_order_delivered_pct`, rounded to 2 decimals.
@@ -122,21 +218,8 @@ Return it as `first_order_delivered_pct`, rounded to 2 decimals.
 |---|
 | 90.0 |
 
+
 ---
 
-### Q7. Product of Everything Else
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky · **Practice link:** LeetCode 238 – Product of Array Except Self
-
-Write `except_self(nums)` that returns a list where each element is the product of all **other** elements.
-Do it in O(n) **without division** (the list may contain zeros).
-
-**Examples:**
-
-```python
->>> except_self([1, 2, 3, 4])
-[24, 12, 8, 6]
->>> except_self([-1, 1, 0, -3, 3])
-[0, 0, 9, 0, 0]
-```
+✅ Done? Check your work in [Answers/Day-29/answers.md](../../Answers/Day-29/answers.md)
 

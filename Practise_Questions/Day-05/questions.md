@@ -1,43 +1,149 @@
 # Day-05 — Tuples, Sets & Aggregates
 
-**Python topic:** Tuples, sets, set operations  
-**SQL topic:** COUNT, SUM, AVG, MIN, MAX  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Tuples, sets, set operations | 3 (1 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | COUNT, SUM, AVG, MIN, MAX | 4 (2 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Customers in Both Campaigns | Easy | Python | Direct |
-| Q2 | Order Counts | Easy | SQL | Direct |
-| Q3 | Price Summary | Easy | SQL | Data-based |
-| Q4 | Coupon Used Twice? | Medium | Python | Indirect |
-| Q5 | Line-item Revenue | Medium | SQL | Situation-based |
-| Q6 | Top Products from Raw Sales | Hard | Python | Data-based |
-| Q7 | Two Averages of Salary | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Customers in Both Campaigns](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Coupon Used Twice?](#py-2) — Medium · Indirect
+- 🐍 [PY-3 · Top Products from Raw Sales](#py-3) — Hard · Data-based
+- 🗄️ [SQL-1 · Order Counts](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Price Summary](#sql-2) — Easy · Data-based
+- 🗄️ [SQL-3 · Line-item Revenue](#sql-3) — Medium · Situation-based
+- 🗄️ [SQL-4 · Two Averages of Salary](#sql-4) — Hard · Tricky
 
 ---
 
-### Q1. Customers in Both Campaigns
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Customers in Both Campaigns
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `common_customers(campaign_a, campaign_b)` that returns a **sorted list** of customer IDs present in both lists.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> common_customers([5, 1, 9, 3], [3, 7, 9, 9])
+# customer_ids reached by two email campaigns
+diwali_campaign = [5, 1, 9, 3]
+newyear_campaign = [3, 7, 9, 9]
+
+# Two small campaigns with no overlap
+test_a, test_b = [1], [2]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(common_customers(diwali_campaign, newyear_campaign))
+print(common_customers(test_a, test_b))
+```
+
+**Expected output:**
+
+```text
 [3, 9]
->>> common_customers([1], [2])
 []
 ```
 
 ---
 
-### Q2. Order Counts
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Coupon Used Twice?
+
+**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** LeetCode 217 – Contains Duplicate
+
+Each time a coupon is redeemed, the customer ID is logged. Write `has_repeat(customer_ids)` that returns
+`True` if any customer redeemed more than once, otherwise `False`. Try to solve it in one line.
+
+**Input** — run this first:
+
+```python
+# customer_id behind each order 1001-1020 (orders table)
+coupon_log = [1, 2, 1, 3, 4, 2, 5, 1, 6, 4, 7, 8, 2, 10, 5, 1, 9, 10, 6, 3]
+
+# Coupon log for a brand-new store
+new_store_log = [11, 12, 3]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(has_repeat(coupon_log))
+print(has_repeat(new_store_log))
+```
+
+**Expected output:**
+
+```text
+True
+False
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Top Products from Raw Sales
+
+**Level:** 🔴 Hard · **Type:** Data-based
+
+Sales are logged as `(product, quantity)` tuples and the same product can appear many times.
+Write `top_products(sales, k)` that returns the top `k` products as a list of `(product, total_quantity)` tuples,
+sorted by total quantity (highest first); break ties alphabetically by product name.
+
+**Input** — run this first:
+
+```python
+# (product_name, quantity) for every line of orders 1001-1008 (order_items + products tables)
+sales = [
+    ("Wireless Mouse", 2), ("Notebook Pack", 3), ("Mechanical Keyboard", 1),
+    ("Desk Lamp", 1), ("Coffee Mug", 2), ("Laptop Stand", 1),
+    ("USB-C Hub", 1), ("Gel Pen Set", 4), ("Coffee Mug", 2),
+    ("Wireless Mouse", 1), ("Sticky Notes", 5), ("Mechanical Keyboard", 1),
+]
+```
+
+**Test** — run this after writing your function:
+
+```python
+for product, total in top_products(sales, 3):
+    print(product, total)
+```
+
+**Expected output:**
+
+```text
+Sticky Notes 5
+Coffee Mug 4
+Gel Pen Set 4
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Order Counts
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`
 
 Return the total number of orders as `total_orders` and the number of different customers who ordered as `unique_customers`.
 
@@ -49,9 +155,11 @@ Return the total number of orders as `total_orders` and the number of different 
 
 ---
 
-### Q3. Price Summary
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Data-based
+## 🗄️ SQL-2 · Price Summary
+
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `products`
 
 Return the `min_price`, `max_price` and `avg_price` (rounded to 2 decimals) of all products.
 
@@ -63,27 +171,11 @@ Return the `min_price`, `max_price` and `avg_price` (rounded to 2 decimals) of a
 
 ---
 
-### Q4. Coupon Used Twice?
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Indirect · **Practice link:** LeetCode 217 – Contains Duplicate
+## 🗄️ SQL-3 · Line-item Revenue
 
-Each time a coupon is redeemed, the customer ID is logged. Write `has_repeat(customer_ids)` that returns
-`True` if any customer redeemed more than once, otherwise `False`. Try to solve it in one line.
-
-**Examples:**
-
-```python
->>> has_repeat([4, 8, 15, 4])
-True
->>> has_repeat([1, 2, 3])
-False
-```
-
----
-
-### Q5. Line-item Revenue
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `order_items`
 
 Finance wants two numbers from `order_items`:
 - `total_revenue` — the sum of `quantity × unit_price` over all lines
@@ -97,26 +189,11 @@ Finance wants two numbers from `order_items`:
 
 ---
 
-### Q6. Top Products from Raw Sales
+<a id="sql-4"></a>
 
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-4 · Two Averages of Salary
 
-Sales are logged as `(product, quantity)` tuples and the same product can appear many times.
-Write `top_products(sales, k)` that returns the top `k` products as a list of `(product, total_quantity)` tuples,
-sorted by total quantity (highest first); break ties alphabetically by product name.
-
-**Examples:**
-
-```python
->>> top_products([('mug', 2), ('pen', 5), ('mug', 4), ('lamp', 1), ('pen', 1), ('hub', 6)], 3)
-[('hub', 6), ('mug', 6), ('pen', 6)]
-```
-
----
-
-### Q7. Two Averages of Salary
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
 
 Return two averages of employee salary, both rounded to 2 decimals:
 - `avg_ignoring_nulls` — the normal average
@@ -129,4 +206,9 @@ Explain why they differ.
 | avg_ignoring_nulls | avg_null_as_zero |
 |---|---|
 | 110666.67 | 102153.85 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-05/answers.md](../../Answers/Day-05/answers.md)
 

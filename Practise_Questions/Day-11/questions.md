@@ -1,31 +1,38 @@
 # Day-11 — Files & Multi-table Joins
 
-**Python topic:** Reading CSV and JSON files  
-**SQL topic:** Joining 3+ tables, joins with filters  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Reading CSV and JSON files | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Joining 3+ tables, joins with filters | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Count Data Rows | Easy | Python | Direct |
-| Q2 | Inside Order 1005 | Easy | SQL | Direct |
-| Q3 | Active Users from JSON | Easy | Python | Data-based |
-| Q4 | Biggest Delivered Orders | Medium | SQL | Situation-based |
-| Q5 | Revenue per Region from CSV | Medium | Python | Situation-based |
-| Q6 | Robust CSV Total | Hard | Python | Tricky |
-| Q7 | Headcount for Every Department | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Count Data Rows](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Active Users from JSON](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Revenue per Region from CSV](#py-3) — Medium · Situation-based
+- 🐍 [PY-4 · Robust CSV Total](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Inside Order 1005](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Biggest Delivered Orders](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · Headcount for Every Department](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Count Data Rows
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Count Data Rows
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `count_rows(path)` that returns the number of **data rows** in a CSV file (do not count the header).
 Use the `csv` module.
 
-**Starter code:**
+**Input** — run this first:
 
 ```python
 # creates the sample file used by the examples
@@ -33,18 +40,122 @@ with open('sales.csv', 'w') as f:
     f.write('order_id,region,amount\n1,North,1200\n2,South,800\n3,North,450\n4,East,1500\n')
 ```
 
-**Examples:**
+**Test** — run this after writing your function:
 
 ```python
->>> count_rows('sales.csv')
+print(count_rows('sales.csv'))
+```
+
+**Expected output:**
+
+```text
 4
 ```
 
 ---
 
-### Q2. Inside Order 1005
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Active Users from JSON
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+An API returns a JSON string. Write `active_names(json_text)` that returns the names of users whose `active` flag is true.
+
+**Input** — run this first:
+
+```python
+# Input data
+json_text = '[{"name": "Asha", "active": true}, {"name": "Ben", "active": false}, {"name": "Chirag", "active": true}]'
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(active_names(json_text))
+```
+
+**Expected output:**
+
+```text
+['Asha', 'Chirag']
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Revenue per Region from CSV
+
+**Level:** 🟠 Medium · **Type:** Situation-based
+
+Write `revenue_by_region(path)` that reads the CSV with `csv.DictReader` and returns a dictionary
+`{region: total_amount}` sorted by region name.
+
+**Input** — run this first:
+
+```python
+with open('sales.csv', 'w') as f:
+    f.write('order_id,region,amount\n1,North,1200\n2,South,800\n3,North,450\n4,East,1500\n5,South,300\n')
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(revenue_by_region('sales.csv'))
+```
+
+**Expected output:**
+
+```text
+{'East': 1500, 'North': 1650, 'South': 1100}
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Robust CSV Total
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+A messy export has blank lines, missing amounts and text in the amount column.
+Write `robust_total(path)` that returns `(total, skipped)` — the sum of all valid amounts (they may have decimals)
+and the number of **non-blank** rows that were skipped.
+
+**Input** — run this first:
+
+```python
+with open('messy.csv', 'w') as f:
+    f.write('order_id,amount\n1,1200\n\n2,abc\n3,\n4,99.5\n5,300\n')
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(robust_total('messy.csv'))
+```
+
+**Expected output:**
+
+```text
+(1599.5, 2)
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Inside Order 1005
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`, `order_items`
 
 Return `product_name` and `quantity` for every product in order **1005**.
 
@@ -57,24 +168,11 @@ Return `product_name` and `quantity` for every product in order **1005**.
 
 ---
 
-### Q3. Active Users from JSON
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Biggest Delivered Orders
 
-An API returns a JSON string. Write `active_names(json_text)` that returns the names of users whose `active` flag is true.
-
-**Examples:**
-
-```python
->>> active_names('[{"name": "Asha", "active": true}, {"name": "Ben", "active": false}, {"name": "Chirag", "active": true}]')
-['Asha', 'Chirag']
-```
-
----
-
-### Q4. Biggest Delivered Orders
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `customers`, `orders`, `order_items`
 
 For the monthly review, show the **5 biggest delivered orders**: `order_id`, customer `name` and `order_total`
 (sum of `quantity × unit_price`), biggest first.
@@ -91,56 +189,11 @@ For the monthly review, show the **5 biggest delivered orders**: `order_id`, cus
 
 ---
 
-### Q5. Revenue per Region from CSV
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Situation-based
+## 🗄️ SQL-3 · Headcount for Every Department
 
-Write `revenue_by_region(path)` that reads the CSV with `csv.DictReader` and returns a dictionary
-`{region: total_amount}` sorted by region name.
-
-**Starter code:**
-
-```python
-with open('sales.csv', 'w') as f:
-    f.write('order_id,region,amount\n1,North,1200\n2,South,800\n3,North,450\n4,East,1500\n5,South,300\n')
-```
-
-**Examples:**
-
-```python
->>> revenue_by_region('sales.csv')
-{'East': 1500, 'North': 1650, 'South': 1100}
-```
-
----
-
-### Q6. Robust CSV Total
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-A messy export has blank lines, missing amounts and text in the amount column.
-Write `robust_total(path)` that returns `(total, skipped)` — the sum of all valid amounts (they may have decimals)
-and the number of **non-blank** rows that were skipped.
-
-**Starter code:**
-
-```python
-with open('messy.csv', 'w') as f:
-    f.write('order_id,amount\n1,1200\n\n2,abc\n3,\n4,99.5\n5,300\n')
-```
-
-**Examples:**
-
-```python
->>> robust_total('messy.csv')
-(1599.5, 2)
-```
-
----
-
-### Q7. Headcount for Every Department
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `departments`, `employees`
 
 Return **every** `department_name` with its number of employees as `headcount` — departments with nobody must show `0`.
 Order by `headcount` descending, then department name.
@@ -154,4 +207,9 @@ Order by `headcount` descending, then department name.
 | Sales | 3 |
 | Marketing | 2 |
 | Finance | 0 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-11/answers.md](../../Answers/Day-11/answers.md)
 

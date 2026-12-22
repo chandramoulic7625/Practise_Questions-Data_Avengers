@@ -1,43 +1,170 @@
 # Day-09 — Comprehensions & LEFT JOIN
 
-**Python topic:** List/dict comprehensions, lambda, sorted with key  
-**SQL topic:** LEFT JOIN, anti-join (IS NULL)  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | List/dict comprehensions, lambda, sorted with key | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | LEFT JOIN, anti-join (IS NULL) | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Squares of Even Numbers | Easy | Python | Direct |
-| Q2 | Customers Who Never Ordered | Easy | SQL | Direct |
-| Q3 | Sort Staff by Salary | Easy | Python | Data-based |
-| Q4 | Dead Stock | Medium | SQL | Indirect |
-| Q5 | High-value Successful Transactions | Medium | Python | Situation-based |
-| Q6 | Order Count for Every Customer | Hard | SQL | Tricky |
-| Q7 | Transpose a Data Table | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Squares of Even Numbers](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Sort Staff by Salary](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · High-value Successful Transactions](#py-3) — Medium · Situation-based
+- 🐍 [PY-4 · Transpose a Data Table](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Customers Who Never Ordered](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Dead Stock](#sql-2) — Medium · Indirect
+- 🗄️ [SQL-3 · Order Count for Every Customer](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Squares of Even Numbers
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Squares of Even Numbers
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Using a **list comprehension**, write `even_squares(nums)` that returns the squares of the even numbers only.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> even_squares([1, 2, 3, 4, 5, 6])
+# Input data
+nums_1 = [1, 2, 3, 4, 5, 6]
+nums_2 = [7, 9]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(even_squares(nums_1))
+print(even_squares(nums_2))
+```
+
+**Expected output:**
+
+```text
 [4, 16, 36]
->>> even_squares([7, 9])
 []
 ```
 
 ---
 
-### Q2. Customers Who Never Ordered
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct · **Practice link:** LeetCode 183 – Customers Who Never Order
+## 🐍 PY-2 · Sort Staff by Salary
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Given a list of `(name, salary)` tuples, write `by_salary(staff)` that returns the names sorted by salary, highest first.
+Use `sorted` with a `lambda` key.
+
+**Input** — run this first:
+
+```python
+# Input data
+staff = [('Asha', 52000), ('Ben', 75000), ('Chirag', 61000)]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(by_salary(staff))
+```
+
+**Expected output:**
+
+```text
+['Ben', 'Chirag', 'Asha']
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · High-value Successful Transactions
+
+**Level:** 🟠 Medium · **Type:** Situation-based
+
+Payments arrive as dictionaries. Write `flagged_ids(txns)` that returns the `id`s of transactions with
+`amount > 1000` **and** `status == 'success'`, using a single comprehension.
+
+**Input** — run this first:
+
+```python
+# Input data
+txns = [
+    {'id': 1, 'amount': 1500, 'status': 'success'},
+    {'id': 2, 'amount': 900, 'status': 'success'},
+    {'id': 3, 'amount': 2500, 'status': 'failed'},
+    {'id': 4, 'amount': 1001, 'status': 'success'},
+]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(flagged_ids(txns))
+```
+
+**Expected output:**
+
+```text
+[1, 4]
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Transpose a Data Table
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+A table is stored as a list of rows. Write `transpose(rows)` that returns the list of columns.
+Solve it in one line (hint: `zip` and unpacking).
+
+**Input** — run this first:
+
+```python
+# Input data
+rows_1 = [[1, 2, 3], [4, 5, 6]]
+rows_2 = [['id', 'name'], [1, 'Asha'], [2, 'Ben']]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(transpose(rows_1))
+print(transpose(rows_2))
+```
+
+**Expected output:**
+
+```text
+[[1, 4], [2, 5], [3, 6]]
+[['id', 1, 2], ['name', 'Asha', 'Ben']]
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Customers Who Never Ordered
+
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 183 – Customers Who Never Order · **Table(s):** `customers`, `orders`
 
 Return the `name` of every customer who has **never placed an order**.
 
@@ -50,25 +177,11 @@ Return the `name` of every customer who has **never placed an order**.
 
 ---
 
-### Q3. Sort Staff by Salary
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Dead Stock
 
-Given a list of `(name, salary)` tuples, write `by_salary(staff)` that returns the names sorted by salary, highest first.
-Use `sorted` with a `lambda` key.
-
-**Examples:**
-
-```python
->>> by_salary([('Asha', 52000), ('Ben', 75000), ('Chirag', 61000)])
-['Ben', 'Chirag', 'Asha']
-```
-
----
-
-### Q4. Dead Stock
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Indirect
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `products`, `order_items`
 
 The warehouse wants to clear products that have **never appeared in any order**.
 Return their `product_id` and `product_name`.
@@ -81,25 +194,11 @@ Return their `product_id` and `product_name`.
 
 ---
 
-### Q5. High-value Successful Transactions
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Situation-based
+## 🗄️ SQL-3 · Order Count for Every Customer
 
-Payments arrive as dictionaries. Write `flagged_ids(txns)` that returns the `id`s of transactions with
-`amount > 1000` **and** `status == 'success'`, using a single comprehension.
-
-**Examples:**
-
-```python
->>> flagged_ids([{'id': 1, 'amount': 1500, 'status': 'success'}, {'id': 2, 'amount': 900, 'status': 'success'}, {'id': 3, 'amount': 2500, 'status': 'failed'}, {'id': 4, 'amount': 1001, 'status': 'success'}])
-[1, 4]
-```
-
----
-
-### Q6. Order Count for Every Customer
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `orders`
 
 Return **every** customer's `name` with their number of orders as `order_count` — customers with no orders must show `0`.
 Order by `customer_id`.
@@ -121,21 +220,8 @@ Order by `customer_id`.
 | aditya verma | 0 |
 | Pooja Reddy | 0 |
 
+
 ---
 
-### Q7. Transpose a Data Table
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-A table is stored as a list of rows. Write `transpose(rows)` that returns the list of columns.
-Solve it in one line (hint: `zip` and unpacking).
-
-**Examples:**
-
-```python
->>> transpose([[1, 2, 3], [4, 5, 6]])
-[[1, 4], [2, 5], [3, 6]]
->>> transpose([['id', 'name'], [1, 'Asha'], [2, 'Ben']])
-[['id', 1, 2], ['name', 'Asha', 'Ben']]
-```
+✅ Done? Check your work in [Answers/Day-09/answers.md](../../Answers/Day-09/answers.md)
 

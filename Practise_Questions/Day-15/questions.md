@@ -1,42 +1,163 @@
 # Day-15 — NumPy Arrays & Subqueries
 
-**Python topic:** NumPy arrays, indexing, boolean masks  
-**SQL topic:** Subqueries in WHERE (scalar, IN)  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | NumPy arrays, indexing, boolean masks | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Subqueries in WHERE (scalar, IN) | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Array Shape and Mean | Easy | Python | Direct |
-| Q2 | Above-average Products | Easy | SQL | Direct |
-| Q3 | Students Above 75 | Easy | Python | Data-based |
-| Q4 | Customers with a Cancellation | Medium | SQL | Indirect |
-| Q5 | Min–Max Scaling | Medium | Python | Situation-based |
-| Q6 | Top Earner per Department | Hard | SQL | Tricky |
-| Q7 | Copy, Not View | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Array Shape and Mean](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Students Above 75](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Min–Max Scaling](#py-3) — Medium · Situation-based
+- 🐍 [PY-4 · Copy, Not View](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Above-average Products](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Customers with a Cancellation](#sql-2) — Medium · Indirect
+- 🗄️ [SQL-3 · Top Earner per Department](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Array Shape and Mean
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Array Shape and Mean
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `summary(temps)` that converts a list of temperatures to a NumPy array and returns a tuple
 `(shape, mean)` with the mean rounded to 2 decimals (as a Python float).
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> summary([31.5, 33.0, 29.8, 35.2])
+# Input data
+temps = [31.5, 33.0, 29.8, 35.2]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(summary(temps))
+```
+
+**Expected output:**
+
+```text
 ((4,), 32.38)
 ```
 
 ---
 
-### Q2. Above-average Products
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Students Above 75
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `above(scores, cutoff)` that returns a NumPy array of the scores strictly greater than `cutoff`, using a boolean mask.
+
+**Input** — run this first:
+
+```python
+# Input data
+scores = [88, 72, 95, 60, 76]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(above(scores, 75))
+```
+
+**Expected output:**
+
+```text
+[88 95 76]
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Min–Max Scaling
+
+**Level:** 🟠 Medium · **Type:** Situation-based
+
+Before feeding prices to a model, they must be scaled to the 0–1 range: `(x − min) / (max − min)`.
+Write `min_max_scale(values)` that returns the scaled NumPy array rounded to 2 decimals. Do not use a loop.
+
+**Input** — run this first:
+
+```python
+# Input data
+values = [799, 2499, 1599, 249, 149]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(min_max_scale(values))
+```
+
+**Expected output:**
+
+```text
+[0.28 1.   0.62 0.04 0.  ]
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Copy, Not View
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+Write `clip_negatives(arr)` that returns a **new** array where negative values are replaced by 0 —
+**without changing the original array**. Return `(new_array, original_array)` to prove the original is untouched.
+
+Hint: slicing a NumPy array gives a *view*, not a copy.
+
+**Input** — run this first:
+
+```python
+import numpy as np
+
+# Input data
+arr = np.array([5, -2, 7, -9, 0])
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(clip_negatives(arr))
+```
+
+**Expected output:**
+
+```text
+(array([5, 0, 7, 0, 0]), array([ 5, -2,  7, -9,  0]))
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Above-average Products
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return `product_name` and `price` of products priced **above the average product price**, highest first.
 
@@ -51,24 +172,11 @@ Return `product_name` and `price` of products priced **above the average product
 
 ---
 
-### Q3. Students Above 75
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Customers with a Cancellation
 
-Write `above(scores, cutoff)` that returns a NumPy array of the scores strictly greater than `cutoff`, using a boolean mask.
-
-**Examples:**
-
-```python
->>> above([88, 72, 95, 60, 76], 75)
-array([88, 95, 76])
-```
-
----
-
-### Q4. Customers with a Cancellation
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Indirect
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `customers`, `orders`
 
 Return the `name` of customers who have **at least one cancelled order**. Use a subquery with `IN` (no JOIN).
 
@@ -81,25 +189,11 @@ Return the `name` of customers who have **at least one cancelled order**. Use a 
 
 ---
 
-### Q5. Min–Max Scaling
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Situation-based
+## 🗄️ SQL-3 · Top Earner per Department
 
-Before feeding prices to a model, they must be scaled to the 0–1 range: `(x − min) / (max − min)`.
-Write `min_max_scale(values)` that returns the scaled NumPy array rounded to 2 decimals. Do not use a loop.
-
-**Examples:**
-
-```python
->>> min_max_scale([799, 2499, 1599, 249, 149])
-array([0.28, 1.  , 0.62, 0.04, 0.  ])
-```
-
----
-
-### Q6. Top Earner per Department
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** LeetCode 184 – Department Highest Salary
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 184 – Department Highest Salary · **Table(s):** `departments`, `employees`
 
 Return `department_name`, `name` and `salary` of the **highest-paid employee in each department**, ordered by department.
 Use a subquery (no window functions).
@@ -113,21 +207,8 @@ Use a subquery (no window functions).
 | Marketing | Tarun Joshi | 110000 |
 | Sales | Manish Yadav | 105000 |
 
+
 ---
 
-### Q7. Copy, Not View
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-Write `clip_negatives(arr)` that returns a **new** array where negative values are replaced by 0 —
-**without changing the original array**. Return `(new_array, original_array)` to prove the original is untouched.
-
-Hint: slicing a NumPy array gives a *view*, not a copy.
-
-**Examples:**
-
-```python
->>> clip_negatives(np.array([5, -2, 7, -9, 0]))
-(array([5, 0, 7, 0, 0]), array([ 5, -2,  7, -9,  0]))
-```
+✅ Done? Check your work in [Answers/Day-15/answers.md](../../Answers/Day-15/answers.md)
 

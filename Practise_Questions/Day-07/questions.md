@@ -1,43 +1,169 @@
 # Day-07 — Week 1 Revision
 
-**Python topic:** Mixed: strings, lists, dicts, conditions  
-**SQL topic:** Mixed: filters, aggregates, GROUP BY  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Mixed: strings, lists, dicts, conditions | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Mixed: filters, aggregates, GROUP BY | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Count Vowels | Easy | Python | Direct |
-| Q2 | Discontinued Products | Easy | SQL | Direct |
-| Q3 | Celsius to Fahrenheit | Easy | Python | Data-based |
-| Q4 | Orders per Month | Medium | SQL | Situation-based |
-| Q5 | GST Bill | Medium | Python | Data-based |
-| Q6 | Two Sum Budget | Hard | Python | Tricky |
-| Q7 | Shared Cities | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Count Vowels](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Celsius to Fahrenheit](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · GST Bill](#py-3) — Medium · Data-based
+- 🐍 [PY-4 · Two Sum Budget](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Discontinued Products](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Orders per Month](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · Shared Cities](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Count Vowels
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Count Vowels
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `count_vowels(text)` that returns how many vowels (a, e, i, o, u — any case) are in the text.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> count_vowels('Data Avengers Assemble')
+# Input data
+text_1 = 'Data Avengers Assemble'
+text_2 = 'SQL'
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(count_vowels(text_1))
+print(count_vowels(text_2))
+```
+
+**Expected output:**
+
+```text
 8
->>> count_vowels('SQL')
 0
 ```
 
 ---
 
-### Q2. Discontinued Products
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Celsius to Fahrenheit
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `to_fahrenheit(temps)` that converts a list of Celsius temperatures to Fahrenheit (F = C × 9/5 + 32),
+rounded to 1 decimal.
+
+**Input** — run this first:
+
+```python
+# Input data
+temps = [0, 36.6, -40, 25]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(to_fahrenheit(temps))
+```
+
+**Expected output:**
+
+```text
+[32.0, 97.9, -40.0, 77.0]
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · GST Bill
+
+**Level:** 🟠 Medium · **Type:** Data-based
+
+Write `bill(prices, cart)` where `prices` is `{product: unit_price}` and `cart` is a list of `(product, qty)`.
+Return the total bill **including 18% GST**, rounded to 2 decimals. Skip products that are not in `prices`.
+
+**Input** — run this first:
+
+```python
+# Input data
+prices = {'mug': 349, 'pen': 149}
+cart = [('mug', 2), ('pen', 1), ('lamp', 3)]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(bill(prices, cart))
+```
+
+**Expected output:**
+
+```text
+999.46
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Two Sum Budget
+
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 1 – Two Sum
+
+Given a list of product prices and a `budget`, return the **indices** of the two products whose prices add up
+exactly to the budget. Exactly one answer exists; you may not use the same product twice. Aim for one pass with a dictionary.
+
+**Input** — run this first:
+
+```python
+# Input data
+prices_1 = [2, 7, 11, 15]
+prices_2 = [3, 2, 4]
+prices_3 = [3, 3]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(two_sum(prices_1, 9))
+print(two_sum(prices_2, 6))
+print(two_sum(prices_3, 6))
+```
+
+**Expected output:**
+
+```text
+[0, 1]
+[1, 2]
+[0, 1]
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Discontinued Products
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return the `product_name` of every product that is **no longer active**.
 
@@ -49,25 +175,11 @@ Return the `product_name` of every product that is **no longer active**.
 
 ---
 
-### Q3. Celsius to Fahrenheit
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Orders per Month
 
-Write `to_fahrenheit(temps)` that converts a list of Celsius temperatures to Fahrenheit (F = C × 9/5 + 32),
-rounded to 1 decimal.
-
-**Examples:**
-
-```python
->>> to_fahrenheit([0, 36.6, -40, 25])
-[32.0, 97.9, -40.0, 77.0]
-```
-
----
-
-### Q4. Orders per Month
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`
 
 Management wants an order trend. Return each month as `month` (format `YYYY-MM`) with its number of orders as `orders`, in month order.
 
@@ -86,45 +198,11 @@ Hint: the first 7 characters of `order_date` give the month.
 
 ---
 
-### Q5. GST Bill
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-3 · Shared Cities
 
-Write `bill(prices, cart)` where `prices` is `{product: unit_price}` and `cart` is a list of `(product, qty)`.
-Return the total bill **including 18% GST**, rounded to 2 decimals. Skip products that are not in `prices`.
-
-**Examples:**
-
-```python
->>> bill({'mug': 349, 'pen': 149}, [('mug', 2), ('pen', 1), ('lamp', 3)])
-999.46
-```
-
----
-
-### Q6. Two Sum Budget
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky · **Practice link:** LeetCode 1 – Two Sum
-
-Given a list of product prices and a `budget`, return the **indices** of the two products whose prices add up
-exactly to the budget. Exactly one answer exists; you may not use the same product twice. Aim for one pass with a dictionary.
-
-**Examples:**
-
-```python
->>> two_sum([2, 7, 11, 15], 9)
-[0, 1]
->>> two_sum([3, 2, 4], 6)
-[1, 2]
->>> two_sum([3, 3], 6)
-[0, 1]
-```
-
----
-
-### Q7. Shared Cities
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`
 
 Return the cities that have **more than one** customer, with the count as `customers`.
 Remove leading/trailing spaces from city names before grouping. Order by city.
@@ -137,4 +215,9 @@ Remove leading/trailing spaces from city names before grouping. Order by city.
 | Delhi | 3 |
 | Hyderabad | 2 |
 | Mumbai | 2 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-07/answers.md](../../Answers/Day-07/answers.md)
 

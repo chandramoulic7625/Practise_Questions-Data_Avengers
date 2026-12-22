@@ -41,7 +41,7 @@ ours, try the original on LeetCode for extra practice. All questions here are wr
 2. **Open today's folder** — e.g. [`Practise_Questions/Day-01/questions.md`](Practise_Questions/Day-01/questions.md).
 3. **Solve all 7 questions** before looking anywhere else. Python: Google Colab or Jupyter. SQL: any client.
 4. **Compare** your output with the *Expected output* / *Examples* given under each question.
-5. **Only then** check [`solutions/`](solutions/) — every solution there was actually run, and its output is shown.
+5. **Only then** check [`Answers/`](Answers/) (same day folders) — every answer there was actually run, and its output is shown.
 6. **Push your work** to your own repo (suggested layout below) and share the link in the thread.
 
 ### Suggested layout for your own solutions repo
@@ -77,8 +77,8 @@ Practise_Questions-Data_Avengers/
 │   ├── practice_db.sql           ← shared SQL database (run once)
 │   ├── csv/                      ← every table as a CSV (public links for pandas)
 │   └── README.md                 ← tables, columns, sample rows, public links, data quirks
-├── solutions/
-│   ├── Day-01_solutions.md   ← reference solutions + verified output
+├── Answers/
+│   ├── Day-01/answers.md         ← reference solutions + verified output
 │   └── ...
 └── _build/                   ← question source files + build script (maintainers only)
 ```
@@ -94,7 +94,7 @@ Practise_Questions-Data_Avengers/
 
 ### For maintainers
 
-Questions live in `_build/week1.py` … `week4.py`. After editing, regenerate everything (questions, solutions,
+Questions live in `_build/week1.py` … `week4.py`. After editing, regenerate everything (questions, answers,
 READMEs) — every expected output is produced by actually running the reference solutions:
 
 ```bash

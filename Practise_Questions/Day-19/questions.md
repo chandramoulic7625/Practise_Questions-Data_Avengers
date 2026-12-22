@@ -1,30 +1,37 @@
 # Day-19 — groupby & Ranking Windows
 
-**Python topic:** groupby, agg, value_counts, transform  
-**SQL topic:** ROW_NUMBER, RANK, DENSE_RANK  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | groupby, agg, value_counts, transform | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | ROW_NUMBER, RANK, DENSE_RANK | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Sales per Region | Easy | Python | Direct |
-| Q2 | Price Rank | Easy | SQL | Direct |
-| Q3 | Order Status Counts | Easy | Python | Data-based |
-| Q4 | Latest Order per Customer | Medium | SQL | Situation-based |
-| Q5 | Category Report Card | Medium | Python | Indirect |
-| Q6 | Three Ranking Functions | Hard | SQL | Tricky |
-| Q7 | Share of Department Payroll | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Sales per Region](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Order Status Counts](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Category Report Card](#py-3) — Medium · Indirect
+- 🐍 [PY-4 · Share of Department Payroll](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Price Rank](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Latest Order per Customer](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · Three Ranking Functions](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Sales per Region
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Sales per Region
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `region_sales(df)` that returns total `sales` per `region` as a Series, highest first.
 
-**Starter code:**
+**Input** — run this first:
 
 ```python
 import pandas as pd
@@ -34,21 +41,147 @@ sales = pd.DataFrame({
 })
 ```
 
-**Examples:**
+**Test** — run this after writing your function:
 
 ```python
->>> region_sales(sales)
+print(region_sales(sales))
+```
+
+**Expected output:**
+
+```text
 region
 East     1700
 North    1650
 South    1100
+Name: sales, dtype: int64
 ```
 
 ---
 
-### Q2. Price Rank
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Order Status Counts
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `status_counts(df)` that returns how many orders are in each `status` using `value_counts()`.
+
+**Input** — run this first:
+
+```python
+import pandas as pd
+orders = pd.DataFrame({"order_id": range(1, 8),
+                       "status": ["delivered", "pending", "delivered", "cancelled", "delivered", "pending", "delivered"]})
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(status_counts(orders))
+```
+
+**Expected output:**
+
+```text
+status
+delivered    4
+pending      2
+cancelled    1
+Name: count, dtype: int64
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Category Report Card
+
+**Level:** 🟠 Medium · **Type:** Indirect
+
+For each `category`, the buyer wants: number of products, average price (2 decimals) and the highest price.
+Write `report(df)` using **named aggregation** so the columns are called `products`, `avg_price` and `max_price`.
+
+**Input** — run this first:
+
+```python
+import pandas as pd
+catalogue = pd.DataFrame({
+    "product":  ["Mouse", "Keyboard", "Hub", "Notebook", "Pen", "Lamp", "Mug"],
+    "category": ["Electronics", "Electronics", "Electronics", "Stationery", "Stationery", "Home", "Home"],
+    "price":    [799, 2499, 1599, 249, 149, 1299, 349],
+})
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(report(catalogue))
+```
+
+**Expected output:**
+
+```text
+             products  avg_price  max_price
+category                                   
+Electronics         3    1632.33       2499
+Home                2     824.00       1299
+Stationery          2     199.00        249
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Share of Department Payroll
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+Write `payroll_share(df)` that adds a column `share_pct` — each employee's salary as a percentage of their
+department's total salary, rounded to 1 decimal. The DataFrame must keep **all original rows** (hint: `transform`).
+
+**Input** — run this first:
+
+```python
+import pandas as pd
+staff = pd.DataFrame({
+    "name":   ["Asha", "Ben", "Chirag", "Diya", "Esha"],
+    "dept":   ["Data", "Sales", "Data", "Data", "Sales"],
+    "salary": [90000, 60000, 60000, 50000, 40000],
+})
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(payroll_share(staff))
+```
+
+**Expected output:**
+
+```text
+     name   dept  salary  share_pct
+0    Asha   Data   90000       45.0
+1     Ben  Sales   60000       60.0
+2  Chirag   Data   60000       30.0
+3    Diya   Data   50000       25.0
+4    Esha  Sales   40000       40.0
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Price Rank
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return `product_name`, `price` and `price_rank` (1 = most expensive) using `RANK()`.
 
@@ -69,35 +202,11 @@ Return `product_name`, `price` and `price_rank` (1 = most expensive) using `RANK
 
 ---
 
-### Q3. Order Status Counts
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Latest Order per Customer
 
-Write `status_counts(df)` that returns how many orders are in each `status` using `value_counts()`.
-
-**Starter code:**
-
-```python
-import pandas as pd
-orders = pd.DataFrame({"order_id": range(1, 8),
-                       "status": ["delivered", "pending", "delivered", "cancelled", "delivered", "pending", "delivered"]})
-```
-
-**Examples:**
-
-```python
->>> status_counts(orders)
-status
-delivered    4
-pending      2
-cancelled    1
-```
-
----
-
-### Q4. Latest Order per Customer
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`
 
 The CRM tool needs each customer's **most recent order**. Return `customer_id`, `order_id` and `order_date`,
 ordered by `customer_id`. Use `ROW_NUMBER()`.
@@ -119,40 +228,11 @@ ordered by `customer_id`. Use `ROW_NUMBER()`.
 
 ---
 
-### Q5. Category Report Card
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Indirect
+## 🗄️ SQL-3 · Three Ranking Functions
 
-For each `category`, the buyer wants: number of products, average price (2 decimals) and the highest price.
-Write `report(df)` using **named aggregation** so the columns are called `products`, `avg_price` and `max_price`.
-
-**Starter code:**
-
-```python
-import pandas as pd
-catalogue = pd.DataFrame({
-    "product":  ["Mouse", "Keyboard", "Hub", "Notebook", "Pen", "Lamp", "Mug"],
-    "category": ["Electronics", "Electronics", "Electronics", "Stationery", "Stationery", "Home", "Home"],
-    "price":    [799, 2499, 1599, 249, 149, 1299, 349],
-})
-```
-
-**Examples:**
-
-```python
->>> report(catalogue)
-             products  avg_price  max_price
-category                                   
-Electronics         3    1632.33       2499
-Home                2     824.00       1299
-Stationery          2     199.00        249
-```
-
----
-
-### Q6. Three Ranking Functions
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
 
 For employees with a known salary, return `name`, `salary`, and three columns computed with salary descending:
 `row_num` (ROW_NUMBER), `rnk` (RANK) and `dense_rnk` (DENSE_RANK). Order by salary descending, then name.
@@ -176,35 +256,8 @@ Look at the two employees with 120000 — what does each function do with the ti
 | Nikita Bose | 72000 | 11 | 11 | 10 |
 | Ritu Singh | 65000 | 12 | 12 | 11 |
 
+
 ---
 
-### Q7. Share of Department Payroll
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-Write `payroll_share(df)` that adds a column `share_pct` — each employee's salary as a percentage of their
-department's total salary, rounded to 1 decimal. The DataFrame must keep **all original rows** (hint: `transform`).
-
-**Starter code:**
-
-```python
-import pandas as pd
-staff = pd.DataFrame({
-    "name":   ["Asha", "Ben", "Chirag", "Diya", "Esha"],
-    "dept":   ["Data", "Sales", "Data", "Data", "Sales"],
-    "salary": [90000, 60000, 60000, 50000, 40000],
-})
-```
-
-**Examples:**
-
-```python
->>> payroll_share(staff)
-     name   dept  salary  share_pct
-0    Asha   Data   90000       45.0
-1     Ben  Sales   60000       60.0
-2  Chirag   Data   60000       30.0
-3    Diya   Data   50000       25.0
-4    Esha  Sales   40000       40.0
-```
+✅ Done? Check your work in [Answers/Day-19/answers.md](../../Answers/Day-19/answers.md)
 

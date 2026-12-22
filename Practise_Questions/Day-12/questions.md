@@ -1,44 +1,147 @@
 # Day-12 — OOP & CASE WHEN
 
-**Python topic:** Classes, objects, methods, attributes  
-**SQL topic:** CASE WHEN, conditional logic in SQL  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Classes, objects, methods, attributes | 3 (1 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | CASE WHEN, conditional logic in SQL | 4 (2 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Product Class | Easy | Python | Direct |
-| Q2 | Premium or Budget | Easy | SQL | Direct |
-| Q3 | Order Outcomes | Easy | SQL | Data-based |
-| Q4 | Wallet Account | Medium | Python | Situation-based |
-| Q5 | Salary Bands | Medium | SQL | Indirect |
-| Q6 | The Shared Team List | Hard | Python | Tricky |
-| Q7 | Channel Split by Month | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Product Class](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Wallet Account](#py-2) — Medium · Situation-based
+- 🐍 [PY-3 · The Shared Team List](#py-3) — Hard · Tricky
+- 🗄️ [SQL-1 · Premium or Budget](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Order Outcomes](#sql-2) — Easy · Data-based
+- 🗄️ [SQL-3 · Salary Bands](#sql-3) — Medium · Indirect
+- 🗄️ [SQL-4 · Channel Split by Month](#sql-4) — Hard · Tricky
 
 ---
 
-### Q1. Product Class
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Product Class
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Create a class `Product` with attributes `name` and `price`, and a method `price_with_tax(rate=0.18)` that returns
 the price including tax, rounded to 2 decimals.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> Product('Mouse', 799).price_with_tax()
+# No separate input data — the Test cell passes the values directly.
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(Product('Mouse', 799).price_with_tax())
+print(Product('Pen', 100).price_with_tax(0.05))
+```
+
+**Expected output:**
+
+```text
 942.82
->>> Product('Pen', 100).price_with_tax(0.05)
 105.0
 ```
 
 ---
 
-### Q2. Premium or Budget
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Wallet Account
+
+**Level:** 🟠 Medium · **Type:** Situation-based
+
+Create a class `Wallet` with:
+- `deposit(amount)` — adds money
+- `withdraw(amount)` — raises `ValueError("insufficient balance")` if the amount is more than the balance
+- a `balance` attribute
+
+Write `simulate(steps)` that applies a list of `('deposit'|'withdraw', amount)` steps and returns
+`(final_balance, errors)` where `errors` counts the failed withdrawals.
+
+**Input** — run this first:
+
+```python
+# Input data
+steps = [('deposit', 500), ('withdraw', 200), ('withdraw', 400), ('deposit', 100)]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(simulate(steps))
+```
+
+**Expected output:**
+
+```text
+(400, 1)
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · The Shared Team List
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+This class has a bug: adding a member to one team also adds it to every other team.
+
+```python
+class Team:
+    members = []
+    def __init__(self, name):
+        self.name = name
+    def add(self, person):
+        self.members.append(person)
+```
+
+Fix it so each team has its own list, and add a **class attribute** `count` that tracks how many teams were created.
+Write `demo()` that creates teams A and B, adds `'Asha'` to A and `'Ben'` to B, and returns
+`(A.members, B.members, Team.count)`.
+
+**Input** — run this first:
+
+```python
+# No separate input data — the Test cell passes the values directly.
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(demo())
+```
+
+**Expected output:**
+
+```text
+(['Asha'], ['Ben'], 2)
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Premium or Budget
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return `product_name`, `price` and a `segment` column that says `Premium` when the price is 1500 or more,
 otherwise `Budget`. Order by price descending.
@@ -60,9 +163,11 @@ otherwise `Budget`. Order by price descending.
 
 ---
 
-### Q3. Order Outcomes
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Data-based
+## 🗄️ SQL-2 · Order Outcomes
+
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `orders`
 
 Group orders into outcomes: `delivered` → `Success`; `cancelled` or `returned` → `Failed`; anything else → `In progress`.
 Return `outcome` and `orders` (count), ordered by `orders` descending.
@@ -77,30 +182,11 @@ Return `outcome` and `orders` (count), ordered by `orders` descending.
 
 ---
 
-### Q4. Wallet Account
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Situation-based
+## 🗄️ SQL-3 · Salary Bands
 
-Create a class `Wallet` with:
-- `deposit(amount)` — adds money
-- `withdraw(amount)` — raises `ValueError("insufficient balance")` if the amount is more than the balance
-- a `balance` attribute
-
-Write `simulate(steps)` that applies a list of `('deposit'|'withdraw', amount)` steps and returns
-`(final_balance, errors)` where `errors` counts the failed withdrawals.
-
-**Examples:**
-
-```python
->>> simulate([('deposit', 500), ('withdraw', 200), ('withdraw', 400), ('deposit', 100)])
-(400, 1)
-```
-
----
-
-### Q5. Salary Bands
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Indirect · **Practice link:** Similar to LeetCode 1907 – Count Salary Categories
+**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 1907 – Count Salary Categories · **Table(s):** `employees`
 
 HR uses three bands: `Low` (below 80,000), `Average` (80,000 to 120,000 inclusive) and `High` (above 120,000).
 Employees without a salary go into `Unknown`.
@@ -117,37 +203,11 @@ Return `band` and `employees` (count) for every band that has employees, ordered
 
 ---
 
-### Q6. The Shared Team List
+<a id="sql-4"></a>
 
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
+## 🗄️ SQL-4 · Channel Split by Month
 
-This class has a bug: adding a member to one team also adds it to every other team.
-
-```python
-class Team:
-    members = []
-    def __init__(self, name):
-        self.name = name
-    def add(self, person):
-        self.members.append(person)
-```
-
-Fix it so each team has its own list, and add a **class attribute** `count` that tracks how many teams were created.
-Write `demo()` that creates teams A and B, adds `'Asha'` to A and `'Ben'` to B, and returns
-`(A.members, B.members, Team.count)`.
-
-**Examples:**
-
-```python
->>> demo()
-(['Asha'], ['Ben'], 2)
-```
-
----
-
-### Q7. Channel Split by Month
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `orders`
 
 Return one row per month (`YYYY-MM`) with two columns: `app_orders` and `web_orders`, in month order.
 Do it **without** writing two separate queries.
@@ -162,4 +222,9 @@ Do it **without** writing two separate queries.
 | 2025-04 | 3 | 1 |
 | 2025-05 | 2 | 1 |
 | 2025-06 | 2 | 2 |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-12/answers.md](../../Answers/Day-12/answers.md)
 

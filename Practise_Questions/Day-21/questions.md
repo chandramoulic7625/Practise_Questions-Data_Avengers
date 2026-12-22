@@ -1,30 +1,37 @@
 # Day-21 — Week 3 Revision
 
-**Python topic:** Mixed: NumPy, pandas cleaning / groupby / merge  
-**SQL topic:** Mixed: subqueries, CTEs, windows  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Mixed: NumPy, pandas cleaning / groupby / merge | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Mixed: subqueries, CTEs, windows | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Sort by Two Columns | Easy | Python | Direct |
-| Q2 | Most Expensive per Category | Easy | SQL | Direct |
-| Q3 | Share Above Target | Easy | Python | Data-based |
-| Q4 | Top 2 Earners per Department | Medium | SQL | Situation-based |
-| Q5 | Fill with Group Average | Medium | Python | Data-based |
-| Q6 | Three Days in a Row | Hard | SQL | Tricky |
-| Q7 | Best Seller in Each Category | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Sort by Two Columns](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Share Above Target](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Fill with Group Average](#py-3) — Medium · Data-based
+- 🐍 [PY-4 · Best Seller in Each Category](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Most Expensive per Category](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Top 2 Earners per Department](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · Three Days in a Row](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. Sort by Two Columns
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Sort by Two Columns
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `sort_staff(df)` that sorts by `dept` A→Z and, within a department, by `salary` high→low.
 
-**Starter code:**
+**Input** — run this first:
 
 ```python
 import pandas as pd
@@ -35,10 +42,15 @@ staff = pd.DataFrame({
 })
 ```
 
-**Examples:**
+**Test** — run this after writing your function:
 
 ```python
->>> sort_staff(staff)
+print(sort_staff(staff))
+```
+
+**Expected output:**
+
+```text
      name   dept  salary
 1     Ben   Data   90000
 3    Diya   Data   85000
@@ -48,9 +60,127 @@ staff = pd.DataFrame({
 
 ---
 
-### Q2. Most Expensive per Category
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Share Above Target
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `pct_above(values, target)` that returns the percentage of values that are **at least** `target`,
+rounded to 1 decimal, using NumPy (hint: the mean of a boolean array).
+
+**Input** — run this first:
+
+```python
+# Input data
+values = [12000, 15000, 11000, 18000, 17500, 21000, 9000, 16000]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(pct_above(values, 15000))
+```
+
+**Expected output:**
+
+```text
+62.5
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Fill with Group Average
+
+**Level:** 🟠 Medium · **Type:** Data-based
+
+Write `fill_group_mean(df)` that fills missing `rating` values with the **average rating of the same category**
+(rounded to 1 decimal).
+
+**Input** — run this first:
+
+```python
+import pandas as pd
+import numpy as np
+reviews = pd.DataFrame({
+    "product":  ["Mouse", "Hub", "Keyboard", "Mug", "Lamp", "Bottle"],
+    "category": ["Electronics", "Electronics", "Electronics", "Home", "Home", "Home"],
+    "rating":   [4.5, np.nan, 4.0, 3.5, np.nan, 4.2],
+})
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(fill_group_mean(reviews))
+```
+
+**Expected output:**
+
+```text
+    product     category  rating
+0     Mouse  Electronics     4.5
+1       Hub  Electronics     4.2
+2  Keyboard  Electronics     4.0
+3       Mug         Home     3.5
+4      Lamp         Home     3.8
+5    Bottle         Home     4.2
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Best Seller in Each Category
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+Write `best_sellers(df)` that returns, for each category, the product with the highest revenue (`price × units`)
+and that revenue. Return a DataFrame with columns `category`, `product`, `revenue`, sorted by category.
+
+**Input** — run this first:
+
+```python
+import pandas as pd
+sales = pd.DataFrame({
+    "product":  ["Mouse", "Keyboard", "Hub", "Notebook", "Pen", "Lamp", "Mug"],
+    "category": ["Electronics", "Electronics", "Electronics", "Stationery", "Stationery", "Home", "Home"],
+    "price":    [799, 2499, 1599, 249, 149, 1299, 349],
+    "units":    [6, 4, 3, 15, 9, 4, 12],
+})
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(best_sellers(sales))
+```
+
+**Expected output:**
+
+```text
+      category   product  revenue
+0  Electronics  Keyboard     9996
+1         Home      Lamp     5196
+2   Stationery  Notebook     3735
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Most Expensive per Category
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return each `category` with its highest product price as `max_price`, ordered by category.
 
@@ -64,25 +194,11 @@ Return each `category` with its highest product price as `max_price`, ordered by
 
 ---
 
-### Q3. Share Above Target
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Top 2 Earners per Department
 
-Write `pct_above(values, target)` that returns the percentage of values that are **at least** `target`,
-rounded to 1 decimal, using NumPy (hint: the mean of a boolean array).
-
-**Examples:**
-
-```python
->>> pct_above([12000, 15000, 11000, 18000, 17500, 21000, 9000, 16000], 15000)
-62.5
-```
-
----
-
-### Q4. Top 2 Earners per Department
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based · **Practice link:** Similar to LeetCode 185 – Department Top Three Salaries
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** Similar to LeetCode 185 – Department Top Three Salaries · **Table(s):** `departments`, `employees`
 
 Return `department_name`, `name` and `salary` of the **top 2 distinct salaries in each department**
 (if two people share a salary, both appear). Order by department, then salary descending.
@@ -102,43 +218,11 @@ Return `department_name`, `name` and `salary` of the **top 2 distinct salaries i
 
 ---
 
-### Q5. Fill with Group Average
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-3 · Three Days in a Row
 
-Write `fill_group_mean(df)` that fills missing `rating` values with the **average rating of the same category**
-(rounded to 1 decimal).
-
-**Starter code:**
-
-```python
-import pandas as pd
-import numpy as np
-reviews = pd.DataFrame({
-    "product":  ["Mouse", "Hub", "Keyboard", "Mug", "Lamp", "Bottle"],
-    "category": ["Electronics", "Electronics", "Electronics", "Home", "Home", "Home"],
-    "rating":   [4.5, np.nan, 4.0, 3.5, np.nan, 4.2],
-})
-```
-
-**Examples:**
-
-```python
->>> fill_group_mean(reviews)
-    product     category  rating
-0     Mouse  Electronics     4.5
-1       Hub  Electronics     4.2
-2  Keyboard  Electronics     4.0
-3       Mug         Home     3.5
-4      Lamp         Home     3.8
-5    Bottle         Home     4.2
-```
-
----
-
-### Q6. Three Days in a Row
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** Similar to LeetCode 180 – Consecutive Numbers
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 180 – Consecutive Numbers · **Table(s):** `user_logins`
 
 Return the `user_id` of users who logged in on **at least 3 consecutive calendar days**.
 Note that a user may have duplicate login rows on the same day.
@@ -150,34 +234,8 @@ Note that a user may have duplicate login rows on the same day.
 | 1 |
 | 3 |
 
+
 ---
 
-### Q7. Best Seller in Each Category
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-Write `best_sellers(df)` that returns, for each category, the product with the highest revenue (`price × units`)
-and that revenue. Return a DataFrame with columns `category`, `product`, `revenue`, sorted by category.
-
-**Starter code:**
-
-```python
-import pandas as pd
-sales = pd.DataFrame({
-    "product":  ["Mouse", "Keyboard", "Hub", "Notebook", "Pen", "Lamp", "Mug"],
-    "category": ["Electronics", "Electronics", "Electronics", "Stationery", "Stationery", "Home", "Home"],
-    "price":    [799, 2499, 1599, 249, 149, 1299, 349],
-    "units":    [6, 4, 3, 15, 9, 4, 12],
-})
-```
-
-**Examples:**
-
-```python
->>> best_sellers(sales)
-      category   product  revenue
-0  Electronics  Keyboard     9996
-1         Home      Lamp     5196
-2   Stationery  Notebook     3735
-```
+✅ Done? Check your work in [Answers/Day-21/answers.md](../../Answers/Day-21/answers.md)
 

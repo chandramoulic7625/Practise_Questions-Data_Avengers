@@ -1,40 +1,52 @@
 # Day-28 — Feature Engineering & Pivoting in SQL
 
-**Python topic:** One-hot / ordinal encoding, binning, train–test leakage  
-**SQL topic:** Conditional aggregation, building feature tables, pivoting  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | One-hot / ordinal encoding, binning, train–test leakage | 4 (2 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | Conditional aggregation, building feature tables, pivoting | 3 (1 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | One-hot Encode | Easy | Python | Direct |
-| Q2 | Active vs Inactive per Category | Easy | SQL | Direct |
-| Q3 | Age Groups | Easy | Python | Data-based |
-| Q4 | Customer Feature Table | Medium | SQL | Situation-based |
-| Q5 | Encode T-shirt Sizes | Medium | Python | Indirect |
-| Q6 | Category × Month Revenue Grid | Hard | SQL | Tricky |
-| Q7 | Scale Without Leaking | Hard | Python | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · One-hot Encode](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Age Groups](#py-2) — Easy · Data-based
+- 🐍 [PY-3 · Encode T-shirt Sizes](#py-3) — Medium · Indirect
+- 🐍 [PY-4 · Scale Without Leaking](#py-4) — Hard · Tricky
+- 🗄️ [SQL-1 · Active vs Inactive per Category](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Customer Feature Table](#sql-2) — Medium · Situation-based
+- 🗄️ [SQL-3 · Category × Month Revenue Grid](#sql-3) — Hard · Tricky
 
 ---
 
-### Q1. One-hot Encode
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · One-hot Encode
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Write `one_hot(df)` that one-hot encodes the `channel` column with `pd.get_dummies`, producing 0/1 integers.
 
-**Starter code:**
+**Input** — run this first:
 
 ```python
 import pandas as pd
 sessions = pd.DataFrame({"session": [1, 2, 3, 4], "channel": ["app", "web", "app", "email"]})
 ```
 
-**Examples:**
+**Test** — run this after writing your function:
 
 ```python
->>> one_hot(sessions)
+print(one_hot(sessions))
+```
+
+**Expected output:**
+
+```text
    session  channel_app  channel_email  channel_web
 0        1            1              0            0
 1        2            0              0            1
@@ -44,9 +56,109 @@ sessions = pd.DataFrame({"session": [1, 2, 3, 4], "channel": ["app", "web", "app
 
 ---
 
-### Q2. Active vs Inactive per Category
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct
+## 🐍 PY-2 · Age Groups
+
+**Level:** 🟢 Easy · **Type:** Data-based
+
+Write `age_groups(ages)` that bins ages into `'18-24'`, `'25-34'`, `'35-44'`, `'45+'` with `pd.cut` and returns the labels as a list.
+
+**Input** — run this first:
+
+```python
+# Input data
+ages = [18, 24, 25, 34, 35, 44, 45, 70]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(age_groups(ages))
+```
+
+**Expected output:**
+
+```text
+['18-24', '18-24', '25-34', '25-34', '35-44', '35-44', '45+', '45+']
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Encode T-shirt Sizes
+
+**Level:** 🟠 Medium · **Type:** Indirect
+
+Sizes have a natural order: S < M < L < XL. Write `encode_sizes(sizes)` that maps them to 1, 2, 3, 4 and any
+unknown size to −1. Return a list of ints. Why is one-hot encoding a poorer choice here?
+
+**Input** — run this first:
+
+```python
+# Input data
+sizes = ['M', 'S', 'XL', 'XXL', 'L', None]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(encode_sizes(sizes))
+```
+
+**Expected output:**
+
+```text
+[2, 1, 4, -1, 3, -1]
+```
+
+---
+
+<a id="py-4"></a>
+
+## 🐍 PY-4 · Scale Without Leaking
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+A model is trained on `train` and evaluated on `test`. A teammate standardises each set with **its own** mean and std.
+Write `scale_test(train, test)` that standardises the test values correctly — using the **train** mean and
+population std — and returns them rounded to 2 decimals. Why is the teammate's approach a form of data leakage?
+
+**Input** — run this first:
+
+```python
+# Input data
+train = [10, 12, 14, 16, 18]
+test = [11, 20, 9]
+```
+
+**Test** — run this after writing your function:
+
+```python
+print(scale_test(train, test))
+```
+
+**Expected output:**
+
+```text
+[-1.06, 2.12, -1.77]
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Active vs Inactive per Category
+
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
 
 Return each `category` with `active_products` and `inactive_products` in one row per category.
 
@@ -60,24 +172,11 @@ Return each `category` with `active_products` and `inactive_products` in one row
 
 ---
 
-### Q3. Age Groups
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Data-based
+## 🗄️ SQL-2 · Customer Feature Table
 
-Write `age_groups(ages)` that bins ages into `'18-24'`, `'25-34'`, `'35-44'`, `'45+'` with `pd.cut` and returns the labels as a list.
-
-**Examples:**
-
-```python
->>> age_groups([18, 24, 25, 34, 35, 44, 45, 70])
-['18-24', '18-24', '25-34', '25-34', '35-44', '35-44', '45+', '45+']
-```
-
----
-
-### Q4. Customer Feature Table
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Situation-based
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`
 
 The data science team needs one row per customer **who has ordered**, with features: `total_orders`,
 `delivered_orders`, `has_cancelled` (1 if any order was cancelled, else 0) and `last_order_date`. Order by `customer_id`.
@@ -99,25 +198,11 @@ The data science team needs one row per customer **who has ordered**, with featu
 
 ---
 
-### Q5. Encode T-shirt Sizes
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Indirect
+## 🗄️ SQL-3 · Category × Month Revenue Grid
 
-Sizes have a natural order: S < M < L < XL. Write `encode_sizes(sizes)` that maps them to 1, 2, 3, 4 and any
-unknown size to −1. Return a list of ints. Why is one-hot encoding a poorer choice here?
-
-**Examples:**
-
-```python
->>> encode_sizes(['M', 'S', 'XL', 'XXL', 'L', None])
-[2, 1, 4, -1, 3, -1]
-```
-
----
-
-### Q6. Category × Month Revenue Grid
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** Similar to LeetCode 1179 – Reformat Department Table
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1179 – Reformat Department Table · **Table(s):** `products`, `orders`, `order_items`
 
 Build a report with one row per `category` and one column per month — `jan_rev` … `jun_rev` — holding **delivered**
 revenue (0 where none). Use conditional aggregation, not six queries.
@@ -130,20 +215,8 @@ revenue (0 where none). Use conditional aggregation, not six queries.
 | Home | 0 | 1997 | 0 | 2094 | 0 | 1648 |
 | Stationery | 747 | 596 | 3283 | 0 | 795 | 447 |
 
+
 ---
 
-### Q7. Scale Without Leaking
-
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
-
-A model is trained on `train` and evaluated on `test`. A teammate standardises each set with **its own** mean and std.
-Write `scale_test(train, test)` that standardises the test values correctly — using the **train** mean and
-population std — and returns them rounded to 2 decimals. Why is the teammate's approach a form of data leakage?
-
-**Examples:**
-
-```python
->>> scale_test([10, 12, 14, 16, 18], [11, 20, 9])
-[-1.06, 2.12, -1.77]
-```
+✅ Done? Check your work in [Answers/Day-28/answers.md](../../Answers/Day-28/answers.md)
 

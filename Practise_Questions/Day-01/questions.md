@@ -1,26 +1,33 @@
 # Day-01 — Warm-up: Conditions & Basic SELECT
 
-**Python topic:** Variables, operators, if-elif-else  
-**SQL topic:** SELECT, WHERE, NULL comparisons  
-**Questions:** 7 (3 Easy · 2 Medium · 2 Hard)
+| | Topic | Questions |
+|---|---|---|
+| 🐍 **Python** | Variables, operators, if-elif-else | 3 (1 Easy · 1 Medium · 1 Hard) |
+| 🗄️ **SQL** | SELECT, WHERE, NULL comparisons | 4 (2 Easy · 1 Medium · 1 Hard) |
 
-| # | Question | Level | Language | Type |
-|---|---|---|---|---|
-| Q1 | Discount Tier | Easy | Python | Direct |
-| Q2 | Electronics Catalogue | Easy | SQL | Direct |
-| Q3 | Delhi Sign-ups | Easy | SQL | Data-based |
-| Q4 | Delivery Fee Calculator | Medium | Python | Situation-based |
-| Q5 | Orders Needing Follow-up | Medium | SQL | Indirect |
-| Q6 | Days in a Month | Hard | Python | Tricky |
-| Q7 | Not Referred by Customer 1 | Hard | SQL | Tricky |
+**Contents**
 
-> SQL questions use the shared database in [`datasets/practice_db.sql`](../../datasets/practice_db.sql). Python questions are self-contained — copy the starter code where given.
+- 🐍 [PY-1 · Discount Tier](#py-1) — Easy · Direct
+- 🐍 [PY-2 · Delivery Fee Calculator](#py-2) — Medium · Situation-based
+- 🐍 [PY-3 · Days in a Month](#py-3) — Hard · Tricky
+- 🗄️ [SQL-1 · Electronics Catalogue](#sql-1) — Easy · Direct
+- 🗄️ [SQL-2 · Delhi Sign-ups](#sql-2) — Easy · Data-based
+- 🗄️ [SQL-3 · Orders Needing Follow-up](#sql-3) — Medium · Indirect
+- 🗄️ [SQL-4 · Not Referred by Customer 1](#sql-4) — Hard · Tricky
 
 ---
 
-### Q1. Discount Tier
+# 🐍 Part A — Python
 
-**Level:** 🟢 Easy · **Language:** Python · **Type:** Direct
+> **How to solve:** open a Colab / Jupyter notebook → paste the **Input** cell and run it → write your function in the next cell → paste the **Test** cell and run it → compare with the **Expected output**.
+
+---
+
+<a id="py-1"></a>
+
+## 🐍 PY-1 · Discount Tier
+
+**Level:** 🟢 Easy · **Type:** Direct
 
 Avenger Mart gives a discount based on the bill amount:
 
@@ -33,22 +40,130 @@ Avenger Mart gives a discount based on the bill amount:
 
 Write a function `discount_percent(amount)` that returns the discount percentage as an integer.
 
-**Examples:**
+**Input** — run this first:
 
 ```python
->>> discount_percent(6000)
-20
->>> discount_percent(2000)
-10
->>> discount_percent(499)
-0
+# Bill amounts at the Avenger Mart counter today
+bill_amounts = [6000, 2345, 2000, 1294, 499, 5000]
+```
+
+**Test** — run this after writing your function:
+
+```python
+for amount in bill_amounts:
+    print(amount, "->", discount_percent(amount), "% discount")
+```
+
+**Expected output:**
+
+```text
+6000 -> 20 % discount
+2345 -> 10 % discount
+2000 -> 10 % discount
+1294 -> 5 % discount
+499 -> 0 % discount
+5000 -> 20 % discount
 ```
 
 ---
 
-### Q2. Electronics Catalogue
+<a id="py-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Direct · **Practice link:** Similar to LeetCode 1757 – Recyclable and Low Fat Products
+## 🐍 PY-2 · Delivery Fee Calculator
+
+**Level:** 🟠 Medium · **Type:** Situation-based
+
+Delivery fee rules at Avenger Mart:
+
+1. Members (`is_member=True`) never pay any delivery fee.
+2. Otherwise the base fee is ₹40, but it is **waived** when `order_value >= 499`.
+3. Non-members also pay a distance surcharge of ₹5 for **every km beyond 5 km** — even when the base fee is waived.
+
+Write `delivery_fee(order_value, distance_km, is_member)` that returns the total fee.
+
+**Input** — run this first:
+
+```python
+# Today's deliveries: (order_value, distance_km, is_member)
+deliveries = [
+    (300, 3, False),
+    (600, 8, False),
+    (200, 10, True),
+    (499, 5, False),
+    (450, 12, False),
+]
+```
+
+**Test** — run this after writing your function:
+
+```python
+for order_value, distance_km, is_member in deliveries:
+    fee = delivery_fee(order_value, distance_km, is_member)
+    print(f"value={order_value}, km={distance_km}, member={is_member} -> fee {fee}")
+```
+
+**Expected output:**
+
+```text
+value=300, km=3, member=False -> fee 40
+value=600, km=8, member=False -> fee 15
+value=200, km=10, member=True -> fee 0
+value=499, km=5, member=False -> fee 0
+value=450, km=12, member=False -> fee 75
+```
+
+---
+
+<a id="py-3"></a>
+
+## 🐍 PY-3 · Days in a Month
+
+**Level:** 🔴 Hard · **Type:** Tricky
+
+Write `days_in_month(year, month)` that returns how many days the given month has.
+
+Leap-year rule: a year is a leap year if it is divisible by 4, **except** century years (divisible by 100),
+which are leap years only if they are also divisible by 400.
+
+**Input** — run this first:
+
+```python
+# Billing months as 'YYYY-MM' strings
+months = ["2024-02", "1900-02", "2000-02", "2025-04", "2025-01"]
+```
+
+**Test** — run this after writing your function:
+
+```python
+for ym in months:
+    year, month = int(ym[:4]), int(ym[5:])
+    print(ym, "->", days_in_month(year, month), "days")
+```
+
+**Expected output:**
+
+```text
+2024-02 -> 29 days
+1900-02 -> 28 days
+2000-02 -> 29 days
+2025-04 -> 30 days
+2025-01 -> 31 days
+```
+
+
+---
+
+# 🗄️ Part B — SQL
+
+> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+
+---
+
+<a id="sql-1"></a>
+
+## 🗄️ SQL-1 · Electronics Catalogue
+
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** Similar to LeetCode 1757 – Recyclable and Low Fat Products · **Table(s):** `products`
 
 Write a query to list the `product_name` and `price` of every product in the **Electronics** category, cheapest first.
 
@@ -63,9 +178,11 @@ Write a query to list the `product_name` and `price` of every product in the **E
 
 ---
 
-### Q3. Delhi Sign-ups
+<a id="sql-2"></a>
 
-**Level:** 🟢 Easy · **Language:** SQL · **Type:** Data-based
+## 🗄️ SQL-2 · Delhi Sign-ups
+
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `customers`
 
 The Delhi city team wants to call every customer from **Delhi**.
 Return the `name` and `signup_date` of these customers, ordered by `signup_date`.
@@ -80,36 +197,11 @@ Return the `name` and `signup_date` of these customers, ordered by `signup_date`
 
 ---
 
-### Q4. Delivery Fee Calculator
+<a id="sql-3"></a>
 
-**Level:** 🟠 Medium · **Language:** Python · **Type:** Situation-based
+## 🗄️ SQL-3 · Orders Needing Follow-up
 
-Delivery fee rules at Avenger Mart:
-
-1. Members (`is_member=True`) never pay any delivery fee.
-2. Otherwise the base fee is ₹40, but it is **waived** when `order_value >= 499`.
-3. Non-members also pay a distance surcharge of ₹5 for **every km beyond 5 km** — even when the base fee is waived.
-
-Write `delivery_fee(order_value, distance_km, is_member)` that returns the total fee.
-
-**Examples:**
-
-```python
->>> delivery_fee(300, 3, False)
-40
->>> delivery_fee(600, 8, False)
-15
->>> delivery_fee(200, 10, True)
-0
->>> delivery_fee(499, 5, False)
-0
-```
-
----
-
-### Q5. Orders Needing Follow-up
-
-**Level:** 🟠 Medium · **Language:** SQL · **Type:** Indirect
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `orders`
 
 The support team only follows up on orders that are **neither successfully completed nor cancelled** —
 the ones still in progress or sent back by the customer.
@@ -126,33 +218,11 @@ Return `order_id` and `status` of these orders, ordered by `order_id`.
 
 ---
 
-### Q6. Days in a Month
+<a id="sql-4"></a>
 
-**Level:** 🔴 Hard · **Language:** Python · **Type:** Tricky
+## 🗄️ SQL-4 · Not Referred by Customer 1
 
-Write `days_in_month(year, month)` that returns how many days the given month has.
-
-Leap-year rule: a year is a leap year if it is divisible by 4, **except** century years (divisible by 100),
-which are leap years only if they are also divisible by 400.
-
-**Examples:**
-
-```python
->>> days_in_month(2024, 2)
-29
->>> days_in_month(1900, 2)
-28
->>> days_in_month(2000, 2)
-29
->>> days_in_month(2025, 4)
-30
-```
-
----
-
-### Q7. Not Referred by Customer 1
-
-**Level:** 🔴 Hard · **Language:** SQL · **Type:** Tricky · **Practice link:** Similar to LeetCode 584 – Find Customer Referee
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 584 – Find Customer Referee · **Table(s):** `customers`
 
 Return the `name` of every customer who was **not** referred by customer 1, ordered by `customer_id`.
 
@@ -172,4 +242,9 @@ Customers who were not referred by anyone must also be included.
 | Neha Gupta |
 | aditya verma |
 | Pooja Reddy |
+
+
+---
+
+✅ Done? Check your work in [Answers/Day-01/answers.md](../../Answers/Day-01/answers.md)
 

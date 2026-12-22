@@ -26,7 +26,14 @@ def discount_percent(amount):
         return 5
     return 0
 """,
-["discount_percent(6000)", "discount_percent(2000)", "discount_percent(499)"]),
+given="""
+# Bill amounts at the Avenger Mart counter today
+bill_amounts = [6000, 2345, 2000, 1294, 499, 5000]
+""",
+test="""
+for amount in bill_amounts:
+    print(amount, "->", discount_percent(amount), "% discount")
+"""),
 
 S("Easy", "Direct", "Electronics Catalogue",
 """
@@ -69,8 +76,21 @@ def delivery_fee(order_value, distance_km, is_member):
     surcharge = 5 * (distance_km - 5) if distance_km > 5 else 0
     return base + surcharge
 """,
-["delivery_fee(300, 3, False)", "delivery_fee(600, 8, False)",
- "delivery_fee(200, 10, True)", "delivery_fee(499, 5, False)"]),
+given="""
+# Today's deliveries: (order_value, distance_km, is_member)
+deliveries = [
+    (300, 3, False),
+    (600, 8, False),
+    (200, 10, True),
+    (499, 5, False),
+    (450, 12, False),
+]
+""",
+test="""
+for order_value, distance_km, is_member in deliveries:
+    fee = delivery_fee(order_value, distance_km, is_member)
+    print(f"value={order_value}, km={distance_km}, member={is_member} -> fee {fee}")
+"""),
 
 S("Medium", "Indirect", "Orders Needing Follow-up",
 """
@@ -102,7 +122,15 @@ def days_in_month(year, month):
         return 30
     return 31
 """,
-["days_in_month(2024, 2)", "days_in_month(1900, 2)", "days_in_month(2000, 2)", "days_in_month(2025, 4)"]),
+given="""
+# Billing months as 'YYYY-MM' strings
+months = ["2024-02", "1900-02", "2000-02", "2025-04", "2025-01"]
+""",
+test="""
+for ym in months:
+    year, month = int(ym[:4]), int(ym[5:])
+    print(ym, "->", days_in_month(year, month), "days")
+"""),
 
 S("Hard", "Tricky", "Not Referred by Customer 1",
 """
@@ -146,7 +174,13 @@ def fizz_buzz(n):
             out.append(str(i))
     return out
 """,
-["fizz_buzz(15)"], ref="LeetCode 412 – Fizz Buzz"),
+given="""
+# Number of shelf slots to tag
+n = 15
+""",
+test="""
+print(fizz_buzz(n))
+""", ref="LeetCode 412 – Fizz Buzz"),
 
 S("Easy", "Direct", "Unique Customer Cities",
 """
@@ -181,7 +215,17 @@ def running_sum(revenue):
         out.append(total)
     return out
 """,
-["running_sum([12000, 15000, 11000, 18000])", "running_sum([5])"], ref="LeetCode 1480 – Running Sum of 1d Array"),
+given="""
+# Andheri store revenue, 2025-06-01 to 2025-06-08 (from the daily_sales table)
+andheri_revenue = [12000, 15000, 11000, 18000, 17500, 21000, 9000, 16000]
+
+# A store that opened yesterday
+new_store_revenue = [5000]
+""",
+test="""
+print(running_sum(andheri_revenue))
+print(running_sum(new_store_revenue))
+""", ref="LeetCode 1480 – Running Sum of 1d Array"),
 
 S("Medium", "Indirect", "Latest App Orders",
 """
@@ -212,8 +256,16 @@ def longest_streak(steps, goal):
             current = 0
     return best
 """,
-["longest_streak([8000, 12000, 10500, 4000, 11000, 10000, 10001, 9999], 10000)",
- "longest_streak([500, 600], 10000)"], ref="Similar to LeetCode 485 – Max Consecutive Ones"),
+given="""
+# Daily step counts for two users over the same days
+riya_steps = [8000, 12000, 10500, 4000, 11000, 10000, 10001, 9999]
+sam_steps = [500, 600]
+goal = 10000
+""",
+test="""
+print("Riya:", longest_streak(riya_steps, goal))
+print("Sam:", longest_streak(sam_steps, goal))
+""", ref="Similar to LeetCode 485 – Max Consecutive Ones"),
 
 S("Hard", "Tricky", "Second Highest Salary",
 """
@@ -242,7 +294,15 @@ The input may have extra spaces at the start, at the end or between words.
 def reverse_words(s):
     return " ".join(s.split()[::-1])
 """,
-["reverse_words('  data   science is fun ')", "reverse_words('SQL')"], ref="LeetCode 151 – Reverse Words in a String"),
+given="""
+# Raw text typed into the search box (note the extra spaces)
+search_text = "  data   science is fun "
+one_word = "SQL"
+""",
+test="""
+print(repr(reverse_words(search_text)))
+print(repr(reverse_words(one_word)))
+""", ref="LeetCode 151 – Reverse Words in a String"),
 
 S("Easy", "Direct", "Mid-range Products",
 """
@@ -279,8 +339,14 @@ def is_mirror_safe(code):
     cleaned = [c.lower() for c in code if c.isalnum()]
     return cleaned == cleaned[::-1]
 """,
-["is_mirror_safe('A man, a plan, a canal: Panama')", "is_mirror_safe('AB-12-ba')", "is_mirror_safe('race a car')"],
-ref="LeetCode 125 – Valid Palindrome"),
+given="""
+# Product codes to check
+codes = ["A man, a plan, a canal: Panama", "AB-12-ba", "race a car"]
+""",
+test="""
+for code in codes:
+    print(repr(code), "->", is_mirror_safe(code))
+""", ref="LeetCode 125 – Valid Palindrome"),
 
 S("Medium", "Situation-based", "Q1 Metro Sign-ups",
 """
@@ -312,8 +378,17 @@ def common_prefix(codes):
             prefix = prefix[:-1]
     return prefix
 """,
-["common_prefix(['ELEC-101', 'ELEC-102', 'ELEC-1099'])", "common_prefix(['HOME-1', 'STAT-2'])", "common_prefix(['SKU'])"],
-ref="LeetCode 14 – Longest Common Prefix"),
+given="""
+# SKU code batches from the warehouse
+electronics_skus = ["ELEC-101", "ELEC-102", "ELEC-1099"]
+mixed_skus = ["HOME-1", "STAT-2"]
+single_sku = ["SKU"]
+""",
+test="""
+print(repr(common_prefix(electronics_skus)))
+print(repr(common_prefix(mixed_skus)))
+print(repr(common_prefix(single_sku)))
+""", ref="LeetCode 14 – Longest Common Prefix"),
 
 S("Hard", "Tricky", "Invalid Emails",
 """
@@ -347,7 +422,18 @@ def dedupe(items):
             out.append(x)
     return out
 """,
-["dedupe([3, 1, 3, 2, 1])", "dedupe(['pen', 'Pen', 'pen'])"]),
+given="""
+# City of the customer behind each of the first 12 orders (orders + customers tables)
+order_cities = ["Mumbai", "Delhi", "Mumbai", "Bengaluru", "Mumbai", "Delhi",
+                "Kolkata", "Mumbai", "Chennai", "Mumbai", "Bengaluru", "Delhi"]
+
+# Search terms typed by users (case differs)
+search_terms = ["pen", "Pen", "pen"]
+""",
+test="""
+print(dedupe(order_cities))
+print(dedupe(search_terms))
+"""),
 
 S("Easy", "Direct", "Missing Salaries",
 """
@@ -368,7 +454,17 @@ def second_largest(values):
     unique = sorted(set(values), reverse=True)
     return unique[1] if len(unique) > 1 else None
 """,
-["second_largest([1200, 450, 1200, 900])", "second_largest([300, 300])"]),
+given="""
+# Bill value of orders 1001-1008 (quantity x unit_price, from order_items)
+order_values = [2345, 2499, 1997, 1899, 2195, 698, 1294, 2399]
+
+# A day where both orders had the same value
+same_values = [300, 300]
+""",
+test="""
+print(second_largest(order_values))
+print(second_largest(same_values))
+"""),
 
 S("Medium", "Indirect", "Contact Sheet",
 """
@@ -392,7 +488,16 @@ def move_zeros(readings):
     non_zero = [r for r in readings if r != 0]
     return non_zero + [0] * (len(readings) - len(non_zero))
 """,
-["move_zeros([0, 5, 0, 3, 12])", "move_zeros([0, 0])"], ref="LeetCode 283 – Move Zeroes"),
+given="""
+# Temperature sensor readings (0 = failed reading)
+readings = [0, 5, 0, 3, 12]
+all_failed = [0, 0]
+""",
+test="""
+print(move_zeros(readings))
+print(move_zeros(all_failed))
+print(readings)   # the original list must not change
+""", ref="LeetCode 283 – Move Zeroes"),
 
 P("Hard", "Tricky", "Rotate the Week",
 """
@@ -406,7 +511,17 @@ def rotate(nums, k):
     k %= len(nums)
     return nums[-k:] + nums[:-k] if k else nums[:]
 """,
-["rotate([1, 2, 3, 4, 5, 6, 7], 3)", "rotate([1, 2], 5)", "rotate([9], 0)"], ref="LeetCode 189 – Rotate Array"),
+given="""
+# Weekly staff rota and two small edge cases
+week = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+pair = [1, 2]
+single = [9]
+""",
+test="""
+print(rotate(week, 3))
+print(rotate(pair, 5))
+print(rotate(single, 0))
+""", ref="LeetCode 189 – Rotate Array"),
 
 S("Hard", "Tricky", "Three Ways to Count",
 """
@@ -436,7 +551,18 @@ Write `common_customers(campaign_a, campaign_b)` that returns a **sorted list** 
 def common_customers(campaign_a, campaign_b):
     return sorted(set(campaign_a) & set(campaign_b))
 """,
-["common_customers([5, 1, 9, 3], [3, 7, 9, 9])", "common_customers([1], [2])"]),
+given="""
+# customer_ids reached by two email campaigns
+diwali_campaign = [5, 1, 9, 3]
+newyear_campaign = [3, 7, 9, 9]
+
+# Two small campaigns with no overlap
+test_a, test_b = [1], [2]
+""",
+test="""
+print(common_customers(diwali_campaign, newyear_campaign))
+print(common_customers(test_a, test_b))
+"""),
 
 S("Easy", "Direct", "Order Counts",
 """
@@ -468,7 +594,17 @@ Each time a coupon is redeemed, the customer ID is logged. Write `has_repeat(cus
 def has_repeat(customer_ids):
     return len(set(customer_ids)) != len(customer_ids)
 """,
-["has_repeat([4, 8, 15, 4])", "has_repeat([1, 2, 3])"], ref="LeetCode 217 – Contains Duplicate"),
+given="""
+# customer_id behind each order 1001-1020 (orders table)
+coupon_log = [1, 2, 1, 3, 4, 2, 5, 1, 6, 4, 7, 8, 2, 10, 5, 1, 9, 10, 6, 3]
+
+# Coupon log for a brand-new store
+new_store_log = [11, 12, 3]
+""",
+test="""
+print(has_repeat(coupon_log))
+print(has_repeat(new_store_log))
+""", ref="LeetCode 217 – Contains Duplicate"),
 
 S("Medium", "Situation-based", "Line-item Revenue",
 """
@@ -496,7 +632,19 @@ def top_products(sales, k):
     ranked = sorted(totals.items(), key=lambda t: (-t[1], t[0]))
     return ranked[:k]
 """,
-["top_products([('mug', 2), ('pen', 5), ('mug', 4), ('lamp', 1), ('pen', 1), ('hub', 6)], 3)"]),
+given="""
+# (product_name, quantity) for every line of orders 1001-1008 (order_items + products tables)
+sales = [
+    ("Wireless Mouse", 2), ("Notebook Pack", 3), ("Mechanical Keyboard", 1),
+    ("Desk Lamp", 1), ("Coffee Mug", 2), ("Laptop Stand", 1),
+    ("USB-C Hub", 1), ("Gel Pen Set", 4), ("Coffee Mug", 2),
+    ("Wireless Mouse", 1), ("Sticky Notes", 5), ("Mechanical Keyboard", 1),
+]
+""",
+test="""
+for product, total in top_products(sales, 3):
+    print(product, total)
+"""),
 
 S("Hard", "Tricky", "Two Averages of Salary",
 """
