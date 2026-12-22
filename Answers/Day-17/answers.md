@@ -143,7 +143,7 @@ print(hike(products))
 
 ## 🗄️ SQL-1 · Big Orders with a CTE
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 WITH order_totals AS (
@@ -170,7 +170,7 @@ ORDER BY order_id;
 
 ## 🗄️ SQL-2 · Customer Tiers
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 WITH spend AS (
@@ -202,7 +202,7 @@ ORDER BY customers DESC, tier;
 
 ## 🗄️ SQL-3 · New Customers per Month
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 WITH first_orders AS (

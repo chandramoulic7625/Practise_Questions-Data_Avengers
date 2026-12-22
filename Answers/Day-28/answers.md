@@ -132,7 +132,7 @@ print(scale_test(train, test))
 
 ## 🗄️ SQL-1 · Active vs Inactive per Category
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 ```sql
 SELECT category,
@@ -157,7 +157,7 @@ ORDER BY category;
 
 ## 🗄️ SQL-2 · Customer Feature Table
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT customer_id,
@@ -191,7 +191,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-3 · Category × Month Revenue Grid
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1179 – Reformat Department Table · **Table(s):** `products`, `orders`, `order_items`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1179 – Reformat Department Table · **Table(s):** [`products`](../../datasets/csv/products.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 SELECT p.category,

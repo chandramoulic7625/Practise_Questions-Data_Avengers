@@ -131,7 +131,7 @@ for ym in months:
 
 ## 🗄️ SQL-1 · Electronics Catalogue
 
-**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** Similar to LeetCode 1757 – Recyclable and Low Fat Products · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** Similar to LeetCode 1757 – Recyclable and Low Fat Products · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 ```sql
 SELECT product_name, price
@@ -155,7 +155,7 @@ ORDER BY price;
 
 ## 🗄️ SQL-2 · Delhi Sign-ups
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT name, signup_date
@@ -178,7 +178,7 @@ ORDER BY signup_date;
 
 ## 🗄️ SQL-3 · Orders Needing Follow-up
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `orders`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT order_id, status
@@ -201,7 +201,7 @@ ORDER BY order_id;
 
 ## 🗄️ SQL-4 · Not Referred by Customer 1
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 584 – Find Customer Referee · **Table(s):** `customers`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 584 – Find Customer Referee · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT name

@@ -132,7 +132,7 @@ print(std_check(values))
 
 ## 🗄️ SQL-1 · Clean Contact View
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT customer_id, TRIM(city) AS city, LOWER(email) AS email
@@ -162,7 +162,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-2 · The Integer Division Trap
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `order_items`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 SELECT SUM(quantity) / COUNT(*)                AS avg_units_dashboard,
@@ -184,7 +184,7 @@ FROM order_items;
 
 ## 🗄️ SQL-3 · Duplicate Logins to Delete
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 196 – Delete Duplicate Emails · **Table(s):** `user_logins`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 196 – Delete Duplicate Emails · **Table(s):** [`user_logins`](../../datasets/csv/user_logins.csv)
 
 ```sql
 SELECT login_id

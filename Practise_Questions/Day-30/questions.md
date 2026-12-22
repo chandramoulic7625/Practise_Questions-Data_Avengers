@@ -186,6 +186,7 @@ Best growth: Mar (+50.0% vs Feb). Total: ₹475,000.
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv)
 
 ---
 
@@ -193,7 +194,7 @@ Best growth: Mar (+50.0% vs Feb). Total: ₹475,000.
 
 ## 🗄️ SQL-1 · Headline KPIs
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`, `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Return, in one row, the number of delivered orders as `delivered_orders` and their total revenue as `delivered_revenue`.
 
@@ -209,7 +210,7 @@ Return, in one row, the number of delivered orders as `delivered_orders` and the
 
 ## 🗄️ SQL-2 · RFM Table
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Build an RFM table for customers with delivered orders, as of **2025-06-30**:
 - `recency_days` — days since their last delivered order
@@ -239,7 +240,7 @@ Order by `monetary` descending.
 
 ## 🗄️ SQL-3 · Repeat Purchase Rate
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 Among customers with **at least one delivered order**, what percentage have **two or more** delivered orders?
 Return `customers`, `repeat_customers` and `repeat_rate_pct` (1 decimal).

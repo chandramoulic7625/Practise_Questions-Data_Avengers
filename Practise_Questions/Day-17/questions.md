@@ -168,6 +168,7 @@ print(hike(products))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv)
 
 ---
 
@@ -175,7 +176,7 @@ print(hike(products))
 
 ## 🗄️ SQL-1 · Big Orders with a CTE
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`order_items`](../../datasets/csv/order_items.csv)
 
 Using a CTE that first calculates each order's total, return `order_id` and `order_total` for orders whose total
 is **above 3000**, ordered by `order_id`.
@@ -193,7 +194,7 @@ is **above 3000**, ordered by `order_id`.
 
 ## 🗄️ SQL-2 · Customer Tiers
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Customers are tiered on total spend across all their orders: `Gold` (5000 or more), `Silver` (2000–4999), `Bronze` (below 2000).
 Return each `tier` with the number of customers as `customers`, ordered by `customers` descending.
@@ -212,7 +213,7 @@ Return each `tier` with the number of customers as `customers`, ordered by `cust
 
 ## 🗄️ SQL-3 · New Customers per Month
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 A *new customer* in a month is someone whose **first ever order** was placed in that month.
 Using CTEs, return `month` (`YYYY-MM`) and `new_customers`, in month order.

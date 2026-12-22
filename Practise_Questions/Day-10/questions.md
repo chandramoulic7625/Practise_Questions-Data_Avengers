@@ -162,6 +162,7 @@ TypeError: price must be a number
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -169,7 +170,7 @@ TypeError: price must be a number
 
 ## 🗄️ SQL-1 · Who Reports to Whom
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `employees`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 Return each employee's `name` as `employee` and their manager's name as `manager`, for employees who have a manager.
 Order by the employee's `emp_id`.
@@ -194,7 +195,7 @@ Order by the employee's `emp_id`.
 
 ## 🗄️ SQL-2 · Earning More Than the Boss
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 181 – Employees Earning More Than Their Managers · **Table(s):** `employees`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 181 – Employees Earning More Than Their Managers · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 HR suspects some employees earn more than their own manager. Return the `name` of those employees.
 
@@ -210,7 +211,7 @@ HR suspects some employees earn more than their own manager. Return the `name` o
 
 ## 🗄️ SQL-3 · Managers with 2+ Direct Reports
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 570 – Managers with at Least 5 Direct Reports · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 570 – Managers with at Least 5 Direct Reports · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 Return the `name` of every manager who has **at least 2 direct reports**, ordered by name.
 

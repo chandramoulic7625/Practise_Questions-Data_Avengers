@@ -130,6 +130,7 @@ Sam: 0
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -137,7 +138,7 @@ Sam: 0
 
 ## 🗄️ SQL-1 · Unique Customer Cities
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Return every distinct `city` from the `customers` table in alphabetical order.
 
@@ -159,7 +160,7 @@ Return every distinct `city` from the `customers` table in alphabetical order.
 
 ## 🗄️ SQL-2 · Top 3 Expensive Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return the `product_name` and `price` of the 3 most expensive products, highest price first.
 
@@ -177,7 +178,7 @@ Return the `product_name` and `price` of the 3 most expensive products, highest 
 
 ## 🗄️ SQL-3 · Latest App Orders
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `orders`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 The app team wants to look at the **five most recent** orders that came through their channel.
 Return `order_id`, `order_date` and `status`, newest first.
@@ -198,7 +199,7 @@ Return `order_id`, `order_date` and `status`, newest first.
 
 ## 🗄️ SQL-4 · Second Highest Salary
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 176 – Second Highest Salary · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 176 – Second Highest Salary · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 Return the **second highest distinct salary** from `employees` as `second_highest_salary`.
 

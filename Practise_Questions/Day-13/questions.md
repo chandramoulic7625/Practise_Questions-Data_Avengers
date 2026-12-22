@@ -166,6 +166,7 @@ print(longest_unique(s_4))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv)
 
 ---
 
@@ -173,7 +174,7 @@ print(longest_unique(s_4))
 
 ## 🗄️ SQL-1 · Name Formatting
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Return each customer's name in upper case as `name_upper` and the number of characters in the name as `name_length`.
 Order by `customer_id`.
@@ -201,7 +202,7 @@ Order by `customer_id`.
 
 ## 🗄️ SQL-2 · Email Domains
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 For customers who have an email, return `name` and the part after `@` as `domain`, ordered by `customer_id`.
 
@@ -226,7 +227,7 @@ For customers who have an email, return `name` and the part after `@` as `domain
 
 ## 🗄️ SQL-3 · Fix the Names
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1667 – Fix Names in a Table · **Table(s):** `customers`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1667 – Fix Names in a Table · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Customer names must be shown in proper case: first letter of **each word** upper case, the rest lower case
 (every name has exactly two words). City names must have no extra spaces.

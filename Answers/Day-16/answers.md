@@ -128,7 +128,7 @@ print(best_days(sales))
 
 ## 🗄️ SQL-1 · Average Orders per Buyer
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT ROUND(AVG(order_count), 2) AS avg_orders
@@ -149,7 +149,7 @@ FROM (SELECT customer_id, COUNT(*) AS order_count
 
 ## 🗄️ SQL-2 · Above-average Spenders
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 WITH spend AS (
@@ -181,7 +181,7 @@ ORDER BY total_spend DESC;
 
 ## 🗄️ SQL-3 · The NOT IN Trap
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `departments`, `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT d.department_name

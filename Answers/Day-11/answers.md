@@ -142,7 +142,7 @@ print(robust_total('messy.csv'))
 
 ## 🗄️ SQL-1 · Inside Order 1005
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`, `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 SELECT p.product_name, oi.quantity
@@ -164,7 +164,7 @@ WHERE oi.order_id = 1005;
 
 ## 🗄️ SQL-2 · Biggest Delivered Orders
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `customers`, `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 SELECT o.order_id, c.name, SUM(oi.quantity * oi.unit_price) AS order_total
@@ -193,7 +193,7 @@ LIMIT 5;
 
 ## 🗄️ SQL-3 · Headcount for Every Department
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `departments`, `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT d.department_name, COUNT(e.emp_id) AS headcount

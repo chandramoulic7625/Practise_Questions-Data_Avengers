@@ -148,6 +148,7 @@ print(robust_total('messy.csv'))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv) · [departments.csv](../../datasets/csv/departments.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -155,7 +156,7 @@ print(robust_total('messy.csv'))
 
 ## 🗄️ SQL-1 · Inside Order 1005
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`, `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Return `product_name` and `quantity` for every product in order **1005**.
 
@@ -172,7 +173,7 @@ Return `product_name` and `quantity` for every product in order **1005**.
 
 ## 🗄️ SQL-2 · Biggest Delivered Orders
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `customers`, `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 For the monthly review, show the **5 biggest delivered orders**: `order_id`, customer `name` and `order_total`
 (sum of `quantity × unit_price`), biggest first.
@@ -193,7 +194,7 @@ For the monthly review, show the **5 biggest delivered orders**: `order_id`, cus
 
 ## 🗄️ SQL-3 · Headcount for Every Department
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `departments`, `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 Return **every** `department_name` with its number of employees as `headcount` — departments with nobody must show `0`.
 Order by `headcount` descending, then department name.

@@ -167,6 +167,7 @@ print(rotate(single, 0))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -174,7 +175,7 @@ print(rotate(single, 0))
 
 ## 🗄️ SQL-1 · Missing Salaries
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `employees`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 Return the `name` of employees whose salary has **not been recorded**.
 
@@ -190,7 +191,7 @@ Return the `name` of employees whose salary has **not been recorded**.
 
 ## 🗄️ SQL-2 · Contact Sheet
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `customers`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Create a contact sheet with every customer's `name` and an `email_to_use` column.
 When the email is missing, the sheet should show the text `not provided` instead.
@@ -219,7 +220,7 @@ Order by `customer_id`.
 
 ## 🗄️ SQL-3 · Three Ways to Count
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 In one query on `employees`, return:
 - `total_rows` — number of employees

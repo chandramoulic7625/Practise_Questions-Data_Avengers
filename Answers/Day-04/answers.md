@@ -148,7 +148,7 @@ print(rotate(single, 0))
 
 ## 🗄️ SQL-1 · Missing Salaries
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `employees`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT name
@@ -170,7 +170,7 @@ WHERE salary IS NULL;
 
 ## 🗄️ SQL-2 · Contact Sheet
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `customers`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT name, COALESCE(email, 'not provided') AS email_to_use
@@ -201,7 +201,7 @@ ORDER BY customer_id;
 
 ## 🗄️ SQL-3 · Three Ways to Count
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT COUNT(*)               AS total_rows,

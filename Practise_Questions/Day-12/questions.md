@@ -134,6 +134,7 @@ print(demo())
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -141,7 +142,7 @@ print(demo())
 
 ## 🗄️ SQL-1 · Premium or Budget
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return `product_name`, `price` and a `segment` column that says `Premium` when the price is 1500 or more,
 otherwise `Budget`. Order by price descending.
@@ -167,7 +168,7 @@ otherwise `Budget`. Order by price descending.
 
 ## 🗄️ SQL-2 · Order Outcomes
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `orders`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 Group orders into outcomes: `delivered` → `Success`; `cancelled` or `returned` → `Failed`; anything else → `In progress`.
 Return `outcome` and `orders` (count), ordered by `orders` descending.
@@ -186,7 +187,7 @@ Return `outcome` and `orders` (count), ordered by `orders` descending.
 
 ## 🗄️ SQL-3 · Salary Bands
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 1907 – Count Salary Categories · **Table(s):** `employees`
+**Level:** 🟠 Medium · **Type:** Indirect · **Practice link:** Similar to LeetCode 1907 – Count Salary Categories · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 HR uses three bands: `Low` (below 80,000), `Average` (80,000 to 120,000 inclusive) and `High` (above 120,000).
 Employees without a salary go into `Unknown`.
@@ -207,7 +208,7 @@ Return `band` and `employees` (count) for every band that has employees, ordered
 
 ## 🗄️ SQL-4 · Channel Split by Month
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 Return one row per month (`YYYY-MM`) with two columns: `app_orders` and `web_orders`, in month order.
 Do it **without** writing two separate queries.

@@ -148,6 +148,7 @@ print(std_check(values))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [order_items.csv](../../datasets/csv/order_items.csv) · [user_logins.csv](../../datasets/csv/user_logins.csv)
 
 ---
 
@@ -155,7 +156,7 @@ print(std_check(values))
 
 ## 🗄️ SQL-1 · Clean Contact View
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Return `customer_id`, `city` with spaces trimmed and `email` in lower case for customers who have an email.
 Order by `customer_id`.
@@ -181,7 +182,7 @@ Order by `customer_id`.
 
 ## 🗄️ SQL-2 · The Integer Division Trap
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `order_items`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`order_items`](../../datasets/csv/order_items.csv)
 
 A dashboard shows **average units per order line** as a whole number, but finance's spreadsheet has decimals.
 Return `avg_units_dashboard` computed as `SUM(quantity) / COUNT(*)` and `avg_units_correct` rounded to 2 decimals.
@@ -199,7 +200,7 @@ Why do they differ?
 
 ## 🗄️ SQL-3 · Duplicate Logins to Delete
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 196 – Delete Duplicate Emails · **Table(s):** `user_logins`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 196 – Delete Duplicate Emails · **Table(s):** [`user_logins`](../../datasets/csv/user_logins.csv)
 
 `user_logins` should have at most one row per user per day. Return the `login_id`s that must be **deleted** so that
 only the row with the smallest `login_id` survives for each (user, day). Write it as a SELECT.

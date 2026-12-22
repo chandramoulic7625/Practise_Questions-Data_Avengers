@@ -116,7 +116,7 @@ print(ab_rates(test))
 
 ## 🗄️ SQL-1 · Users per Funnel Step
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `web_events`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
 
 ```sql
 SELECT event_type, COUNT(DISTINCT user_id) AS users
@@ -140,7 +140,7 @@ ORDER BY users DESC;
 
 ## 🗄️ SQL-2 · Purchases per Day
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `web_events`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
 
 ```sql
 SELECT event_date, COUNT(*) AS purchases
@@ -164,7 +164,7 @@ ORDER BY event_date;
 
 ## 🗄️ SQL-3 · One-row Funnel
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `web_events`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
 
 ```sql
 SELECT COUNT(DISTINCT CASE WHEN event_type = 'visit'       THEN user_id END) AS visited,
@@ -188,7 +188,7 @@ FROM web_events;
 
 ## 🗄️ SQL-4 · Cart Abandoners
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `web_events`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`web_events`](../../datasets/csv/web_events.csv)
 
 ```sql
 SELECT DISTINCT e.user_id

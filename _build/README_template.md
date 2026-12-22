@@ -32,6 +32,25 @@ ours, try the original on LeetCode for extra practice. All questions here are wr
 
 ---
 
+## Datasets (CSV + SQL)
+
+One shared *Avenger Mart* dataset is used all month. Every table is available as a **CSV file** (for Excel,
+pandas, Google Sheets) and all tables together as one **SQL file** (for SQLite / MySQL / PostgreSQL).
+
+{{DATASETS}}
+
+Load a CSV straight into pandas (works once the repo is public):
+
+```python
+import pandas as pd
+BASE = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv"
+orders = pd.read_csv(f"{BASE}/orders.csv")
+```
+
+Full details — sample rows, data quirks, load commands: [datasets/README.md](datasets/README.md).
+
+---
+
 ## How to use this repo
 
 1. **Set up the database once** — load [`datasets/practice_db.sql`](datasets/practice_db.sql)

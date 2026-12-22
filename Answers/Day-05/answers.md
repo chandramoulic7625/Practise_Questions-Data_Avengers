@@ -115,7 +115,7 @@ Gel Pen Set 4
 
 ## 🗄️ SQL-1 · Order Counts
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT COUNT(*) AS total_orders,
@@ -135,7 +135,7 @@ FROM orders;
 
 ## 🗄️ SQL-2 · Price Summary
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 ```sql
 SELECT MIN(price) AS min_price,
@@ -156,7 +156,7 @@ FROM products;
 
 ## 🗄️ SQL-3 · Line-item Revenue
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 SELECT SUM(quantity * unit_price) AS total_revenue,
@@ -176,7 +176,7 @@ FROM order_items;
 
 ## 🗄️ SQL-4 · Two Averages of Salary
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT ROUND(AVG(salary), 2) AS avg_ignoring_nulls,

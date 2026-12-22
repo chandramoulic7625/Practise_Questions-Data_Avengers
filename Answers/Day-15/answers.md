@@ -131,7 +131,7 @@ print(clip_negatives(arr))
 
 ## 🗄️ SQL-1 · Above-average Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 ```sql
 SELECT product_name, price
@@ -155,7 +155,7 @@ ORDER BY price DESC;
 
 ## 🗄️ SQL-2 · Customers with a Cancellation
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `customers`, `orders`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT name
@@ -177,7 +177,7 @@ ORDER BY name;
 
 ## 🗄️ SQL-3 · Top Earner per Department
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 184 – Department Highest Salary · **Table(s):** `departments`, `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 184 – Department Highest Salary · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT d.department_name, e.name, e.salary

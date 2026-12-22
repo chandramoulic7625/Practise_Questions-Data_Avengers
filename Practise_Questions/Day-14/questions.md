@@ -158,6 +158,7 @@ print(merge_slots(slots_2))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv) · [departments.csv](../../datasets/csv/departments.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -165,7 +166,7 @@ print(merge_slots(slots_2))
 
 ## 🗄️ SQL-1 · Recent Hires
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `departments`, `employees`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 Return `name`, `department_name` and `hire_date` of employees hired **on or after 2022-01-01**, ordered by `hire_date`.
 
@@ -185,7 +186,7 @@ Return `name`, `department_name` and `hire_date` of employees hired **on or afte
 
 ## 🗄️ SQL-2 · Average Order Value by Channel
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Is the app or the website bringing bigger baskets? For **delivered** orders only, return `channel`, `orders`
 and `avg_order_value` (average order total, rounded to 2 decimals).
@@ -203,7 +204,7 @@ and `avg_order_value` (average order total, rounded to 2 decimals).
 
 ## 🗄️ SQL-3 · Multi-category Buyers
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `products`, `orders`, `order_items`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`products`](../../datasets/csv/products.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Return the `name` of customers who have bought products from **at least 2 different categories**
 (any order status), with the number of categories as `categories`. Order by `categories` descending, then name.

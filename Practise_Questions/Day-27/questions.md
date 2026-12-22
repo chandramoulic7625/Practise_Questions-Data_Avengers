@@ -168,6 +168,7 @@ print(aov_check(summary))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [products.csv](../../datasets/csv/products.csv) · [order_items.csv](../../datasets/csv/order_items.csv) · [user_logins.csv](../../datasets/csv/user_logins.csv)
 
 ---
 
@@ -175,7 +176,7 @@ print(aov_check(summary))
 
 ## 🗄️ SQL-1 · Best-selling Product by Units
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`, `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Return the `product_name` and total `units_sold` of the product with the most units sold (all orders).
 
@@ -191,7 +192,7 @@ Return the `product_name` and total `units_sold` of the product with the most un
 
 ## 🗄️ SQL-2 · Top 2 Products per Category
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `products`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Category managers want their **top 2 products by revenue** (all orders). Return `category`, `product_name`, `revenue`
 and `rnk`, ordered by category and rank.
@@ -213,7 +214,7 @@ and `rnk`, ordered by category and rank.
 
 ## 🗄️ SQL-3 · Login Streaks (Gaps & Islands)
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `user_logins`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`user_logins`](../../datasets/csv/user_logins.csv)
 
 Return every login **streak of 2 or more consecutive days**: `user_id`, `streak_start`, `streak_end` and `days`.
 Remove duplicate logins first. Order by `user_id`, `streak_start`.

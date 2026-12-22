@@ -162,6 +162,7 @@ print(explode_check(orders, promotions))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [orders.csv](../../datasets/csv/orders.csv) · [daily_sales.csv](../../datasets/csv/daily_sales.csv)
 
 ---
 
@@ -169,7 +170,7 @@ print(explode_check(orders, promotions))
 
 ## 🗄️ SQL-1 · Previous Day Revenue
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `daily_sales`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
 
 For the **Andheri** store, return `sale_date`, `revenue` and the previous day's revenue as `prev_revenue` using `LAG()`.
 
@@ -192,7 +193,7 @@ For the **Andheri** store, return `sale_date`, `revenue` and the previous day's 
 
 ## 🗄️ SQL-2 · Koramangala Daily Change
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `daily_sales`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
 
 The Koramangala manager wants to see how revenue moved each day. Return `sale_date`, `revenue` and `change`
 (today's revenue minus the previous day's). The first day should show NULL.
@@ -216,7 +217,7 @@ The Koramangala manager wants to see how revenue moved each day. Return `sale_da
 
 ## 🗄️ SQL-3 · Gap Between Orders
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 For customers with more than one order, return `customer_id`, `order_date` and `days_since_prev` — the number of days since
 that customer's previous order. Exclude each customer's first order. Order by `customer_id`, `order_date`.

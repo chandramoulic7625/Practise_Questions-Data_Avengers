@@ -174,6 +174,7 @@ print(payroll_share(staff))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -181,7 +182,7 @@ print(payroll_share(staff))
 
 ## 🗄️ SQL-1 · Price Rank
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return `product_name`, `price` and `price_rank` (1 = most expensive) using `RANK()`.
 
@@ -206,7 +207,7 @@ Return `product_name`, `price` and `price_rank` (1 = most expensive) using `RANK
 
 ## 🗄️ SQL-2 · Latest Order per Customer
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 The CRM tool needs each customer's **most recent order**. Return `customer_id`, `order_id` and `order_date`,
 ordered by `customer_id`. Use `ROW_NUMBER()`.
@@ -232,7 +233,7 @@ ordered by `customer_id`. Use `ROW_NUMBER()`.
 
 ## 🗄️ SQL-3 · Three Ranking Functions
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 For employees with a known salary, return `name`, `salary`, and three columns computed with salary descending:
 `row_num` (ROW_NUMBER), `rnk` (RANK) and `dense_rnk` (DENSE_RANK). Order by salary descending, then name.

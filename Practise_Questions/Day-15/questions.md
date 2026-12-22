@@ -150,6 +150,7 @@ print(clip_negatives(arr))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [departments.csv](../../datasets/csv/departments.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -157,7 +158,7 @@ print(clip_negatives(arr))
 
 ## 🗄️ SQL-1 · Above-average Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return `product_name` and `price` of products priced **above the average product price**, highest first.
 
@@ -176,7 +177,7 @@ Return `product_name` and `price` of products priced **above the average product
 
 ## 🗄️ SQL-2 · Customers with a Cancellation
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `customers`, `orders`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 Return the `name` of customers who have **at least one cancelled order**. Use a subquery with `IN` (no JOIN).
 
@@ -193,7 +194,7 @@ Return the `name` of customers who have **at least one cancelled order**. Use a 
 
 ## 🗄️ SQL-3 · Top Earner per Department
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 184 – Department Highest Salary · **Table(s):** `departments`, `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 184 – Department Highest Salary · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 Return `department_name`, `name` and `salary` of the **highest-paid employee in each department**, ordered by department.
 Use a subquery (no window functions).

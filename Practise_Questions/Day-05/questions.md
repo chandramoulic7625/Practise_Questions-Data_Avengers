@@ -136,6 +136,7 @@ Gel Pen Set 4
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -143,7 +144,7 @@ Gel Pen Set 4
 
 ## 🗄️ SQL-1 · Order Counts
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 Return the total number of orders as `total_orders` and the number of different customers who ordered as `unique_customers`.
 
@@ -159,7 +160,7 @@ Return the total number of orders as `total_orders` and the number of different 
 
 ## 🗄️ SQL-2 · Price Summary
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return the `min_price`, `max_price` and `avg_price` (rounded to 2 decimals) of all products.
 
@@ -175,7 +176,7 @@ Return the `min_price`, `max_price` and `avg_price` (rounded to 2 decimals) of a
 
 ## 🗄️ SQL-3 · Line-item Revenue
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`order_items`](../../datasets/csv/order_items.csv)
 
 Finance wants two numbers from `order_items`:
 - `total_revenue` — the sum of `quantity × unit_price` over all lines
@@ -193,7 +194,7 @@ Finance wants two numbers from `order_items`:
 
 ## 🗄️ SQL-4 · Two Averages of Salary
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 Return two averages of employee salary, both rounded to 2 decimals:
 - `avg_ignoring_nulls` — the normal average

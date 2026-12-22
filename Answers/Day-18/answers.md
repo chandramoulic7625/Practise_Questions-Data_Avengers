@@ -145,7 +145,7 @@ print(prepare(payments))
 
 ## 🗄️ SQL-1 · March Orders
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT order_id, order_date
@@ -171,7 +171,7 @@ ORDER BY order_date;
 
 ## 🗄️ SQL-2 · Days to First Purchase
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `customers`, `orders`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 SELECT c.name,
@@ -205,7 +205,7 @@ ORDER BY days_to_first_order, c.name;
 
 ## 🗄️ SQL-3 · Rising Sales Days
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 197 – Rising Temperature · **Table(s):** `daily_sales`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 197 – Rising Temperature · **Table(s):** [`daily_sales`](../../datasets/csv/daily_sales.csv)
 
 ```sql
 SELECT t.sale_date, t.revenue

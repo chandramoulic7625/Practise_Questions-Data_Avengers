@@ -159,7 +159,7 @@ TypeError: price must be a number
 
 ## 🗄️ SQL-1 · Who Reports to Whom
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `employees`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT e.name AS employee, m.name AS manager
@@ -188,7 +188,7 @@ ORDER BY e.emp_id;
 
 ## 🗄️ SQL-2 · Earning More Than the Boss
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 181 – Employees Earning More Than Their Managers · **Table(s):** `employees`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 181 – Employees Earning More Than Their Managers · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT e.name
@@ -209,7 +209,7 @@ WHERE e.salary > m.salary;
 
 ## 🗄️ SQL-3 · Managers with 2+ Direct Reports
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 570 – Managers with at Least 5 Direct Reports · **Table(s):** `employees`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** LeetCode 570 – Managers with at Least 5 Direct Reports · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT m.name

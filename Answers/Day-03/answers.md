@@ -111,7 +111,7 @@ print(repr(common_prefix(single_sku)))
 
 ## 🗄️ SQL-1 · Mid-range Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 ```sql
 SELECT product_name, price
@@ -135,7 +135,7 @@ ORDER BY price;
 
 ## 🗄️ SQL-2 · Metro Customers
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT name, city
@@ -159,7 +159,7 @@ ORDER BY name;
 
 ## 🗄️ SQL-3 · Q1 Metro Sign-ups
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `customers`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT name, city, signup_date
@@ -185,7 +185,7 @@ ORDER BY signup_date;
 
 ## 🗄️ SQL-4 · Invalid Emails
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1517 – Find Users With Valid E-Mails · **Table(s):** `customers`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1517 – Find Users With Valid E-Mails · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 ```sql
 SELECT customer_id, name, email

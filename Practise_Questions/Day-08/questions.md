@@ -137,6 +137,7 @@ print(add_item(item_3, cart))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv) · [departments.csv](../../datasets/csv/departments.csv) · [employees.csv](../../datasets/csv/employees.csv)
 
 ---
 
@@ -144,7 +145,7 @@ print(add_item(item_3, cart))
 
 ## 🗄️ SQL-1 · June Orders with Names
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `customers`, `orders`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 Return `order_id`, the customer's `name` and `order_date` for every order placed in **June 2025**, ordered by `order_id`.
 
@@ -163,7 +164,7 @@ Return `order_id`, the customer's `name` and `order_date` for every order placed
 
 ## 🗄️ SQL-2 · Employees with Department
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `departments`, `employees`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 Return each employee's `name` with their `department_name`, ordered by `emp_id`.
 Only employees who belong to a department should appear.
@@ -191,7 +192,7 @@ Only employees who belong to a department should appear.
 
 ## 🗄️ SQL-3 · Revenue by Category
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `products`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 The category managers want to know how much each category has sold across **all** order lines.
 Return `category` and `revenue` (`quantity × unit_price`), highest revenue first.
@@ -210,7 +211,7 @@ Return `category` and `revenue` (`quantity × unit_price`), highest revenue firs
 
 ## 🗄️ SQL-4 · Top Spender
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `orders`, `order_items`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 Find the customer who spent the most on **delivered** orders.
 Return `name` and `total_spent` (sum of `quantity × unit_price`).

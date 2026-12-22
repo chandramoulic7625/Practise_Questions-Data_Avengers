@@ -32,6 +32,35 @@ ours, try the original on LeetCode for extra practice. All questions here are wr
 
 ---
 
+## Datasets (CSV + SQL)
+
+One shared *Avenger Mart* dataset is used all month. Every table is available as a **CSV file** (for Excel,
+pandas, Google Sheets) and all tables together as one **SQL file** (for SQLite / MySQL / PostgreSQL).
+
+| Table | Rows | Columns | CSV | SQL |
+|---|---|---|---|---|
+| `customers` | 12 | customer_id, name, email, city, signup_date, referred_by | [customers.csv](datasets/csv/customers.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `products` | 10 | product_id, product_name, category, price, is_active | [products.csv](datasets/csv/products.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `orders` | 20 | order_id, customer_id, order_date, status, channel | [orders.csv](datasets/csv/orders.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `order_items` | 30 | order_id, product_id, quantity, unit_price | [order_items.csv](datasets/csv/order_items.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `departments` | 5 | department_id, department_name | [departments.csv](datasets/csv/departments.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `employees` | 13 | emp_id, name, department_id, manager_id, salary, hire_date, city | [employees.csv](datasets/csv/employees.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `web_events` | 27 | event_id, user_id, event_date, event_type | [web_events.csv](datasets/csv/web_events.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `daily_sales` | 16 | sale_date, store, revenue | [daily_sales.csv](datasets/csv/daily_sales.csv) | [practice_db.sql](datasets/practice_db.sql) |
+| `user_logins` | 15 | login_id, user_id, login_date | [user_logins.csv](datasets/csv/user_logins.csv) | [practice_db.sql](datasets/practice_db.sql) |
+
+Load a CSV straight into pandas (works once the repo is public):
+
+```python
+import pandas as pd
+BASE = "https://raw.githubusercontent.com/chandramoulic7625/Practise_Questions-Data_Avengers/main/datasets/csv"
+orders = pd.read_csv(f"{BASE}/orders.csv")
+```
+
+Full details — sample rows, data quirks, load commands: [datasets/README.md](datasets/README.md).
+
+---
+
 ## How to use this repo
 
 1. **Set up the database once** — load [`datasets/practice_db.sql`](datasets/practice_db.sql)

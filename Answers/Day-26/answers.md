@@ -148,7 +148,7 @@ Apr    124.0   105.0
 
 ## 🗄️ SQL-1 · Monthly Delivered Revenue
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `orders`, `order_items`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 SELECT SUBSTR(o.order_date, 1, 7) AS month,
@@ -177,7 +177,7 @@ ORDER BY month;
 
 ## 🗄️ SQL-2 · Month-over-Month Growth
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`, `order_items`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 ```sql
 WITH monthly AS (
@@ -213,7 +213,7 @@ ORDER BY month;
 
 ## 🗄️ SQL-3 · Signup Cohorts
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 WITH first_orders AS (

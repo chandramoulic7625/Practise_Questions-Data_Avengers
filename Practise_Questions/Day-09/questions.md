@@ -157,6 +157,7 @@ print(transpose(rows_2))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv) · [order_items.csv](../../datasets/csv/order_items.csv)
 
 ---
 
@@ -164,7 +165,7 @@ print(transpose(rows_2))
 
 ## 🗄️ SQL-1 · Customers Who Never Ordered
 
-**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 183 – Customers Who Never Order · **Table(s):** `customers`, `orders`
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 183 – Customers Who Never Order · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 Return the `name` of every customer who has **never placed an order**.
 
@@ -181,7 +182,7 @@ Return the `name` of every customer who has **never placed an order**.
 
 ## 🗄️ SQL-2 · Dead Stock
 
-**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** `products`, `order_items`
+**Level:** 🟠 Medium · **Type:** Indirect · **Table(s):** [`products`](../../datasets/csv/products.csv), [`order_items`](../../datasets/csv/order_items.csv)
 
 The warehouse wants to clear products that have **never appeared in any order**.
 Return their `product_id` and `product_name`.
@@ -198,7 +199,7 @@ Return their `product_id` and `product_name`.
 
 ## 🗄️ SQL-3 · Order Count for Every Customer
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`, `orders`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv), [`orders`](../../datasets/csv/orders.csv)
 
 Return **every** customer's `name` with their number of orders as `order_count` — customers with no orders must show `0`.
 Order by `customer_id`.

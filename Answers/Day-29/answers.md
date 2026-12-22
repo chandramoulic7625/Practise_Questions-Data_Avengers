@@ -148,7 +148,7 @@ print(except_self(nums_2))
 
 ## 🗄️ SQL-1 · Third Highest Salary
 
-**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 177 – Nth Highest Salary · **Table(s):** `employees`
+**Level:** 🟢 Easy · **Type:** Direct · **Practice link:** LeetCode 177 – Nth Highest Salary · **Table(s):** [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 SELECT DISTINCT salary AS third_highest_salary
@@ -170,7 +170,7 @@ WHERE rnk = 3;
 
 ## 🗄️ SQL-2 · Top 3 Salaries per Department
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 185 – Department Top Three Salaries · **Table(s):** `departments`, `employees`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Practice link:** LeetCode 185 – Department Top Three Salaries · **Table(s):** [`departments`](../../datasets/csv/departments.csv), [`employees`](../../datasets/csv/employees.csv)
 
 ```sql
 WITH ranked AS (
@@ -208,7 +208,7 @@ ORDER BY department, salary DESC, employee;
 
 ## 🗄️ SQL-3 · First Orders Delivered
 
-**Level:** 🔴 Hard · **Type:** Situation-based · **Practice link:** Similar to LeetCode 1174 – Immediate Food Delivery II · **Table(s):** `orders`
+**Level:** 🔴 Hard · **Type:** Situation-based · **Practice link:** Similar to LeetCode 1174 – Immediate Food Delivery II · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 ```sql
 WITH firsts AS (

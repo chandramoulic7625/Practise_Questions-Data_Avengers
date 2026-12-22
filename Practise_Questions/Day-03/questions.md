@@ -131,6 +131,7 @@ print(repr(common_prefix(single_sku)))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv)
 
 ---
 
@@ -138,7 +139,7 @@ print(repr(common_prefix(single_sku)))
 
 ## 🗄️ SQL-1 · Mid-range Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return `product_name` and `price` of products priced **between 200 and 1000 (both inclusive)**, ordered by price.
 
@@ -157,7 +158,7 @@ Return `product_name` and `price` of products priced **between 200 and 1000 (bot
 
 ## 🗄️ SQL-2 · Metro Customers
 
-**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** `customers`
+**Level:** 🟢 Easy · **Type:** Data-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Return the `name` and `city` of customers who live in **Mumbai** or **Bengaluru**, ordered by `name`.
 Use `IN`.
@@ -177,7 +178,7 @@ Use `IN`.
 
 ## 🗄️ SQL-3 · Q1 Metro Sign-ups
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `customers`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Marketing is planning a thank-you campaign for customers who **signed up in Q1 2025 (January to March)**
 and live in **Delhi or Mumbai**.
@@ -198,7 +199,7 @@ Return `name`, `city` and `signup_date`, ordered by `signup_date`.
 
 ## 🗄️ SQL-4 · Invalid Emails
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1517 – Find Users With Valid E-Mails · **Table(s):** `customers`
+**Level:** 🔴 Hard · **Type:** Tricky · **Practice link:** Similar to LeetCode 1517 – Find Users With Valid E-Mails · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 An email is considered valid only if it has some text, then `@`, then some text, then a `.`, then some text
 (for example `name@site.com`). A missing email is also invalid.

@@ -219,14 +219,17 @@ def build_day_v2(d):
                    "**Verified output:**\n\n```text\n" + out + "\n```\n")
 
     # ---------------- Part B: SQL ----------------
+    used = [t for t in TABLES if any(t in tables_used(q["sol"]) for q in sq)]
+    day_csvs = " · ".join(f"[{t}.csv](../../datasets/csv/{t}.csv)" for t in used)
     part_b = ("\n---\n\n# 🗄️ Part B — SQL\n\n"
               "> **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once "
               "(SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). "
-              "Write each query, run it, and match the **Expected output** table exactly — same columns, same order.\n")
+              "Write each query, run it, and match the **Expected output** table exactly — same columns, same order.\n"
+              "> **CSV files** for today's tables: " + day_csvs + "\n")
     qmd.append(part_b); smd.append("\n---\n\n# 🗄️ Part B — SQL\n")
     for i, q in enumerate(sq, 1):
         res = run_sql(q["sol"])
-        tb = ", ".join(f"`{t}`" for t in tables_used(q["sol"]))
+        tb = ", ".join(f"[`{t}`](../../datasets/csv/{t}.csv)" for t in tables_used(q["sol"]))
         h = f'<a id="sql-{i}"></a>\n\n## 🗄️ SQL-{i} · {q["title"]}\n\n{meta(q)} · **Table(s):** {tb}\n'
         qmd.append("---\n\n" + h + "\n" + q["text"] + "\n")
         qmd.append("**Expected output:**\n\n" + res + "\n")
@@ -314,7 +317,13 @@ def write_readmes():
         tag = f"Day-{d['n']:02d}"
         rows.append(f"| [{tag}](Practise_Questions/{tag}/questions.md) | {d['title']} | {d['py']} | {d['sql']} |")
     roadmap = "| Day | Theme | Python | SQL |\n|---|---|---|---|\n" + "\n".join(rows)
-    readme = (HERE / "README_template.md").read_text().replace("{{ROADMAP}}", roadmap)
+    con0 = sqlite3.connect(":memory:"); con0.executescript(SCHEMA)
+    ds = ["| Table | Rows | Columns | CSV | SQL |", "|---|---|---|---|---|"]
+    for t in TABLES:
+        cols = [r[1] for r in con0.execute(f"PRAGMA table_info({t})")]
+        n = con0.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+        ds.append(f"| `{t}` | {n} | {', '.join(cols)} | [{t}.csv](datasets/csv/{t}.csv) | [practice_db.sql](datasets/practice_db.sql) |")
+    readme = (HERE / "README_template.md").read_text().replace("{{ROADMAP}}", roadmap).replace("{{DATASETS}}", "\n".join(ds))
     (ROOT / "README.md").write_text(readme)
 
     con = sqlite3.connect(":memory:"); con.executescript(SCHEMA)

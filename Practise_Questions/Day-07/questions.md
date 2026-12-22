@@ -156,6 +156,7 @@ print(two_sum(prices_3, 6))
 # 🗄️ Part B — SQL
 
 > **Database:** load [`datasets/practice_db.sql`](../../datasets/practice_db.sql) once (SQLite / MySQL / PostgreSQL — see [datasets/README.md](../../datasets/README.md)). Write each query, run it, and match the **Expected output** table exactly — same columns, same order.
+> **CSV files** for today's tables: [customers.csv](../../datasets/csv/customers.csv) · [products.csv](../../datasets/csv/products.csv) · [orders.csv](../../datasets/csv/orders.csv)
 
 ---
 
@@ -163,7 +164,7 @@ print(two_sum(prices_3, 6))
 
 ## 🗄️ SQL-1 · Discontinued Products
 
-**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** `products`
+**Level:** 🟢 Easy · **Type:** Direct · **Table(s):** [`products`](../../datasets/csv/products.csv)
 
 Return the `product_name` of every product that is **no longer active**.
 
@@ -179,7 +180,7 @@ Return the `product_name` of every product that is **no longer active**.
 
 ## 🗄️ SQL-2 · Orders per Month
 
-**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** `orders`
+**Level:** 🟠 Medium · **Type:** Situation-based · **Table(s):** [`orders`](../../datasets/csv/orders.csv)
 
 Management wants an order trend. Return each month as `month` (format `YYYY-MM`) with its number of orders as `orders`, in month order.
 
@@ -202,7 +203,7 @@ Hint: the first 7 characters of `order_date` give the month.
 
 ## 🗄️ SQL-3 · Shared Cities
 
-**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** `customers`
+**Level:** 🔴 Hard · **Type:** Tricky · **Table(s):** [`customers`](../../datasets/csv/customers.csv)
 
 Return the cities that have **more than one** customer, with the count as `customers`.
 Remove leading/trailing spaces from city names before grouping. Order by city.
