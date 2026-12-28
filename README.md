@@ -134,20 +134,47 @@ YourName_DailyPractice/
 
 ```
 Practise_Questions-Data_Avengers/
-├── README.md                     ← you are here (roadmap)
-├── Practise_Questions/
-│   ├── Day-01/questions.md       ← 7 questions per day
-│   ├── ...
-│   └── Day-30/questions.md
-├── datasets/
-│   ├── AvengerMart_Database.sql           ← shared SQL database (run once)
-│   ├── csv/                      ← every table as a CSV (public links for pandas)
-│   └── README.md                 ← tables, columns, sample rows, public links, data quirks
-├── Answers/
-│   ├── Day-01/answers.md         ← reference solutions + verified output
-│   └── ...
-└── _build/                   ← question source files + build script (maintainers only)
+├── README.md                                  ← you are here: roadmap and how-to
+├── Practise_Questions/                        ← the questions, one folder per day
+│   ├── Day-01/
+│   │   └── questions.md                       ← 7 questions: Part A Python, Part B SQL
+│   ├── ...                                    ← Day-02 to Day-29, same layout
+│   └── Day-30/
+│       └── questions.md
+├── Answers/                                   ← the solutions, same day folders
+│   ├── Day-01/
+│   │   └── answers.md                         ← reference solutions + verified output
+│   ├── ...                                    ← Day-02 to Day-29, same layout
+│   └── Day-30/
+│       └── answers.md
+├── datasets/                                  ← the Avenger Mart data used all month
+│   ├── README.md                              ← tables, columns, sample rows, load commands
+│   ├── AvengerMart_Database.sql               ← all 9 tables in one SQL file (run once)
+│   ├── AvengerMart_Datasets.zip               ← CSVs + SQL file + data guide in one download
+│   └── csv/                                   ← one CSV per table
+│       ├── AvengerMart_Customers.csv
+│       ├── AvengerMart_Daily_Store_Sales.csv
+│       ├── AvengerMart_Departments.csv
+│       ├── AvengerMart_Employees.csv
+│       ├── AvengerMart_Order_Items.csv
+│       ├── AvengerMart_Orders.csv
+│       ├── AvengerMart_Products.csv
+│       ├── AvengerMart_User_Logins.csv
+│       └── AvengerMart_Web_Events.csv
+├── _build/                                    ← maintainers only
+│   ├── README_template.md                     ← source of this README
+│   ├── build.py                               ← regenerates questions, answers, datasets, READMEs
+│   ├── qbank.py                               ← helpers used by the week files
+│   └── week1.py ... week4.py                  ← question source files
+└── .gitignore
 ```
+
+| Folder | Open it when you want to |
+|---|---|
+| [`Practise_Questions/`](Practise_Questions/) | Solve the day's 7 questions |
+| [`Answers/`](Answers/) | Check your work after trying every question |
+| [`datasets/`](datasets/) | Download the data or see what each table contains |
+| [`_build/`](_build/) | Edit or add questions (maintainers only) |
 
 ## Ground rules
 
